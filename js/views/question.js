@@ -5,6 +5,7 @@ import { courseOf, topicName, findNext } from './week.js';
 import { fmt } from '../generators/util.js';
 
 const HINT_NAMES = ['Concept', 'Method', 'Working'];
+let keyHandler = null; // the one active keyboard handler (replaced on every question render)
 const LETTERS = 'ABCDEFGH';
 
 function answerDisplay(ans) {
@@ -63,7 +64,7 @@ export function renderQuestion(app, root, ctx, opts = {}) {
         const right = done && i === q.answerIndex;
         h += `<button class="choice ${wrong ? 'wrong' : ''} ${right ? 'right' : ''}" data-choice="${i}" ${done || wrong ? 'disabled' : ''}><span class="letter">${LETTERS[i]}</span><span>${ch}</span></button>`;
       });
-      h += `</div>${done ? '' : feedbackHtml(slot.lastFeedback)}`;
+      h += `</div>${done ? '' : feedbackHtml(slot.lastFeedback) + '<div class="small muted">Keyboard: <span class="kbd">A</span>–<span class="kbd">D</span> to answer, <span class="kbd">N</span> for the next question.</div>'}`;
     } else if (q.type === 'short') {
       const unit = q.answer.kind === 'numeric' ? q.answer.unit : '';
       h += `<div class="answer-row"><input type="text" id="ans" autocomplete="off" spellcheck="false" placeholder="${q.answer.kind === 'numeric' ? 'Your answer' : 'Type your answer'}" ${done ? 'disabled' : ''}>
@@ -140,6 +141,20 @@ export function renderQuestion(app, root, ctx, opts = {}) {
   }
 
   function act(fn, focusSel) { fn(); record(); draw(focusSel); }
+
+  // Keyboard: A–D or 1–4 answer an MCQ; N (or Enter when nothing is focused) goes to the next question.
+  document.removeEventListener('keydown', keyHandler);
+  keyHandler = (e) => {
+    if (!root.isConnected) { document.removeEventListener('keydown', keyHandler); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.querySelector('dialog[open]')) return;
+    const k = e.key.toLowerCase();
+    if (slot.status === 'done' && (k === 'n' || (k === 'enter' && document.activeElement === document.body))) { root.querySelector('#next')?.click(); return; }
+    if (q.type === 'mcq' && slot.status !== 'done') {
+      const idx = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : '1234'.indexOf(k);
+      if (idx >= 0 && idx < q.choices.length) root.querySelector(`[data-choice="${idx}"]:not([disabled])`)?.click();
+    }
+  };
+  document.addEventListener('keydown', keyHandler);
 
   function bind() {
     root.querySelectorAll('[data-choice]').forEach((b) => b.addEventListener('click', () => act(() => answerMcq(slot, +b.dataset.choice))));

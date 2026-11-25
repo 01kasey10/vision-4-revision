@@ -89,8 +89,8 @@ const fourierSeries = {
     const b1 = kind === 'square' ? (4 * A) / Math.PI : (2 * A) / Math.PI;
     const Ptot = kind === 'square' ? A * A : (A * A) / 3, frac = (b1 * b1) / 2 / Ptot;
     const desc = kind === 'square'
-      ? L`an odd square wave of period $T = ${T * 1000}\,\mathrm{ms}$ with $x(t) = ${A}$ for $0 < t < T/2$ and $x(t) = -${A}$ for $-T/2 < t < 0$`
-      : L`a sawtooth wave of period $T = ${T * 1000}\,\mathrm{ms}$ with $x(t) = \dfrac{2\cdot${A}}{T}t$ for $-T/2 < t < T/2$ (rising from $-${A}$ to $${A}$), repeated periodically`;
+      ? L`an odd square wave of period $T = ${fmt(T * 1000, 6)}\,\mathrm{ms}$ with $x(t) = ${A}$ for $0 < t < T/2$ and $x(t) = -${A}$ for $-T/2 < t < 0$`
+      : L`a sawtooth wave of period $T = ${fmt(T * 1000, 6)}\,\mathrm{ms}$ with $x(t) = \dfrac{2\cdot${A}}{T}t$ for $-T/2 < t < T/2$ (rising from $-${A}$ to $${A}$), repeated periodically`;
     const formula = kind === 'square' ? L`b_n = \dfrac{2}{T}\int_{-T/2}^{T/2}x(t)\sin(n\omega_0 t)\,dt = \begin{cases}\dfrac{4A}{n\pi} & n\text{ odd}\\ 0 & n\text{ even}\end{cases}` : L`b_n = \dfrac{2}{T}\int_{-T/2}^{T/2}\dfrac{2A}{T}t\sin(n\omega_0 t)\,dt = \dfrac{2A}{n\pi}(-1)^{n+1}`;
     return {
       params: { kind, A, T, n },
@@ -132,7 +132,7 @@ const fourierTransform = {
     const w1 = 2 * Math.PI * f1, X0 = A * tau, sincv = Math.sin((w1 * tau) / 2) / ((w1 * tau) / 2), mag = Math.abs(A * tau * sincv), fz = 1 / tau;
     return {
       params: { variant: 'rect', A, tau, f1 },
-      intro: L`Let $x(t)$ be a rectangular pulse of height $${A}$ and total width $\tau = ${tau * 1000}\,\mathrm{ms}$, centred at $t = 0$.`,
+      intro: L`Let $x(t)$ be a rectangular pulse of height $${A}$ and total width $\tau = ${fmt(tau * 1000, 6)}\,\mathrm{ms}$, centred at $t = 0$.`,
       concept: 'The rectangular pulse A·rect(t/τ) has transform X(ω) = Aτ·sin(ωτ/2)/(ωτ/2): a sinc whose first zero is at ω = 2π/τ (f = 1/τ). Narrower pulses have wider spectra.',
       quantities: {
         X0: Q('$X(0)$', X0, '', { method: 'X(0) = area under x(t).', working: L`$A\tau$`, steps: [L`$X(0) = A\tau = ${A}\times${tau} = ${fmt(X0, 4)}$`], distractors: [A, A / tau, (A * tau) / 2] }),
@@ -233,7 +233,7 @@ const butterworth = {
     const sN = L`N \ge \dfrac{\log_{10}\left[(10^{A_s/10} - 1)/(10^{A_p/10} - 1)\right]}{2\log_{10}(f_s/f_p)} = \dfrac{\log_{10}(${fmt(D, 5)})}{2\log_{10}(${ratio})} = ${fmt(Nexact, 4)}`;
     return {
       params: { fp, ratio, Ap, As },
-      intro: L`A low-pass Butterworth filter must have at most $${Ap}\,\mathrm{dB}$ attenuation for $f \le ${fp / 1000}\,\mathrm{kHz}$ and at least $${As}\,\mathrm{dB}$ attenuation for $f \ge ${fsb / 1000}\,\mathrm{kHz}$.`,
+      intro: L`A low-pass Butterworth filter must have at most $${Ap}\,\mathrm{dB}$ attenuation for $f \le ${fmt(fp / 1000, 6)}\,\mathrm{kHz}$ and at least $${As}\,\mathrm{dB}$ attenuation for $f \ge ${fmt(fsb / 1000, 6)}\,\mathrm{kHz}$.`,
       concept: 'Butterworth magnitude: |H|² = 1/(1 + (f/f_c)^{2N}), attenuation A(f) = 10 log₁₀(1 + (f/f_c)^{2N}). Apply the spec at both band edges, eliminate f_c, solve for N, and round up.',
       quantities: {
         N: Q('the minimum filter order', N, '', { tol: 0, absTol: 0.1, method: 'Write the attenuation at f_p and f_s, divide to eliminate f_c, solve for N and round up.', working: `$${sN}$`, steps: [`$${sN}$`, `Round up: $N = ${N}$`], distractors: [Math.floor(Nexact) || N + 1, N + 1, Math.ceil(As / 20)] }),

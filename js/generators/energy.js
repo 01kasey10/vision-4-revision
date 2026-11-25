@@ -40,7 +40,7 @@ const heatRate = {
     const sM = L`\dot m = \dfrac{P}{\eta\,HV} = \dfrac{${P}\,\mathrm{MW}}{${eta}\times${Fu.hv}\,\mathrm{MJ/kg}} = ${u(mdot, 'kg/s', 4)}`;
     return {
       params: { P, eta, hv: Fu.hv, cf },
-      intro: L`A ${Fu.n}-fired power station has a net electrical output of $${P}\,\mathrm{MW}$ and a net efficiency of $${eta * 100}\%$. The fuel's heating value is $${Fu.hv}\,\mathrm{MJ/kg}$.`,
+      intro: L`A ${Fu.n}-fired power station has a net electrical output of $${P}\,\mathrm{MW}$ and a net efficiency of $${fmt(eta * 100, 6)}\%$. The fuel's heating value is $${Fu.hv}\,\mathrm{MJ/kg}$.`,
       concept: 'Heat rate = fuel energy input per unit electrical output = 3600/η kJ/kWh. Fuel mass flow = fuel power ÷ heating value. Energy not converted to electricity is rejected as heat (mostly to the cooling system).',
       quantities: {
         HR: Q('the heat rate', HR, 'kJ/kWh', { method: L`$HR = 3600/\eta$ (1 kWh = 3600 kJ).`, working: L`$3600/${eta}$`, steps: [L`$HR = \dfrac{3600\,\mathrm{kJ/kWh}}{${eta}} = ${u(HR, 'kJ/kWh', 5)}$`], distractors: [3600 * eta, 1 / eta, 3600 / (1 - eta)] }),
@@ -80,7 +80,7 @@ const renewables = {
       const Pr = 1000 * A * eta, Ed = (Pr * psh * pr) / 1000, N = Math.ceil(target / Ed - 1e-9);
       return {
         params: { variant: v, A, eta, psh, pr, target },
-        intro: L`A PV module has area $${A}\,\mathrm{m^2}$ and efficiency $${eta * 100}\%$ at standard test conditions ($1000\,\mathrm{W/m^2}$). A site receives $${psh}$ peak sun hours per day, and the system performance ratio (all losses) is $${pr}$.`,
+        intro: L`A PV module has area $${A}\,\mathrm{m^2}$ and efficiency $${fmt(eta * 100, 6)}\%$ at standard test conditions ($1000\,\mathrm{W/m^2}$). A site receives $${psh}$ peak sun hours per day, and the system performance ratio (all losses) is $${pr}$.`,
         concept: 'Rated (STC) power = 1000 W/m² × area × efficiency. Peak sun hours = daily insolation in kWh/m² (hours at 1000 W/m²). Daily energy = rated power × PSH × performance ratio.',
         quantities: {
           Pr: Q('the module rated power at STC', Pr, 'W', { method: L`$P = G_{STC} A \eta$.`, working: L`$1000\times${A}\times${eta}$`, steps: [L`$P = 1000\times${A}\times${eta} = ${u(Pr, 'W', 4)}$`], distractors: [1000 * A, Pr * pr, Pr / eta] }),
@@ -133,7 +133,7 @@ const storage = {
     const usable = C * dod, deliver = usable * eta, t = deliver / Pl, cycles = rng.pick([3000, 4000, 6000]), life = (C * dod * cycles) / 1000;
     return {
       params: { variant: 'battery', C, dod, eta, Pl, cycles },
-      intro: L`A battery has a nameplate capacity of $${C}\,\mathrm{kWh}$, is operated to a maximum depth of discharge of $${dod * 100}\%$, and has a discharge efficiency (battery to AC output) of $${eta}$. It supplies a constant AC load of $${Pl}\,\mathrm{kW}$.`,
+      intro: L`A battery has a nameplate capacity of $${C}\,\mathrm{kWh}$, is operated to a maximum depth of discharge of $${fmt(dod * 100, 6)}\%$, and has a discharge efficiency (battery to AC output) of $${eta}$. It supplies a constant AC load of $${Pl}\,\mathrm{kW}$.`,
       concept: 'Usable energy = nameplate × depth of discharge; delivered energy = usable × discharge efficiency; time = delivered energy ÷ load power. Lifetime throughput ≈ usable energy per cycle × cycle life.',
       quantities: {
         usable: Q('the usable stored energy', usable, 'kWh', { method: 'Nameplate × depth of discharge.', working: L`$${C}\times${dod}$`, steps: [L`$E_{use} = ${C}\times${dod} = ${u(usable, 'kWh', 4)}$`], distractors: [C, C * eta, C * dod * eta] }),
@@ -179,12 +179,12 @@ const lcoe = {
     const sC = L`CRF = \dfrac{r(1+r)^n}{(1+r)^n - 1} = \dfrac{${r}(${1 + r})^{${n}}}{(${1 + r})^{${n}} - 1} = ${fmt(crf, 4)}`;
     return {
       params: { P, capex, om, r, n, cf },
-      intro: L`A $${P}\,\mathrm{MW}$ renewable plant costs $${capex}\,\mathrm{AUD/kW}$ to build, has fixed O&M of $${om}\,\mathrm{AUD/kW}$ per year, no fuel cost, a ${n}-year life, a discount rate of $${r * 100}\%$ and a capacity factor of $${cf}$.`,
+      intro: L`A $${P}\,\mathrm{MW}$ renewable plant costs $${capex}\,\mathrm{AUD/kW}$ to build, has fixed O&M of $${om}\,\mathrm{AUD/kW}$ per year, no fuel cost, a ${n}-year life, a discount rate of $${fmt(r * 100, 6)}\%$ and a capacity factor of $${cf}$.`,
       concept: 'LCOE = (annualised capital + annual O&M + fuel) ÷ annual energy. Annualise capital with the capital recovery factor CRF = r(1+r)ⁿ/((1+r)ⁿ − 1), which is equivalent to dividing the present value of costs by the present value of energy.',
       quantities: {
         crf: Q('the capital recovery factor', crf, '', { method: 'CRF formula with r and n.', working: `$${sC}$`, steps: [`$${sC}$`], distractors: [1 / n, r, (1 + r) ** n / n] }),
         E: Q('the annual energy output', E / 1000, 'GWh', { method: 'Rated power × 8760 × CF.', working: L`$${P}\times8760\times${cf}$`, steps: [L`$E = ${P}\times8760\times${cf} = ${fmt(E, 5)}\,\mathrm{MWh}$`], distractors: [(P * H8760) / 1000, (P * 365 * cf) / 1000] }),
-        L1: Q('the LCOE', L1, 'AUD/MWh', { method: 'Annualise the capital cost with the CRF, add O&M, divide by annual energy.', working: `$${sC}$`, steps: [L`Capital $= ${capex}\times${P * 1000} = ${fmt(C, 4)}\,\mathrm{AUD}$, O&M $= ${fmt(OM, 4)}\,\mathrm{AUD/yr}$`, `$${sC}$`, L`$E = ${fmt(E, 5)}\,\mathrm{MWh/yr}$`, L`$LCOE = \dfrac{${fmt(C, 4)}\times${fmt(crf, 4)} + ${fmt(OM, 4)}}{${fmt(E, 5)}} = ${u(L1, 'AUD/MWh', 4)}$`], distractors: [(C / n + OM) / E, (ann + OM) / (P * H8760), ann / E] }),
+        L1: Q('the LCOE', L1, 'AUD/MWh', { method: 'Annualise the capital cost with the CRF, add O&M, divide by annual energy.', working: `$${sC}$`, steps: [L`Capital $= ${capex}\times${fmt(P * 1000, 6)} = ${fmt(C, 4)}\,\mathrm{AUD}$, O&M $= ${fmt(OM, 4)}\,\mathrm{AUD/yr}$`, `$${sC}$`, L`$E = ${fmt(E, 5)}\,\mathrm{MWh/yr}$`, L`$LCOE = \dfrac{${fmt(C, 4)}\times${fmt(crf, 4)} + ${fmt(OM, 4)}}{${fmt(E, 5)}} = ${u(L1, 'AUD/MWh', 4)}$`], distractors: [(C / n + OM) / E, (ann + OM) / (P * H8760), ann / E] }),
       },
       mcq: 'crf', short: 'L1', long: ['crf', 'E', 'L1'],
       written: { prompt: 'Explain why the LCOE of capital-intensive renewables is especially sensitive to the discount rate.', model: 'Almost all of their lifetime cost is paid up-front as capital, while the energy (revenue) arrives over decades. A higher discount rate raises the CRF (the annual repayment on the capital), so LCOE rises roughly in proportion; fuel-heavy plants spread costs over time and are less sensitive.', rubric: ['Costs are front-loaded (capital), benefits spread over time', 'Higher r increases CRF / annualised capital', 'Contrast with fuel-dominated plants'] },
@@ -207,7 +207,7 @@ const emissions = {
     const Eann = rng.pick([1, 2, 3, 4]) * 1e6, annual = (I * Eann) / 1e6, price = rng.pick([25, 40, 60]);
     return {
       params: { cfrac: F.cfrac, hv: F.hv, eta, Eann, price },
-      intro: L`A power station burns ${F.n} with a heating value of $${F.hv}\,\mathrm{MJ/kg}$, at a net efficiency of $${eta * 100}\%$. Assume complete combustion (all carbon → CO₂). Use molar masses C = 12, O = 16, H = 1 g/mol.`,
+      intro: L`A power station burns ${F.n} with a heating value of $${F.hv}\,\mathrm{MJ/kg}$, at a net efficiency of $${fmt(eta * 100, 6)}\%$. Assume complete combustion (all carbon → CO₂). Use molar masses C = 12, O = 16, H = 1 g/mol.`,
       concept: 'Each kg of carbon burned forms 44/12 kg of CO₂. Emission factor (kg CO₂/MJ fuel) = carbon mass fraction × 44/12 ÷ heating value; intensity per MWh electric = factor × 3600 MJ/MWh ÷ efficiency.',
       quantities: {
         co2: Q('the mass of CO₂ produced per kg of fuel', co2PerKg, 'kg', { method: 'Carbon mass per kg fuel × 44/12.', working: L`$${fmt(F.cfrac, 4)}\times44/12$`, steps: [L`$m_{CO_2} = ${fmt(F.cfrac, 4)}\times\dfrac{44}{12} = ${u(co2PerKg, 'kg', 4)}$ per kg fuel`], distractors: [F.cfrac, F.cfrac * (12 / 44), co2PerKg * 2] }),

@@ -36,6 +36,8 @@ for (const g of GENERATORS) {
         assert.ok(q.solution.length >= 1, `${where}: no solution`);
         const blob = questionStrings(q).join(' ');
         assert.ok(!/undefined|NaN|Infinity|\[object/.test(blob), `${where}: bad token in text`);
+        const noise = blob.match(/\d\.?\d*(0{6,}[1-9]|9{6,}\d)/);
+        assert.ok(!noise, `${where}: floating-point noise in text: ${noise?.[0]}`);
         renderAll(q);
 
         if (type === 'mcq') {

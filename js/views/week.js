@@ -29,7 +29,7 @@ export function renderWeek(app, root) {
     </div>`;
 
   if (coursesInSet < CONFIG.selection.topicsPerSet) {
-    html += `<div class="notice">Only ${coursesInSet} course${coursesInSet === 1 ? ' has' : 's have'} questions available so far, so this set has fewer than ${CONFIG.selection.topicsPerSet} topics. The remaining courses get questions in build stage 2.</div>`;
+    html += `<div class="notice">Only ${coursesInSet} course${coursesInSet === 1 ? ' has' : 's have'} questions available so far, so this set has fewer than ${CONFIG.selection.topicsPerSet} topics. Check course weights in Settings (a weight of 0 excludes a course).</div>`;
   }
 
   week.sets.forEach((set, si) => {

@@ -95,7 +95,7 @@ const twoNode = {
       F.vsource(40, 170, 40, 40, `V_s = ${Vs} V`, -1) + F.wire([40, 40], [80, 40]) + F.resistor(80, 40, 180, 40, `R_1 = ${k(R1)}`) +
       F.wire([180, 40], [220, 40]) + F.resistor(220, 40, 320, 40, `R_3 = ${k(R3)}`) + F.wire([320, 40], [530, 40]) +
       F.resistor(200, 40, 200, 170, `R_2 = ${k(R2)}`, -1) + F.resistor(360, 40, 360, 170, `R_4 = ${k(R4)}`, 1) +
-      F.isource(530, 170, 530, 40, `I_s = ${Is * 1e3} mA`, 1) + F.wire([40, 170], [530, 170]) +
+      F.isource(530, 170, 530, 40, `I_s = ${fmt(Is * 1e3, 6)} mA`, 1) + F.wire([40, 170], [530, 170]) +
       F.dot(200, 40) + F.dot(360, 40) + F.dot(200, 170) + F.dot(360, 170) + F.text(200, 22, 'a') + F.text(360, 22, 'b') + F.ground(255, 170),
       'Two-node circuit with voltage source, four resistors and a current source');
     const eqA = L`\frac{V_a - ${Vs}}{${fmt(kOhm(R1))}} + \frac{V_a}{${fmt(kOhm(R2))}} + \frac{V_a - V_b}{${fmt(kOhm(R3))}} = 0`;

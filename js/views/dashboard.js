@@ -8,7 +8,7 @@ const fmtPct = (x) => (x === null || x === undefined ? '—' : pct(x));
 
 /** Grouped horizontal bars: recent (series 1) and lifetime (series 2) accuracy per course. */
 function courseChart(rows) {
-  const W = 640, rowH = 34, top = 6, left = 210, right = 54, barH = 11, gap = 2;
+  const W = 540, rowH = 42, top = 6, left = 168, right = 44, barH = 12, gap = 4;
   const H = top + rows.length * rowH + 22;
   const x = (v) => left + v * (W - left - right);
   let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy per course: recent versus lifetime">`;
@@ -17,7 +17,7 @@ function courseChart(rows) {
   }
   rows.forEach((r, i) => {
     const y = top + i * rowH + 4;
-    s += `<text class="lbl" x="${left - 10}" y="${y + barH + 1}" text-anchor="end">${esc(r.name)}</text>`;
+    s += `<text class="lbl" x="${left - 10}" y="${y + barH + 3}" text-anchor="end">${esc(r.name)}</text>`;
     if (!r.count) { s += `<text x="${left + 4}" y="${y + barH + 1}">no answers yet</text>`; return; }
     const bars = [['recent', r.recent, 'var(--series-1)', y], ['lifetime', r.lifetime, 'var(--series-2)', y + barH + gap]];
     for (const [k, v, col, yy] of bars) {
@@ -32,7 +32,7 @@ function courseChart(rows) {
 
 /** Weekly answered counts (last 12 weeks) with the weekly minimum as a dashed reference line. */
 function weeklyChart(data) {
-  const W = 640, H = 200, left = 34, right = 10, top = 14, bottom = 30;
+  const W = 940, H = 230, left = 34, right = 10, top = 22, bottom = 30;
   const maxV = Math.max(CONFIG.week.minimumQuestions + 3, ...data.map((d) => d.count));
   const bw = (W - left - right) / data.length;
   const y = (v) => top + (1 - v / maxV) * (H - top - bottom);
@@ -51,7 +51,7 @@ function weeklyChart(data) {
   s += `<text class="val" x="${left + (data.length - 1) * bw + bw / 2}" y="${y(last.count) - 5}" text-anchor="middle">${last.count}</text>`;
   const ym = y(last.minimum);
   s += `<line x1="${left}" x2="${W - right}" y1="${ym}" y2="${ym}" stroke="var(--text)" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.7"/>`;
-  s += `<text class="lbl" x="${W - right}" y="${ym - 5}" text-anchor="end">weekly minimum</text>`;
+  s += `<text class="lbl" x="${left + 6}" y="${ym - 6}">weekly minimum (${last.minimum})</text>`;
   return s + '</svg>';
 }
 

@@ -202,7 +202,7 @@ const springLaunch = {
     const sv = L`\tfrac12 k\delta^2 = \tfrac12 m v_0^2 \Rightarrow v_0 = \delta\sqrt{k/m} = ${dl}\sqrt{${k}/${m}} = ${u(v0, 'm/s', 4)}`;
     return {
       params: { m, k, dl, mu, s },
-      intro: L`A $${m}\,\mathrm{kg}$ block is pressed against a spring ($k = ${k}\,\mathrm{N/m}$), compressing it by $${dl * 100}\,\mathrm{cm}$, on a smooth horizontal surface. When released, the block leaves the spring and slides onto a rough horizontal section with $\mu_k = ${mu}$. Take $g = 9.81\,\mathrm{m/s^2}$.`,
+      intro: L`A $${m}\,\mathrm{kg}$ block is pressed against a spring ($k = ${k}\,\mathrm{N/m}$), compressing it by $${fmt(dl * 100, 6)}\,\mathrm{cm}$, on a smooth horizontal surface. When released, the block leaves the spring and slides onto a rough horizontal section with $\mu_k = ${mu}$. Take $g = 9.81\,\mathrm{m/s^2}$.`,
       concept: 'Work–energy principle: T₁ + ΣU₁→₂ = T₂. Spring work = ½kδ² (released), friction work = −μ_k N s.',
       quantities: {
         E: Q('the elastic energy stored in the spring', E, 'J', { method: L`$U = \tfrac12 k\delta^2$.`, working: L`$\tfrac12(${k})(${dl})^2$`, steps: [L`$U = \tfrac12 k\delta^2 = ${u(E, 'J', 4)}$`], distractors: [k * dl * dl, 0.5 * k * dl, k * dl] }),
@@ -224,7 +224,7 @@ const impulse = {
       const J = 0.5 * Fm * dt, v1 = v0 + J / m, Favg = J / dt;
       return {
         params: { variant: 'pulse', m, v0, Fm, dt },
-        intro: L`A $${m}\,\mathrm{kg}$ body moving at $${v0}\,\mathrm{m/s}$ on a frictionless surface is struck by a force in its direction of motion. The force rises linearly from 0 to $${Fm}\,\mathrm{N}$ and falls linearly back to 0, lasting $${dt * 1000}\,\mathrm{ms}$ in total (a triangular pulse).`,
+        intro: L`A $${m}\,\mathrm{kg}$ body moving at $${v0}\,\mathrm{m/s}$ on a frictionless surface is struck by a force in its direction of motion. The force rises linearly from 0 to $${Fm}\,\mathrm{N}$ and falls linearly back to 0, lasting $${fmt(dt * 1000, 6)}\,\mathrm{ms}$ in total (a triangular pulse).`,
         concept: 'Impulse J = ∫F dt = area under the force–time graph = change in momentum mΔv.',
         quantities: {
           J: Q('the impulse delivered', J, 'N·s', { method: 'Area of the triangular force–time graph.', working: L`$J = \tfrac12 F_{max}\Delta t$`, steps: [L`$J = \tfrac12(${Fm})(${dt}) = ${u(J, 'N\\cdot s', 4)}$`], distractors: [Fm * dt, J / 2, Fm * dt * 2] }),
@@ -238,7 +238,7 @@ const impulse = {
     const va = Math.sqrt(2 * g * h1), vb = Math.sqrt(2 * g * h2), e = vb / va, J = m * (va + vb), Favg = J / dt;
     return {
       params: { variant: 'bounce', m, h1, h2, dt },
-      intro: L`A $${m * 1000}\,\mathrm{g}$ ball is dropped from rest from a height of $${h1}\,\mathrm{m}$ onto a rigid floor and rebounds to a height of $${h2}\,\mathrm{m}$. Contact lasts $${dt * 1000}\,\mathrm{ms}$. Take $g = 9.81\,\mathrm{m/s^2}$ and ignore air resistance.`,
+      intro: L`A $${fmt(m * 1000, 6)}\,\mathrm{g}$ ball is dropped from rest from a height of $${h1}\,\mathrm{m}$ onto a rigid floor and rebounds to a height of $${h2}\,\mathrm{m}$. Contact lasts $${fmt(dt * 1000, 6)}\,\mathrm{ms}$. Take $g = 9.81\,\mathrm{m/s^2}$ and ignore air resistance.`,
       concept: 'Impulse = change in momentum (a vector — the velocity reverses). The coefficient of restitution e = (speed of separation)/(speed of approach).',
       quantities: {
         e: Q('the coefficient of restitution', e, '', { method: L`$v = \sqrt{2gh}$ before and after impact; $e = v_{after}/v_{before} = \sqrt{h_2/h_1}$.`, working: L`$e = \sqrt{${h2}/${h1}}$`, steps: [L`$v_1 = \sqrt{2g(${h1})} = ${fmt(va, 4)}$, $v_2 = \sqrt{2g(${h2})} = ${fmt(vb, 4)}$ m/s`, L`$e = v_2/v_1 = ${fmt(e, 4)}$`], distractors: [h2 / h1, 1 - h2 / h1, Math.sqrt(h1 / h2) / 2] }),
@@ -260,7 +260,7 @@ const pulleyMass = {
     const sA = L`a = \dfrac{mg}{m + M/2} = \dfrac{${m}(9.81)}{${m} + ${M / 2}} = ${u(a, 'm/s^2', 4)}`;
     return {
       params: { M, R, m, h },
-      intro: L`A light cord is wrapped around a uniform solid disc pulley (mass $${M}\,\mathrm{kg}$, radius $${R * 100}\,\mathrm{cm}$) that rotates on a frictionless fixed axle. A $${m}\,\mathrm{kg}$ mass hangs from the free end of the cord and is released from rest. Take $g = 9.81\,\mathrm{m/s^2}$.`,
+      intro: L`A light cord is wrapped around a uniform solid disc pulley (mass $${M}\,\mathrm{kg}$, radius $${fmt(R * 100, 6)}\,\mathrm{cm}$) that rotates on a frictionless fixed axle. A $${m}\,\mathrm{kg}$ mass hangs from the free end of the cord and is released from rest. Take $g = 9.81\,\mathrm{m/s^2}$.`,
       concept: 'Combine Newton\'s 2nd law for the hanging mass with ΣM = Iα for the pulley, linked by the no-slip condition a = αR. For a solid disc I = ½MR².',
       quantities: {
         a: Q('the acceleration of the hanging mass', a, 'm/s²', { method: 'Write F = ma for the mass and τ = Iα for the pulley, then eliminate T using a = αR.', working: `$${eqs}$`, steps: [`$${eqs}$`, `$${sA}$`], distractors: [g, (m * g) / (m + M), (m * g) / (m + 2 * M)] }),
@@ -292,8 +292,8 @@ const steppedBar = {
       quantities: {
         s1: Q('the normal stress in segment 1', s1, 'MPa', { method: L`$\sigma = P/A$ (N/mm² = MPa).`, working: `$${sA}$`, steps: [`$${sA}$`, L`$\sigma_1 = \dfrac{${P}\times10^3}{${fmt(A1, 4)}} = ${u(s1, 'MPa', 4)}$`], distractors: [s2, (P * 1e3) / (Math.PI * d1 * d1), (P * 1e3) / (Math.PI * d1)] }),
         s2: Q('the normal stress in segment 2', s2, 'MPa', { method: L`$\sigma = P/A$.`, working: `$${sA}$`, steps: [`$${sA}$`, L`$\sigma_2 = \dfrac{${P}\times10^3}{${fmt(A2, 4)}} = ${u(s2, 'MPa', 4)}$`], distractors: [s1, (P * 1e3) / (Math.PI * d2 * d2), s1 * (d1 / d2)] }),
-        eps1: Q('the axial strain in segment 1 (in microstrain, με)', eps1 * 1e6, 'με', { prompt: 'find the axial strain in segment 1, in microstrain', method: L`$\varepsilon = \sigma/E$.`, working: L`$\varepsilon_1 = ${fmt(s1, 4)}/(${mat.E}\times10^3)$`, steps: [L`$\varepsilon_1 = \sigma_1/E = ${fmt(s1, 4)}\,\mathrm{MPa}/${mat.E * 1000}\,\mathrm{MPa} = ${fmt(eps1 * 1e6, 4)}\times10^{-6}$`], distractors: [s1 / mat.E, (s2 / (mat.E * 1e3)) * 1e6, eps1 * 1e3] }),
-        del: Q('the total elongation of the bar', del, 'mm', { method: L`$\delta = \sum \dfrac{P L_i}{A_i E}$ (consistent units: N, mm, MPa).`, working: `$${sA}$`, steps: [`$${sA}$`, L`$\delta = \dfrac{${P}\times10^3}{${mat.E}\times10^3}\left(\dfrac{${L1 * 1000}}{${fmt(A1, 4)}} + \dfrac{${L2 * 1000}}{${fmt(A2, 4)}}\right) = ${u(del, 'mm', 4)}$`], distractors: [(P * 1e3 * (L1 + L2) * 1e3) / (A1 * mat.E * 1e3), (P * 1e3 * (L1 + L2) * 1e3) / (A2 * mat.E * 1e3), del * 1000] }),
+        eps1: Q('the axial strain in segment 1 (in microstrain, με)', eps1 * 1e6, 'με', { prompt: 'find the axial strain in segment 1, in microstrain', method: L`$\varepsilon = \sigma/E$.`, working: L`$\varepsilon_1 = ${fmt(s1, 4)}/(${mat.E}\times10^3)$`, steps: [L`$\varepsilon_1 = \sigma_1/E = ${fmt(s1, 4)}\,\mathrm{MPa}/${fmt(mat.E * 1000, 6)}\,\mathrm{MPa} = ${fmt(eps1 * 1e6, 4)}\times10^{-6}$`], distractors: [s1 / mat.E, (s2 / (mat.E * 1e3)) * 1e6, eps1 * 1e3] }),
+        del: Q('the total elongation of the bar', del, 'mm', { method: L`$\delta = \sum \dfrac{P L_i}{A_i E}$ (consistent units: N, mm, MPa).`, working: `$${sA}$`, steps: [`$${sA}$`, L`$\delta = \dfrac{${P}\times10^3}{${mat.E}\times10^3}\left(\dfrac{${fmt(L1 * 1000, 6)}}{${fmt(A1, 4)}} + \dfrac{${fmt(L2 * 1000, 6)}}{${fmt(A2, 4)}}\right) = ${u(del, 'mm', 4)}$`], distractors: [(P * 1e3 * (L1 + L2) * 1e3) / (A1 * mat.E * 1e3), (P * 1e3 * (L1 + L2) * 1e3) / (A2 * mat.E * 1e3), del * 1000] }),
       },
       mcq: 's1', short: 'del', long: ['s1', 's2', 'eps1', 'del'],
     };
@@ -348,7 +348,7 @@ const shaftTorsion = {
       quantities: {
         T: Q('the torque transmitted', T, 'N·m', { method: L`$T = P/\omega$ with $\omega = 2\pi N/60$.`, working: `$${sT}$`, steps: [`$${sT}$`], distractors: [(Pk * 1e3) / N, (Pk * 1e3 * 60) / N, (Pk * 1e3) / (2 * Math.PI * N)] }),
         tau: Q('the maximum shear stress in the shaft', tau, 'MPa', { method: L`$\tau_{max} = T c/J$ with $c = d_o/2$.`, working: `$${sT}$; $${sJ}$`, steps: [`$${sT}$`, `$${sJ}$`, L`$\tau_{max} = \dfrac{T c}{J} = \dfrac{${fmt(T * 1e3, 4)}\times${d / 2}}{${fmt(J, 4)}} = ${u(tau, 'MPa', 4)}$`], distractors: [(T * 1e3 * d) / J, (16 * T * 1e3) / (Math.PI * d ** 3) * (hollow ? 1 : 2), tau / 2] }),
-        phi: Q('the angle of twist over the shaft length', phi, '°', { method: L`$\phi = \dfrac{TL}{GJ}$ in radians, then convert to degrees.`, working: `$${sT}$; $${sJ}$`, steps: [`$${sT}$`, `$${sJ}$`, L`$\phi = \dfrac{${fmt(T * 1e3, 4)}\times${Ls * 1000}}{${G * 1000}\times${fmt(J, 4)}} = ${fmt(rad(phi), 4)}\,\mathrm{rad} = ${fmt(phi, 4)}^\circ$`], distractors: [rad(phi), phi * 2, phi / (2 * Math.PI)] }),
+        phi: Q('the angle of twist over the shaft length', phi, '°', { method: L`$\phi = \dfrac{TL}{GJ}$ in radians, then convert to degrees.`, working: `$${sT}$; $${sJ}$`, steps: [`$${sT}$`, `$${sJ}$`, L`$\phi = \dfrac{${fmt(T * 1e3, 4)}\times${fmt(Ls * 1000, 6)}}{${fmt(G * 1000, 6)}\times${fmt(J, 4)}} = ${fmt(rad(phi), 4)}\,\mathrm{rad} = ${fmt(phi, 4)}^\circ$`], distractors: [rad(phi), phi * 2, phi / (2 * Math.PI)] }),
         J: Q('the polar second moment of area J (in 10³ mm⁴)', J / 1e3, '×10³ mm⁴', { prompt: 'find the polar second moment of area J, in units of 10³ mm⁴', method: hollow ? L`$J = \pi(d_o^4 - d_i^4)/32$.` : L`$J = \pi d^4/32$.`, working: `$${sJ}$`, steps: [`$${sJ}$`], distractors: [(Math.PI * (d ** 4 - di ** 4)) / 64 / 1e3, (Math.PI * d ** 4) / 16 / 1e3, (Math.PI * (d - di) ** 4) / 32 / 1e3] }),
       },
       mcq: 'T', short: 'tau', long: ['T', 'J', 'tau', 'phi'],

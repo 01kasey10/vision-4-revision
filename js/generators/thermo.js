@@ -200,7 +200,7 @@ const rankine = {
     const wp = S.vf * (Pb * 1000 - Pc), h2 = S.hf + wp, x4 = (H.s - S.sf) / sfg, h4 = S.hf + x4 * hfg;
     const wt = H.h - h4, wn = wt - wp, qin = H.h - h2, eta = wn / qin, md = (Pnet * 1000) / wn;
     const data = L`Steam data — at $${Pc}\,\mathrm{kPa}$ (saturated): $v_f = ${fmt(S.vf, 5)}\,\mathrm{m^3/kg}$, $h_f = ${S.hf.toFixed(2)}$, $h_{fg} = ${hfg.toFixed(1)}\,\mathrm{kJ/kg}$, $s_f = ${S.sf.toFixed(4)}$, $s_{fg} = ${sfg.toFixed(4)}\,\mathrm{kJ/kg\,K}$. At $${Pb}\,\mathrm{MPa}$, $${Tb}^\circ\mathrm{C}$: $h = ${H.h.toFixed(1)}\,\mathrm{kJ/kg}$, $s = ${H.s.toFixed(4)}\,\mathrm{kJ/kg\,K}$.`;
-    const s1 = L`w_p = v_f(P_2 - P_1) = ${fmt(S.vf, 5)}(${Pb * 1000} - ${Pc}) = ${fmt(wp, 4)}\,\mathrm{kJ/kg}`;
+    const s1 = L`w_p = v_f(P_2 - P_1) = ${fmt(S.vf, 5)}(${fmt(Pb * 1000, 6)} - ${Pc}) = ${fmt(wp, 4)}\,\mathrm{kJ/kg}`;
     const s2 = L`x_4 = \dfrac{s_3 - s_f}{s_{fg}} = \dfrac{${H.s.toFixed(4)} - ${S.sf.toFixed(4)}}{${sfg.toFixed(4)}} = ${fmt(x4, 4)},\quad h_4 = h_f + x_4 h_{fg} = ${fmt(h4, 5)}\,\mathrm{kJ/kg}`;
     return {
       params: { Pb, Tb, Pc, Pnet },
@@ -277,7 +277,7 @@ const wallHeat = {
     const sR = L`R_{tot} = \dfrac{1}{h_iA} + \dfrac{L_1}{k_1A} + \dfrac{L_2}{k_2A} + \dfrac{1}{h_oA} = ${fmt(Ri, 4)} + ${fmt(R1, 4)} + ${fmt(R2, 4)} + ${fmt(Ro, 4)} = ${fmt(Rt, 4)}\,\mathrm{K/W}`;
     return {
       params: { A, L1, k1, L2, k2, hi, ho, Ti, To },
-      intro: L`A $${A}\,\mathrm{m^2}$ wall consists of a $${L1 * 100}\,\mathrm{cm}$ layer of brick ($k = ${k1}\,\mathrm{W/m\,K}$) on the inside and a $${L2 * 100}\,\mathrm{cm}$ layer of insulation ($k = ${k2}\,\mathrm{W/m\,K}$) on the outside. Inside air is at $${Ti}^\circ\mathrm{C}$ ($h_i = ${hi}\,\mathrm{W/m^2K}$) and outside air at $${To}^\circ\mathrm{C}$ ($h_o = ${ho}\,\mathrm{W/m^2K}$). Assume steady one-dimensional conduction.`,
+      intro: L`A $${A}\,\mathrm{m^2}$ wall consists of a $${fmt(L1 * 100, 6)}\,\mathrm{cm}$ layer of brick ($k = ${k1}\,\mathrm{W/m\,K}$) on the inside and a $${fmt(L2 * 100, 6)}\,\mathrm{cm}$ layer of insulation ($k = ${k2}\,\mathrm{W/m\,K}$) on the outside. Inside air is at $${Ti}^\circ\mathrm{C}$ ($h_i = ${hi}\,\mathrm{W/m^2K}$) and outside air at $${To}^\circ\mathrm{C}$ ($h_o = ${ho}\,\mathrm{W/m^2K}$). Assume steady one-dimensional conduction.`,
       concept: 'Thermal resistance network: conduction R = L/(kA), convection R = 1/(hA); resistances in series add, and q = ΔT_overall/R_total. Temperature drop across each layer = q × its resistance.',
       quantities: {
         q: Q('the rate of heat loss through the wall', q, 'W', { method: 'Add the four series resistances; q = (T_i − T_o)/R_tot.', working: `$${sR}$`, steps: [`$${sR}$`, L`$q = \dfrac{${Ti} - (${To})}{${fmt(Rt, 4)}} = ${u(q, 'W', 4)}$`], distractors: [(Ti - To) / (R1 + R2), (Ti - To) / Rt / A, (Ti - To) * (1 / Ri + 1 / R1 + 1 / R2 + 1 / Ro) / 100] }),

@@ -30,12 +30,12 @@ const hydrostatics = {
 const bernoulli = {
   id: 'fluids.bernoulli.contraction', course: 'fluids', topic: 'bernoulli', title: 'Continuity and Bernoulli in a pipe contraction',
   scenario(rng) {
-    const D1 = rng.pick([100, 150, 200]), D2 = D1 * rng.pick([0.5, 0.6, 0.75]), Qf = rng.pick([10, 15, 20, 30, 40]) / 1000;
+    const D1 = rng.pick([100, 150, 200]), D2 = Math.round(D1 * rng.pick([0.5, 0.6, 0.75])), Qf = rng.pick([10, 15, 20, 30, 40]) / 1000;
     const A1 = (Math.PI * (D1 / 1000) ** 2) / 4, A2 = (Math.PI * (D2 / 1000) ** 2) / 4, V1 = Qf / A1, V2 = Qf / A2, dp = (0.5 * 1000 * (V2 ** 2 - V1 ** 2)) / 1000;
     const sV = L`V = \dfrac{Q}{A}:\ V_1 = \dfrac{${Qf}}{${fmt(A1, 4)}} = ${u(V1, 'm/s', 4)},\ V_2 = \dfrac{${Qf}}{${fmt(A2, 4)}} = ${u(V2, 'm/s', 4)}`;
     return {
       params: { D1, D2, Q: Qf },
-      intro: L`Water ($\rho = 1000\,\mathrm{kg/m^3}$) flows at $${Qf * 1000}\,\mathrm{L/s}$ through a horizontal pipe that contracts from $${D1}\,\mathrm{mm}$ to $${fmt(D2)}\,\mathrm{mm}$ diameter. Assume steady, incompressible, frictionless flow.`,
+      intro: L`Water ($\rho = 1000\,\mathrm{kg/m^3}$) flows at $${fmt(Qf * 1000, 6)}\,\mathrm{L/s}$ through a horizontal pipe that contracts from $${D1}\,\mathrm{mm}$ to $${fmt(D2)}\,\mathrm{mm}$ diameter. Assume steady, incompressible, frictionless flow.`,
       concept: 'Continuity: Q = A₁V₁ = A₂V₂ for incompressible flow. Bernoulli along a streamline (steady, inviscid, incompressible): p + ½ρV² + ρgz = constant, so pressure falls where velocity rises.',
       quantities: {
         V1: Q('the velocity in the larger pipe', V1, 'm/s', { method: L`$V = Q/A$ with $A = \pi D^2/4$.`, working: `$${sV}$`, steps: [`$${sV}$`], distractors: [Qf / (Math.PI * (D1 / 1000) ** 2), V2, V1 * 1000] }),
@@ -65,7 +65,7 @@ const reynolds = {
     if (hf !== null) qs.hf = Q(L`the head loss over $${Ls}\,\mathrm{m}$ of pipe`, hf, 'm', { method: L`Laminar: $f = 64/Re$; Darcy–Weisbach $h_f = f\dfrac{L}{D}\dfrac{V^2}{2g}$.`, working: L`$f = 64/${fmt(Re, 4)} = ${fmt(64 / Re, 4)}$`, steps: [L`$f = 64/Re = ${fmt(64 / Re, 4)}$`, L`$h_f = ${fmt(64 / Re, 4)}\times\dfrac{${Ls}}{${D}}\times\dfrac{${V}^2}{2(9.81)} = ${u(hf, 'm', 4)}$`], distractors: [hf * 4, (64 / Re) * (V * V) / (2 * g), hf / 2] });
     return {
       params: { nu: F.nu, D, V, L: Ls },
-      intro: L`${F.n.charAt(0).toUpperCase() + F.n.slice(1)} (kinematic viscosity $\nu = ${fmt(F.nu)}\,\mathrm{m^2/s}$) flows with mean velocity $${V}\,\mathrm{m/s}$ in a pipe of diameter $${D * 1000}\,\mathrm{mm}$. Take $g = 9.81\,\mathrm{m/s^2}$.`,
+      intro: L`${F.n.charAt(0).toUpperCase() + F.n.slice(1)} (kinematic viscosity $\nu = ${fmt(F.nu)}\,\mathrm{m^2/s}$) flows with mean velocity $${V}\,\mathrm{m/s}$ in a pipe of diameter $${fmt(D * 1000, 6)}\,\mathrm{mm}$. Take $g = 9.81\,\mathrm{m/s^2}$.`,
       concept: 'The Reynolds number Re = VD/ν compares inertial to viscous effects. In pipes, flow is laminar for Re ≲ 2300 and turbulent for Re ≳ 4000. For laminar flow the Darcy friction factor is f = 64/Re.',
       quantities: qs,
       mcq: 'regime', short: 'Re', long: hf !== null ? ['Re', 'Q', 'hf'] : ['Re', 'Q', 'Vmax'],
@@ -182,7 +182,7 @@ const buck = {
     const D = Vout / Vin, dI = ((Vin - Vout) * D) / (fs * Lh), Imax = Io + dI / 2, Iin = Io * D;
     return {
       params: { Vin, Vout, fs, L: Lh, Io },
-      intro: L`An ideal (lossless) buck converter steps $${Vin}\,\mathrm{V}$ down to $${Vout}\,\mathrm{V}$ at a switching frequency of $${fs / 1000}\,\mathrm{kHz}$ with inductor $L = ${Lh * 1e6}\,\mu\mathrm{H}$, supplying a $${Io}\,\mathrm{A}$ load in continuous conduction.`,
+      intro: L`An ideal (lossless) buck converter steps $${Vin}\,\mathrm{V}$ down to $${Vout}\,\mathrm{V}$ at a switching frequency of $${fmt(fs / 1000, 6)}\,\mathrm{kHz}$ with inductor $L = ${fmt(Lh * 1e6, 6)}\,\mu\mathrm{H}$, supplying a $${Io}\,\mathrm{A}$ load in continuous conduction.`,
       concept: 'Buck converter in CCM: V_out = D V_in. While the switch is on, v_L = V_in − V_out for DT_s, so the inductor ripple ΔI = (V_in − V_out)D/(f_s L). The average inductor current equals the load current; lossless ⇒ P_in = P_out.',
       quantities: {
         D: Q('the duty cycle', D, '', { method: L`$D = V_{out}/V_{in}$.`, working: L`$${Vout}/${Vin}$`, steps: [L`$D = ${Vout}/${Vin} = ${fmt(D, 4)}$`], distractors: [1 - D, Vin / Vout / 10, 1 / (1 - D) / 10] }),
@@ -224,7 +224,7 @@ const ivCurve = {
     const Vmp = Number((Voc * vr).toFixed(3)), Imp = Number((Isc * ir).toFixed(2)), Pmp = Vmp * Imp, FF = Pmp / (Voc * Isc), eta = Pmp / (1000 * A);
     return {
       params: { Voc, Isc, Vmp, Imp, A },
-      intro: L`Under standard test conditions ($1000\,\mathrm{W/m^2}$, 25 °C) a solar cell of area $${A * 1e4}\,\mathrm{cm^2}$ has $V_{oc} = ${Voc}\,\mathrm{V}$, $I_{sc} = ${Isc}\,\mathrm{A}$, and its maximum power point is at $V_{mp} = ${Vmp}\,\mathrm{V}$, $I_{mp} = ${Imp}\,\mathrm{A}$.`,
+      intro: L`Under standard test conditions ($1000\,\mathrm{W/m^2}$, 25 °C) a solar cell of area $${fmt(A * 1e4, 6)}\,\mathrm{cm^2}$ has $V_{oc} = ${Voc}\,\mathrm{V}$, $I_{sc} = ${Isc}\,\mathrm{A}$, and its maximum power point is at $V_{mp} = ${Vmp}\,\mathrm{V}$, $I_{mp} = ${Imp}\,\mathrm{A}$.`,
       concept: 'Maximum power P_mp = V_mp I_mp. Fill factor FF = P_mp/(V_oc I_sc) measures how "square" the I–V curve is. Efficiency η = P_mp/(G × A).',
       quantities: {
         Pmp: Q('the maximum power', Pmp, 'W', { method: L`$P_{mp} = V_{mp}I_{mp}$.`, working: L`$${Vmp}\times${Imp}$`, steps: [L`$P_{mp} = ${Vmp}\times${Imp} = ${u(Pmp, 'W', 4)}$`], distractors: [Voc * Isc, Pmp / 2, Vmp * Isc] }),
@@ -246,9 +246,9 @@ const arrays = {
       intro: L`A PV module has $V_{oc} = ${Voc}\,\mathrm{V}$ and rated power $${Pm}\,\mathrm{W}$ at STC (25 °C). Its $V_{oc}$ temperature coefficient is $${beta}\,\%/^\circ\mathrm{C}$ and its power temperature coefficient is $${gam}\,\%/^\circ\mathrm{C}$. The inverter's maximum DC input voltage is $${Vmax}\,\mathrm{V}$ and the lowest expected cell temperature is $${Tmin}^\circ\mathrm{C}$.`,
       concept: 'Cell voltage rises as temperature falls, so the worst-case string voltage occurs at the coldest cell temperature: V_oc(T) = V_oc,STC[1 + β(T − 25)]. Modules in series add voltage; power falls at high cell temperature.',
       quantities: {
-        VocCold: Q(`the module open-circuit voltage at ${Tmin} °C`, VocCold, 'V', { method: L`$V_{oc}(T) = V_{oc,STC}[1 + \beta(T - 25)]$ with β as a fraction.`, working: L`$${Voc}[1 + (${beta / 100})(${Tmin} - 25)]$`, steps: [L`$V_{oc} = ${Voc}[1 + (${fmt(beta / 100)})(${Tmin - 25})] = ${u(VocCold, 'V', 4)}$`], distractors: [Voc * (1 - (beta / 100) * (Tmin - 25)), Voc, Voc * (1 + beta * (Tmin - 25) / 1000)] }),
+        VocCold: Q(`the module open-circuit voltage at ${Tmin} °C`, VocCold, 'V', { method: L`$V_{oc}(T) = V_{oc,STC}[1 + \beta(T - 25)]$ with β as a fraction.`, working: L`$${Voc}[1 + (${fmt(beta / 100, 6)})(${Tmin} - 25)]$`, steps: [L`$V_{oc} = ${Voc}[1 + (${fmt(beta / 100)})(${Tmin - 25})] = ${u(VocCold, 'V', 4)}$`], distractors: [Voc * (1 - (beta / 100) * (Tmin - 25)), Voc, Voc * (1 + beta * (Tmin - 25) / 1000)] }),
         N: Q('the maximum number of modules in series', N, 'modules', { tol: 0, absTol: 0.5, method: 'Divide the inverter limit by the cold-weather V_oc and round DOWN.', working: L`$${Vmax}/V_{oc,cold}$`, steps: [L`$${Vmax}/${fmt(VocCold, 4)} = ${fmt(Vmax / VocCold, 4)}$ → ${N} modules`], distractors: [Math.floor(Vmax / Voc), N + 1, Math.ceil(Vmax / VocCold)] }),
-        Phot: Q(`the module power at a cell temperature of ${Tcell} °C (STC irradiance)`, Phot, 'W', { method: L`$P(T) = P_{STC}[1 + \gamma(T - 25)]$.`, working: L`$${Pm}[1 + (${gam / 100})(${Tcell - 25})]$`, steps: [L`$P = ${Pm}[1 + (${fmt(gam / 100)})(${Tcell - 25})] = ${u(Phot, 'W', 4)}$`], distractors: [Pm, Pm * (1 - (gam / 100) * (Tcell - 25)), Pm * (1 + (gam / 100) * Tcell)] }),
+        Phot: Q(`the module power at a cell temperature of ${Tcell} °C (STC irradiance)`, Phot, 'W', { method: L`$P(T) = P_{STC}[1 + \gamma(T - 25)]$.`, working: L`$${Pm}[1 + (${fmt(gam / 100, 6)})(${Tcell - 25})]$`, steps: [L`$P = ${Pm}[1 + (${fmt(gam / 100)})(${Tcell - 25})] = ${u(Phot, 'W', 4)}$`], distractors: [Pm, Pm * (1 - (gam / 100) * (Tcell - 25)), Pm * (1 + (gam / 100) * Tcell)] }),
       },
       mcq: 'N', short: 'VocCold', long: ['VocCold', 'N', 'Phot'],
     };
@@ -264,7 +264,7 @@ const droop = {
     const df = -dPL / beta, dP1 = -(P1 / (R1 * f0)) * df, dP2 = -(P2 / (R2 * f0)) * df;
     return {
       params: { P1, R1, P2, R2, dPL },
-      intro: L`Two generators share a ${f0} Hz system (ignore load frequency-dependence): unit 1 rated $${P1}\,\mathrm{MW}$ with $${R1 * 100}\%$ droop, unit 2 rated $${P2}\,\mathrm{MW}$ with $${R2 * 100}\%$ droop. The load suddenly increases by $${dPL}\,\mathrm{MW}$. Find the new steady state after primary (droop) control acts.`,
+      intro: L`Two generators share a ${f0} Hz system (ignore load frequency-dependence): unit 1 rated $${P1}\,\mathrm{MW}$ with $${fmt(R1 * 100, 6)}\%$ droop, unit 2 rated $${P2}\,\mathrm{MW}$ with $${fmt(R2 * 100, 6)}\%$ droop. The load suddenly increases by $${dPL}\,\mathrm{MW}$. Find the new steady state after primary (droop) control acts.`,
       concept: 'Droop R (per unit on the unit rating): a frequency change Δf/f₀ produces ΔP/P_rated = −(Δf/f₀)/R. In steady state, the units together pick up the load change: Σ (P_i/(R_i f₀)) Δf = −ΔP_load.',
       quantities: {
         df: Q('the steady-state frequency change', df, 'Hz', { method: 'Each unit contributes P_rated/(R f₀) MW per Hz; sum them and divide the load change.', working: L`$\beta = \dfrac{${P1}}{${R1}\times50} + \dfrac{${P2}}{${R2}\times50}$ MW/Hz`, steps: [L`$\beta = ${fmt(P1 / (R1 * f0), 4)} + ${fmt(P2 / (R2 * f0), 4)} = ${fmt(beta, 4)}\,\mathrm{MW/Hz}$`, L`$\Delta f = -${dPL}/${fmt(beta, 4)} = ${u(df, 'Hz', 4)}$`], distractors: [-df, -dPL / (P1 + P2), (-dPL / beta) * f0] }),
@@ -284,7 +284,7 @@ const rocof = {
     const Ek = H * S, rocofv = (dP * f0) / (2 * H * S), t = (f0 - flim) / rocofv;
     return {
       params: { S, H, dP, flim },
-      intro: L`A $${f0}\,\mathrm{Hz}$ power system has $${S / 1000}\,\mathrm{GVA}$ of synchronous generation online with an average inertia constant $H = ${H}\,\mathrm{s}$. A $${dP}\,\mathrm{MW}$ generator suddenly trips.`,
+      intro: L`A $${f0}\,\mathrm{Hz}$ power system has $${fmt(S / 1000, 6)}\,\mathrm{GVA}$ of synchronous generation online with an average inertia constant $H = ${H}\,\mathrm{s}$. A $${dP}\,\mathrm{MW}$ generator suddenly trips.`,
       concept: 'Stored kinetic energy = H × S (MW·s). Immediately after a power imbalance ΔP, the swing equation gives RoCoF = ΔP f₀/(2HS). Less synchronous inertia (more inverter-based generation) ⇒ faster frequency fall.',
       quantities: {
         Ek: Q('the kinetic energy stored in the rotating machines', Ek / 1000, 'GW·s', { method: L`$E_k = HS$.`, working: L`$${H}\times${S}$ MW·s`, steps: [L`$E_k = ${H}\times${S} = ${fmt(Ek)}\,\mathrm{MW\,s} = ${u(Ek / 1000, 'GW\\cdot s', 4)}$`], distractors: [(H * S) / 2000, (2 * H * S) / 1000, S / H / 1000] }),
@@ -303,12 +303,12 @@ const voltageRise = {
     const dV = (P * R) / V, pct = (dV / V) * 100, Qabs = (P * R) / X; // per-phase-equivalent approximation on line-voltage base
     return {
       params: { V, R, X, P },
-      intro: L`A generator exporting $${P / 1e6}\,\mathrm{MW}$ at unity power factor is connected at the end of a $${V / 1000}\,\mathrm{kV}$ feeder with series impedance $Z = ${R} + j${X}\,\Omega$. Use the approximation $\Delta V \approx \dfrac{PR + QX}{V}$ (P, Q exported, V the nominal voltage).`,
+      intro: L`A generator exporting $${fmt(P / 1e6, 6)}\,\mathrm{MW}$ at unity power factor is connected at the end of a $${fmt(V / 1000, 6)}\,\mathrm{kV}$ feeder with series impedance $Z = ${R} + j${X}\,\Omega$. Use the approximation $\Delta V \approx \dfrac{PR + QX}{V}$ (P, Q exported, V the nominal voltage).`,
       concept: 'Power export through a feeder raises the voltage at the generator: ΔV ≈ (PR + QX)/V. On distribution feeders R/X is relatively high, so real-power export causes significant voltage rise; absorbing reactive power (Q < 0) can offset it.',
       quantities: {
-        dV: Q('the approximate voltage rise', dV, 'V', { method: L`$\Delta V \approx (PR + QX)/V$ with $Q = 0$.`, working: L`$${P / 1e6}\times10^6\times${R}/${V}$`, steps: [L`$\Delta V \approx \dfrac{${P / 1e6}\times10^6\times${R}}{${V}} = ${u(dV, 'V', 4)}$`], distractors: [(P * X) / V, (P * (R + X)) / V, (P * R) / (V * V)] }),
+        dV: Q('the approximate voltage rise', dV, 'V', { method: L`$\Delta V \approx (PR + QX)/V$ with $Q = 0$.`, working: L`$${fmt(P / 1e6, 6)}\times10^6\times${R}/${V}$`, steps: [L`$\Delta V \approx \dfrac{${fmt(P / 1e6, 6)}\times10^6\times${R}}{${V}} = ${u(dV, 'V', 4)}$`], distractors: [(P * X) / V, (P * (R + X)) / V, (P * R) / (V * V)] }),
         pct: Q('the voltage rise as a percentage of nominal voltage', pct, '%', { method: 'ΔV/V × 100.', working: L`$\Delta V = ${fmt(dV, 4)}$ V`, steps: [L`$${fmt(dV, 4)}/${V}\times100 = ${fmt(pct, 4)}\%$`], distractors: [pct * 10, (P * X) / V / V * 100, pct / 2] }),
-        Qabs: Q('the reactive power the generator must absorb to cancel the voltage rise', Qabs / 1e6, 'Mvar', { method: L`Set $PR + QX = 0$: $Q = -PR/X$.`, working: L`$|Q| = P R/X$`, steps: [L`$|Q| = \dfrac{${P / 1e6}\times${R}}{${X}} = ${u(Qabs / 1e6, 'Mvar', 4)}$`], distractors: [(P * X) / R / 1e6, P / 1e6, (P * R) / (X * 2) / 1e6] }),
+        Qabs: Q('the reactive power the generator must absorb to cancel the voltage rise', Qabs / 1e6, 'Mvar', { method: L`Set $PR + QX = 0$: $Q = -PR/X$.`, working: L`$|Q| = P R/X$`, steps: [L`$|Q| = \dfrac{${fmt(P / 1e6, 6)}\times${R}}{${X}} = ${u(Qabs / 1e6, 'Mvar', 4)}$`], distractors: [(P * X) / R / 1e6, P / 1e6, (P * R) / (X * 2) / 1e6] }),
       },
       mcq: 'dV', short: 'Qabs', long: ['dV', 'pct', 'Qabs'],
     };

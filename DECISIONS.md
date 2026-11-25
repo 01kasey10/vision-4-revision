@@ -22,3 +22,19 @@ Choices made where the spec was silent or ambiguous. Each is the option judged m
 - **Choice-type MCQs** may carry an explicit `question` phrasing; otherwise "Which of the following is …?".
 - **Assembly questions** use a RISC-V-style syntax with the instruction semantics stated in the prompt, so no prior knowledge of a specific ISA is assumed.
 - **Bank JSON files are the source of truth.** They were authored with throwaway helper scripts (not kept); edit the JSON directly.
+
+## Stage 3
+- **Readiness** = mean over prerequisite topics of recent accuracy (last 10 answers); a never-practised prerequisite counts as 0 (`CONFIG.readiness.unattemptedAccuracy`). "Revise these first" ranks prerequisites by that accuracy, lowest first.
+- **Preview sets**: 3 questions (one per preview topic, types rotated through MCQ/short/long). Preview answers go to `state.preview.history` and never affect revision stats, weekly progress, streaks or topic selection.
+- **Preview content**: 15 verified generators (3 per upcoming course) on each course's opening concepts. User-added upcoming courses get previews if bank questions are added with their course id.
+- **Graduation** copies the upcoming course (its id, code, name, topics) into the revision list with the chosen weight; topics that have preview generators immediately become selectable; others are shown as "no questions" until content is added.
+- **Practice button** (dashboard, weakest topics, readiness lists): a one-off question on that topic; it counts as a revision answer (it is genuine revision) and towards the week's answered count, but is not part of a weekly set.
+- **Course/topic editing**: renaming a topic keeps its id (history and generators stay linked); deleting a course or topic keeps its history. Weight 0 excludes a course.
+- **Dashboard "recent" accuracy**: per course = mean of the course's last 10 answers; the headline tile uses the last 30 answers overall. "Pick chance" = probability the topic is the first pick of a new set.
+- **Charts** use a palette checked with a colour-vision-deficiency validator in both themes; values are printed beside bars and every number is also available in the "All topics" table.
+
+## Stage 4
+- **Hosting**: GitHub Pages "deploy from branch main / root"; `.nojekyll` added. No push was made (owner's instruction); `DEPLOY.md` explains publishing with GitHub Desktop (keeps the included git history; no file-count limit) or the browser uploader (two batches, as it accepts ≤100 files at once).
+- **CI**: `.github/workflows/tests.yml` runs the full suite at 60 seeds per generator on each push (keeps CI under ~10 minutes); run 200+ seeds locally for releases.
+- **Keyboard shortcuts** only act when no text field is focused and no dialog is open.
+- **localStorage key** `v4r.state.v1`. Note that all repositories on the same `username.github.io` domain share one storage origin; the key is specific enough to avoid collisions.

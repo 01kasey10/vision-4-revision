@@ -51,6 +51,8 @@ function answerSummary(snap) {
   return '';
 }
 
+let reopen = null;
+
 export function renderSettings(app, root) {
   const s = app.state;
   const flags = s.flags.slice().reverse();
@@ -90,7 +92,7 @@ export function renderSettings(app, root) {
       <h2>Upcoming courses</h2>
       <p class="small muted">Prerequisite topics drive the readiness score. Once you've completed a course, "graduate" it into your revision courses with a relevance weight.</p>
       ${s.upcoming.map((u) => `<details class="course-block" data-up="${esc(u.id)}">
-        <summary><b>${esc(u.name)}</b><span class="muted small">${esc(u.code)} · ${u.prereqs.length} prerequisites</span></summary>
+        <summary><b>${esc(u.name)}</b><span class="muted small">${esc(u.code)} · ${u.prereqs.length} prerequisite${u.prereqs.length === 1 ? "" : "s"}</span></summary>
         <div style="padding:10px 0 6px 18px">
           <div class="row" style="margin-bottom:8px"><label class="small">Name <input type="text" class="u-name" value="${esc(u.name)}"></label>
             <label class="small">Code <input type="text" class="u-code" value="${esc(u.code)}" style="width:140px"></label></div>
@@ -149,15 +151,20 @@ export function renderSettings(app, root) {
   theme.value = s.settings.theme;
   theme.addEventListener('change', () => { s.settings.theme = theme.value; app.applyTheme(); app.save(); });
 
+  // Restore open sections / scroll position after a re-render triggered by an edit below.
+  if (reopen) {
+    for (const id of reopen.open) root.querySelector(`details[data-course="${CSS.escape(id)}"], details[data-up="${CSS.escape(id)}"], details[data-flag="${CSS.escape(id)}"]`)?.setAttribute('open', '');
+    const y = reopen.y;
+    reopen = null;
+    requestAnimationFrame(() => scrollTo(0, y));
+  }
   const openState = () => [...root.querySelectorAll('details[open]')].map((d) => d.dataset.course || d.dataset.up || d.dataset.flag).filter(Boolean);
+  // Re-render through the router: it replaces the root element, so this view's listeners are never duplicated.
   const rerender = (msg) => {
-    const open = openState();
+    reopen = { open: openState(), y: scrollY };
     app.save();
     if (msg) toast(msg);
-    const y = scrollY;
-    renderSettings(app, root);
-    for (const id of open) root.querySelector(`details[data-course="${id}"], details[data-up="${id}"], details[data-flag="${id}"]`)?.setAttribute('open', '');
-    scrollTo(0, y);
+    app.rerender();
   };
 
   root.addEventListener('click', async (e) => {

@@ -102,7 +102,7 @@ const rolling = {
     const sE = L`mgh = \tfrac12 mv^2 + \tfrac12 I\omega^2 = \tfrac12 mv^2\left(1 + ${S.kt}\right) \Rightarrow v = \sqrt{\dfrac{2gh}{1 + ${S.kt}}}`;
     return {
       params: { k: S.k, h, r, th },
-      intro: L`A ${S.name} ($I = ${S.kt}\,mr^2$) of radius $${r * 100}\,\mathrm{cm}$ is released from rest and rolls without slipping down a $${th}^\circ$ incline, descending a vertical height of $${h}\,\mathrm{m}$. Take $g = 9.81\,\mathrm{m/s^2}$.`,
+      intro: L`A ${S.name} ($I = ${S.kt}\,mr^2$) of radius $${fmt(r * 100, 6)}\,\mathrm{cm}$ is released from rest and rolls without slipping down a $${th}^\circ$ incline, descending a vertical height of $${h}\,\mathrm{m}$. Take $g = 9.81\,\mathrm{m/s^2}$.`,
       concept: 'Rolling without slipping: v = ωr, and total KE = ½mv² + ½Iω². Static friction does no work, so mechanical energy is conserved.',
       quantities: {
         v: Q('the speed of the centre of mass at the bottom', v, 'm/s', { method: 'Energy conservation including rotational KE, with ω = v/r.', working: `$${sE}$`, steps: [`$${sE}$`, L`$v = \sqrt{\dfrac{2(9.81)(${h})}{${fmt(1 + S.k, 4)}}} = ${u(v, 'm/s', 4)}$`], distractors: [Math.sqrt(2 * g * h), Math.sqrt(g * h), Math.sqrt((2 * g * h) / (1 + 1 / S.k))] }),
@@ -124,7 +124,7 @@ const spring = {
     const sW = L`\omega = \sqrt{k/m} = \sqrt{${k}/${m}} = ${u(w, 'rad/s', 4)}`;
     return {
       params: { m, k, A },
-      intro: L`A $${m}\,\mathrm{kg}$ mass on a frictionless horizontal surface is attached to a spring of stiffness $${k}\,\mathrm{N/m}$. It is pulled $${A * 100}\,\mathrm{cm}$ from equilibrium and released from rest.`,
+      intro: L`A $${m}\,\mathrm{kg}$ mass on a frictionless horizontal surface is attached to a spring of stiffness $${k}\,\mathrm{N/m}$. It is pulled $${fmt(A * 100, 6)}\,\mathrm{cm}$ from equilibrium and released from rest.`,
       concept: 'Simple harmonic motion: x(t) = A cos(ωt) with ω = √(k/m). Speed is greatest at equilibrium (Aω); total mechanical energy ½kA² is constant.',
       quantities: {
         T: Q('the period of oscillation', T, 's', { method: L`$T = 2\pi/\omega$ with $\omega = \sqrt{k/m}$.`, working: `$${sW}$`, steps: [`$${sW}$`, L`$T = 2\pi/\omega = ${u(T, 's', 4)}$`], distractors: [1 / w, 2 * Math.PI * Math.sqrt(k / m), w / (2 * Math.PI)] }),
@@ -145,7 +145,7 @@ const string = {
     const sV = L`v = \sqrt{T/\mu} = \sqrt{${Tn}/${fmt(mu)}} = ${u(v, 'm/s', 4)}`;
     return {
       params: { T: Tn, mu, L: Ls, n },
-      intro: L`A string of length $${Ls}\,\mathrm{m}$ and linear density $${mu * 1e3}\,\mathrm{g/m}$ is fixed at both ends and held at a tension of $${Tn}\,\mathrm{N}$.`,
+      intro: L`A string of length $${Ls}\,\mathrm{m}$ and linear density $${fmt(mu * 1e3, 6)}\,\mathrm{g/m}$ is fixed at both ends and held at a tension of $${Tn}\,\mathrm{N}$.`,
       concept: 'Wave speed on a string v = √(T/μ). With both ends fixed, standing waves fit a whole number of half-wavelengths: λₙ = 2L/n and fₙ = nv/(2L).',
       quantities: {
         v: Q('the wave speed on the string', v, 'm/s', { method: L`$v = \sqrt{T/\mu}$ with $\mu$ in kg/m.`, working: `$${sV}$`, steps: [`$${sV}$`], distractors: [Math.sqrt(Tn / (mu * 1e3)), Tn / mu / 1e3, Math.sqrt(Tn * mu)] }),

@@ -1,0 +1,14 @@
+name: tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pytest sympy numpy scipy CoolProp networkx
+      - name: Run all tests (60 seeds per generator in CI)
+        run: V4R_SEEDS=60 ./run_tests.sh
