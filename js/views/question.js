@@ -146,7 +146,11 @@ export function renderQuestion(app, root, ctx, opts = {}) {
   document.removeEventListener('keydown', keyHandler);
   keyHandler = (e) => {
     if (!root.isConnected) { document.removeEventListener('keydown', keyHandler); return; }
-    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.querySelector('dialog[open]')) return;
+    // Ignore keys that started in a form control or button (e.g. Enter that just submitted an answer and
+    // re-rendered the page must not also trigger "next").
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return;
+    if (e.target instanceof Element && e.target.closest('input, textarea, select, button, a, summary')) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
     const k = e.key.toLowerCase();
     if (slot.status === 'done' && (k === 'n' || (k === 'enter' && document.activeElement === document.body))) { root.querySelector('#next')?.click(); return; }
     if (q.type === 'mcq' && slot.status !== 'done') {

@@ -392,17 +392,18 @@ const series = {
 };
 
 // ---------------------------------------------------------------- Taylor series
+const ax = (a) => (a === 1 ? 'x' : `${a}x`); // 'x' rather than '1x'
 const TAYLOR_FUNCS = [
-  { name: 'exp', tex: (a) => L`e^{${a}x}`, py: (a) => `exp(${a}*x)`, f: (a, x) => Math.exp(a * x), c: (a, k) => a ** k / fact(k), parity: null,
-    series: (a) => L`e^{${a}x} = \sum_{k\ge0}\dfrac{(${a}x)^k}{k!}` },
-  { name: 'sin', tex: (a) => L`\sin(${a}x)`, py: (a) => `sin(${a}*x)`, f: (a, x) => Math.sin(a * x), c: (a, k) => (k % 2 ? ((-1) ** ((k - 1) / 2) * a ** k) / fact(k) : 0), parity: 1,
-    series: (a) => L`\sin(${a}x) = (${a}x) - \dfrac{(${a}x)^3}{3!} + \dfrac{(${a}x)^5}{5!} - \cdots` },
-  { name: 'cos', tex: (a) => L`\cos(${a}x)`, py: (a) => `cos(${a}*x)`, f: (a, x) => Math.cos(a * x), c: (a, k) => (k % 2 ? 0 : ((-1) ** (k / 2) * a ** k) / fact(k)), parity: 0,
-    series: (a) => L`\cos(${a}x) = 1 - \dfrac{(${a}x)^2}{2!} + \dfrac{(${a}x)^4}{4!} - \cdots` },
-  { name: 'log', tex: (a) => L`\ln(1 + ${a}x)`, py: (a) => `log(1 + ${a}*x)`, f: (a, x) => Math.log(1 + a * x), c: (a, k) => (k === 0 ? 0 : ((-1) ** (k + 1) * a ** k) / k), parity: null, minK: 1,
-    series: (a) => L`\ln(1 + u) = u - \dfrac{u^2}{2} + \dfrac{u^3}{3} - \cdots,\ u = ${a}x` },
-  { name: 'geom', tex: (a) => L`\dfrac{1}{1 - ${a}x}`, py: (a) => `1/(1 - ${a}*x)`, f: (a, x) => 1 / (1 - a * x), c: (a, k) => a ** k, parity: null,
-    series: (a) => L`\dfrac{1}{1-u} = 1 + u + u^2 + \cdots,\ u = ${a}x` },
+  { name: 'exp', tex: (a) => L`e^{${ax(a)}}`, py: (a) => `exp(${a}*x)`, f: (a, x) => Math.exp(a * x), c: (a, k) => a ** k / fact(k), parity: null,
+    series: (a) => L`e^{${ax(a)}} = \sum_{k\ge0}\dfrac{(${ax(a)})^k}{k!}` },
+  { name: 'sin', tex: (a) => L`\sin(${ax(a)})`, py: (a) => `sin(${a}*x)`, f: (a, x) => Math.sin(a * x), c: (a, k) => (k % 2 ? ((-1) ** ((k - 1) / 2) * a ** k) / fact(k) : 0), parity: 1,
+    series: (a) => L`\sin(${ax(a)}) = (${ax(a)}) - \dfrac{(${ax(a)})^3}{3!} + \dfrac{(${ax(a)})^5}{5!} - \cdots` },
+  { name: 'cos', tex: (a) => L`\cos(${ax(a)})`, py: (a) => `cos(${a}*x)`, f: (a, x) => Math.cos(a * x), c: (a, k) => (k % 2 ? 0 : ((-1) ** (k / 2) * a ** k) / fact(k)), parity: 0,
+    series: (a) => L`\cos(${ax(a)}) = 1 - \dfrac{(${ax(a)})^2}{2!} + \dfrac{(${ax(a)})^4}{4!} - \cdots` },
+  { name: 'log', tex: (a) => L`\ln(1 + ${ax(a)})`, py: (a) => `log(1 + ${a}*x)`, f: (a, x) => Math.log(1 + a * x), c: (a, k) => (k === 0 ? 0 : ((-1) ** (k + 1) * a ** k) / k), parity: null, minK: 1,
+    series: (a) => L`\ln(1 + u) = u - \dfrac{u^2}{2} + \dfrac{u^3}{3} - \cdots,\ u = ${ax(a)}` },
+  { name: 'geom', tex: (a) => L`\dfrac{1}{1 - ${ax(a)}}`, py: (a) => `1/(1 - ${a}*x)`, f: (a, x) => 1 / (1 - a * x), c: (a, k) => a ** k, parity: null,
+    series: (a) => L`\dfrac{1}{1-u} = 1 + u + u^2 + \cdots,\ u = ${ax(a)}` },
 ];
 
 const taylor = {
@@ -426,7 +427,7 @@ const taylor = {
       intro: L`Let $f(x) = ${ftex}$.`,
       concept: 'The Maclaurin series is f(x) = Σ f⁽ᵏ⁾(0)xᵏ/k!. It is usually fastest to substitute into a known series (eˣ, sin x, cos x, ln(1+x), 1/(1−x)) rather than differentiate repeatedly.',
       quantities: {
-        ck: Q(L`the coefficient of $x^{${k}}$ in the Maclaurin series of $f$`, ck, '', {
+        ck: Q(L`the coefficient of $${k === 1 ? 'x' : `x^{${k}}`}$ in the Maclaurin series of $f$`, ck, '', {
           method: 'Substitute into the known series for the basic function.', working: `$${F.series(a)}$`,
           steps: [`$${F.series(a)}$`, L`Coefficient of $x^{${k}}$: $${fmt(ck, 6)}$`], distractors: [Math.abs(ck) * (ck < 0 ? 1 : -1), a ** k, ck * fact(k), 1 / fact(k)],
           absTol: 1e-9,
@@ -518,7 +519,7 @@ const odes = {
     const ptxt = p === 0 ? '' : `+ ${p}y'`;
     return {
       params: { variant: 'second', p, q, y0, v0, t1, kind },
-      intro: L`Consider $y'' ${ptxt} + ${q}y = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$.`,
+      intro: L`Consider $y'' ${ptxt} + ${q === 1 ? '' : q}y = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$.`,
       concept: "For ay'' + by' + cy = 0, try y = e^{rt}: the characteristic equation ar² + br + c = 0 gives real distinct roots (overdamped), a repeated root (critically damped) or complex roots α ± jβ (underdamped: e^{αt}(A cos βt + B sin βt)).",
       quantities: {
         kind: { kind: 'choice', label: 'the type of response', question: 'How is the response classified?', options: opts, correct,
