@@ -52,13 +52,19 @@ for (const g of GENERATORS) {
           }
         }
         if (type === 'short') {
-          assert.ok(q.answer && Number.isFinite(q.answer.value), `${where}: answer not finite`);
-          assert.ok(checkShort(studentRound(q.answer.value), q.answer).ok, `${where}: 3 s.f. answer ${studentRound(q.answer.value)} rejected (true ${q.answer.value})`);
+          if (q.answer.kind === 'text') {
+            assert.ok(q.answer.accepted.length && q.answer.accepted.every((a) => checkShort(a, q.answer).ok), `${where}: accepted answer not accepted`);
+          } else {
+            assert.ok(q.answer && Number.isFinite(q.answer.value), `${where}: answer not finite`);
+            assert.ok(checkShort(studentRound(q.answer.value), q.answer).ok, `${where}: 3 s.f. answer ${studentRound(q.answer.value)} rejected (true ${q.answer.value})`);
+          }
         }
         if (type === 'long') {
           assert.ok(q.parts.length >= 2, `${where}: long needs ≥2 parts`);
           for (const p of q.parts) {
-            if (p.kind === 'numeric') {
+            if (p.kind === 'numeric' && p.answer.kind === 'text') {
+              assert.ok(checkShort(p.answer.accepted[0], p.answer).ok);
+            } else if (p.kind === 'numeric') {
               assert.ok(Number.isFinite(p.answer.value));
               assert.ok(checkShort(studentRound(p.answer.value), p.answer).ok, `${where} ${p.label}: 3 s.f. answer rejected`);
             } else {

@@ -9,11 +9,12 @@ from pathlib import Path
 
 import pytest
 
-from verify_calculus import VERIFIERS as CALC
-from verify_electronics import VERIFIERS as ELEC
+import importlib
 
 ROOT = Path(__file__).resolve().parents[2]
-VERIFIERS = {**ELEC, **CALC}
+VERIFIERS = {}
+for _f in sorted(Path(__file__).parent.glob('verify_*.py')):
+    VERIFIERS.update(importlib.import_module(_f.stem).VERIFIERS)
 SEEDS = int(os.environ.get('V4R_SEEDS', '200'))
 REL, ABS = 1e-6, 1e-9
 
@@ -48,11 +49,16 @@ def test_generator_answers_match_independent_recomputation(gen_id):
             continue
         for k, q in got.items():
             e = expected[k]
-            if q['kind'] == 'choice':
+            if q['kind'] == 'text':
+                norm = lambda z: str(z).strip().lower().replace(' ', '')
+                if not (isinstance(e, tuple) and e[0] == 'text' and norm(e[1]) in [norm(a) for a in q['accepted']]):
+                    failures.append(f"seed {rec['seed']} {k}: Python {e} not among accepted {q['accepted']}")
+            elif q['kind'] == 'choice':
                 if not (isinstance(e, tuple) and e[1] == q['correct']):
                     failures.append(f"seed {rec['seed']} {k}: JS correct option {q['correct']} vs Python {e}")
             else:
                 v = q['value']
-                if not (math.isfinite(v) and abs(v - e) <= max(REL * abs(e), ABS)):
+                rel = getattr(VERIFIERS[gen_id], 'rel', REL)  # verifiers using physical constants may set a looser tolerance
+                if not (math.isfinite(v) and abs(v - e) <= max(rel * abs(e), ABS)):
                     failures.append(f"seed {rec['seed']} {k}: JS {v!r} vs Python {e!r} params={rec['params']}")
     assert not failures, f'{len(failures)} mismatches, first 10:\n' + '\n'.join(failures[:10])

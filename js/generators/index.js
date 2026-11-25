@@ -3,8 +3,19 @@ import { makeRng } from '../rng.js';
 import { build } from './builder.js';
 import { ELECTRONICS_GENERATORS } from './electronics.js';
 import { CALCULUS_GENERATORS } from './calculus.js';
+import { PHYSICS_GENERATORS } from './physics.js';
+import { MECHANICS_GENERATORS } from './mechanics.js';
+import { LINALG_GENERATORS } from './linalg.js';
+import { ENERGY_GENERATORS } from './energy.js';
+import { THERMO_GENERATORS } from './thermo.js';
+import { SIGNALS_GENERATORS } from './signals.js';
+import { ARCH_GENERATORS } from './arch.js';
+import { ASTRO_GENERATORS } from './astro.js';
+import { GGM_GENERATORS } from './ggm.js';
 
-export const GENERATORS = [...ELECTRONICS_GENERATORS, ...CALCULUS_GENERATORS];
+export const GENERATORS = [
+  ...ELECTRONICS_GENERATORS, ...CALCULUS_GENERATORS, ...PHYSICS_GENERATORS, ...MECHANICS_GENERATORS, ...LINALG_GENERATORS, ...ENERGY_GENERATORS, ...THERMO_GENERATORS, ...SIGNALS_GENERATORS, ...ARCH_GENERATORS, ...ASTRO_GENERATORS, ...GGM_GENERATORS,
+];
 export const GENERATOR_BY_ID = new Map(GENERATORS.map((g) => [g.id, g]));
 
 export function generatorsFor(courseId, topicId) {
