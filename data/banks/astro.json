@@ -1,0 +1,285 @@
+{
+ "courseId": "astro",
+ "questions": [
+  {
+   "id": "astro-evo-001",
+   "topicId": "stellar-evolution",
+   "type": "mcq",
+   "prompt": "Which property of a star most strongly determines its life history and final fate?",
+   "choices": [
+    "Its initial mass",
+    "Its distance from Earth",
+    "Its colour when observed from Earth",
+    "Its age"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Think of what controls the core pressure and temperature.",
+    "More massive stars burn fuel much faster.",
+    "Initial mass sets luminosity, lifetime and end state."
+   ],
+   "solution": [
+    "Initial mass (with a smaller role for composition) sets the core conditions, luminosity (L ∝ M^~3.5), lifetime and end state: white dwarf (low mass), neutron star or black hole (high mass)."
+   ]
+  },
+  {
+   "id": "astro-evo-002",
+   "topicId": "stellar-evolution",
+   "type": "short",
+   "prompt": "Using the approximation t_MS ≈ 10 Gyr × (M/M☉)^(−2.5), estimate the main-sequence lifetime of a 4 M☉ star.",
+   "answer": {
+    "kind": "numeric",
+    "value": 0.3125,
+    "unit": "Gyr",
+    "tol": 0.02
+   },
+   "hints": [
+    "Lifetime ∝ fuel/luminosity ∝ M/M^3.5.",
+    "Substitute M = 4.",
+    "10 × 4^(−2.5) = 10/32."
+   ],
+   "solution": [
+    "t ≈ 10 × 4^(−2.5) = 10/32 = 0.3125 Gyr ≈ 310 million years."
+   ],
+   "check": {
+    "python": "10*4**-2.5"
+   }
+  },
+  {
+   "id": "astro-evo-003",
+   "topicId": "stellar-evolution",
+   "type": "mcq",
+   "prompt": "What will the Sun become at the end of its life?",
+   "choices": [
+    "A black hole",
+    "A neutron star after a supernova",
+    "A white dwarf, after a red-giant phase and planetary nebula",
+    "A brown dwarf"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Supernovae and neutron stars require stars above about 8 M☉.",
+    "The Sun will become a red giant, then shed its outer layers.",
+    "The exposed carbon–oxygen core is a white dwarf."
+   ],
+   "solution": [
+    "After the main sequence the Sun becomes a red giant, burns helium, sheds its envelope as a planetary nebula, and leaves a carbon–oxygen white dwarf supported by electron degeneracy pressure."
+   ]
+  },
+  {
+   "id": "astro-evo-004",
+   "topicId": "stellar-evolution",
+   "type": "long",
+   "prompt": "Main-sequence stars approximately obey L ∝ M^3.5.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "How many times more luminous is a 2 M☉ main-sequence star than the Sun?",
+     "answer": {
+      "kind": "numeric",
+      "value": 11.313708498984761,
+      "unit": "",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Describe the main stages of evolution of a 1 M☉ star from the main sequence to its end state.",
+     "model": "Main sequence: core hydrogen fusion (~10 Gyr). Core H exhausted → core contracts, shell H burning, envelope expands → red giant. Helium flash/ignition → core He burning (horizontal branch/red clump). Core He exhausted → asymptotic giant branch with shell burning and strong mass loss. Envelope ejected as a planetary nebula; the remaining C/O core cools as a white dwarf.",
+     "rubric": [
+      "Main sequence: core H fusion",
+      "Red giant after core H exhausted; later He burning",
+      "Planetary nebula and white dwarf end state"
+     ]
+    }
+   ],
+   "hints": [
+    "Ratio = (M/M☉)^3.5.",
+    "2^3.5.",
+    "≈ 11.3."
+   ],
+   "solution": [
+    "(a) 2^3.5 = 11.3.",
+    "(b) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "2**3.5"
+     }
+    }
+   }
+  },
+  {
+   "id": "astro-gal-001",
+   "topicId": "galaxies",
+   "type": "mcq",
+   "prompt": "What type of galaxy is the Milky Way?",
+   "choices": [
+    "Elliptical",
+    "Barred spiral",
+    "Irregular",
+    "Lenticular (S0) without spiral arms"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Our galaxy has a disc with spiral arms.",
+    "Infrared surveys show an elongated central structure.",
+    "It is a barred spiral (SBbc)."
+   ],
+   "solution": [
+    "The Milky Way is a barred spiral galaxy (roughly SBbc), with a central bar, disc and spiral arms, and a halo."
+   ]
+  },
+  {
+   "id": "astro-gal-002",
+   "topicId": "galaxies",
+   "type": "mcq",
+   "prompt": "Which observation is a key piece of evidence for dark matter in galaxies?",
+   "choices": [
+    "Galaxies are redshifted",
+    "Spiral galaxy rotation curves stay roughly flat far beyond the visible disc",
+    "Stars are hotter in the centre",
+    "Galaxies emit radio waves"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Compare the orbital speeds expected from visible matter with those observed.",
+    "If most mass were in the visible disc, speeds would fall as 1/√r far out.",
+    "Flat curves imply mass increasing with radius."
+   ],
+   "solution": [
+    "Outer stars and gas orbit faster than visible mass can explain: v stays nearly constant with r, so enclosed mass M(r) ∝ r keeps growing — unseen (dark) matter in an extended halo."
+   ]
+  },
+  {
+   "id": "astro-gal-003",
+   "topicId": "galaxies",
+   "type": "short",
+   "prompt": "The Sun orbits the Galactic centre at about 220 km/s at a radius of 8.0 kpc. Assuming a circular orbit and spherically distributed mass, estimate the mass enclosed within the Sun's orbit in solar masses. (G = 6.674 × 10⁻¹¹ N m² kg⁻², 1 kpc = 3.086 × 10¹⁹ m, M☉ = 1.989 × 10³⁰ kg.)",
+   "answer": {
+    "kind": "numeric",
+    "value": 90014046389.09267,
+    "unit": "M☉",
+    "tol": 0.02
+   },
+   "hints": [
+    "Gravity provides the centripetal force: GMm/r² = mv²/r.",
+    "M = v²r/G in SI units, then divide by M☉.",
+    "v = 2.2 × 10⁵ m/s, r = 2.47 × 10²⁰ m."
+   ],
+   "solution": [
+    "M = v²r/G = (2.2 × 10⁵)²(8 × 3.086 × 10¹⁹)/(6.674 × 10⁻¹¹) = 1.79 × 10⁴¹ kg.",
+    "In solar masses: ≈ 9.0 × 10¹⁰ M☉."
+   ],
+   "check": {
+    "python": "(220e3)**2 * 8 * 3.086e19 / 6.674e-11 / 1.989e30"
+   }
+  },
+  {
+   "id": "astro-hr-001",
+   "topicId": "stellar-props",
+   "type": "mcq",
+   "prompt": "Where do white dwarfs lie on the Hertzsprung–Russell diagram (temperature decreasing to the right, luminosity increasing upwards)?",
+   "choices": [
+    "Upper right",
+    "Upper left",
+    "Lower left",
+    "Lower right"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "White dwarfs are hot but tiny.",
+    "Small radius means low luminosity even at high temperature (L ∝ R²T⁴).",
+    "Hot = left; faint = bottom."
+   ],
+   "solution": [
+    "White dwarfs are hot (left) and very small, hence faint (bottom): lower left. Red giants are upper right; red dwarfs lower right."
+   ]
+  },
+  {
+   "id": "astro-cos-001",
+   "topicId": "cosmology",
+   "type": "mcq",
+   "prompt": "Which observation is direct evidence that the early Universe was hot and dense?",
+   "choices": [
+    "The cosmic microwave background (CMB) radiation",
+    "The existence of the Moon",
+    "Sunspots",
+    "Stellar parallax"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Look for relic radiation from an early epoch.",
+    "A near-perfect blackbody at ~2.7 K fills the sky.",
+    "It is the redshifted glow from when the Universe became transparent."
+   ],
+   "solution": [
+    "The CMB is a near-perfect 2.725 K blackbody filling the sky: radiation released ~380 000 years after the Big Bang and redshifted by expansion — strong evidence for a hot, dense early Universe (along with light-element abundances)."
+   ]
+  },
+  {
+   "id": "astro-gal-004",
+   "topicId": "galaxies",
+   "type": "long",
+   "prompt": "The Milky Way's rotation curve is approximately flat at v = 220 km/s from 8 kpc out to at least 16 kpc. Assume circular orbits and a spherical mass distribution (G = 6.674 × 10⁻¹¹ N m² kg⁻², 1 kpc = 3.086 × 10¹⁹ m, M☉ = 1.989 × 10³⁰ kg).",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "Estimate the mass enclosed within 16 kpc, in solar masses.",
+     "answer": {
+      "kind": "numeric",
+      "value": 180028092778.18533,
+      "unit": "M☉",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "By what factor does the enclosed mass increase from 8 kpc to 16 kpc?",
+     "answer": {
+      "kind": "numeric",
+      "value": 2,
+      "unit": "",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Most of the Milky Way's visible stars lie within about 15 kpc and are concentrated towards the centre. Explain what your answer to (b) implies.",
+     "model": "For a flat rotation curve M(r) = v²r/G grows linearly with r, so the enclosed mass doubles between 8 and 16 kpc even though little additional starlight is added there. Most of the mass at large radii is therefore non-luminous — dark matter in an extended halo.",
+     "rubric": [
+      "M(r) ∝ r for a flat rotation curve",
+      "Visible matter does not increase proportionally",
+      "Infers an extended dark-matter halo"
+     ]
+    }
+   ],
+   "hints": [
+    "Equate gravitational and centripetal acceleration: M = v²r/G.",
+    "With v constant, M ∝ r.",
+    "(a) (2.2 × 10⁵)² × 16 × 3.086 × 10¹⁹ / G, then ÷ M☉; (b) 16/8."
+   ],
+   "solution": [
+    "(a) M = v²r/G = 3.58 × 10⁴¹ kg ≈ 1.8 × 10¹¹ M☉.",
+    "(b) M ∝ r, so the factor is 16/8 = 2.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "(220e3)**2 * 16 * 3.086e19 / 6.674e-11 / 1.989e30"
+     },
+     "(b)": {
+      "python": "((220e3)**2*16/6.674e-11)/((220e3)**2*8/6.674e-11)"
+     }
+    }
+   }
+  }
+ ]
+}

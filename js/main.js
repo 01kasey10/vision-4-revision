@@ -7,6 +7,9 @@ import { $, $$, toast } from './ui.js';
 import { renderWeek } from './views/week.js';
 import { renderQuestion } from './views/question.js';
 import { renderSettings } from './views/settings.js';
+import { renderDashboard } from './views/dashboard.js';
+import { renderUpcoming, renderPreviewQuestion } from './views/upcoming.js';
+import { renderPractice } from './views/practice.js';
 
 window.__v4rStarted = true;
 
@@ -29,7 +32,8 @@ function route() {
   app.save();
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const name = parts[0] || 'week';
-  $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === (name === 'q' ? 'week' : name)));
+  const navName = { q: 'week', preview: 'upcoming', practice: 'dashboard' }[name] || name;
+  $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.route === navName));
   // Replace the root element so listeners from the previous view are dropped.
   const fresh = app.root.cloneNode(false);
   app.root.replaceWith(fresh);
@@ -37,6 +41,10 @@ function route() {
   window.scrollTo(0, 0);
   if (name === 'q') renderQuestion(app, fresh, { week: parts[1], set: +parts[2], item: +parts[3], slot: +parts[4] });
   else if (name === 'settings') renderSettings(app, fresh);
+  else if (name === 'dashboard') renderDashboard(app, fresh);
+  else if (name === 'upcoming') renderUpcoming(app, fresh);
+  else if (name === 'preview') renderPreviewQuestion(app, fresh, parts[1], +parts[2]);
+  else if (name === 'practice') renderPractice(app, fresh, parts[1], parts[2], parts[3] === 'new');
   else renderWeek(app, fresh);
 }
 
@@ -54,7 +62,7 @@ async function start() {
   if (!storageAvailable()) toast('Browser storage is unavailable: progress will not persist. Use Export.');
   window.addEventListener('hashchange', route);
   // Roll over to the new week if the tab is left open across Monday 00:00 Sydney time.
-  setInterval(() => { if (weekKey() !== app.currentWeek && !location.hash.startsWith('#/q/')) route(); }, 60_000);
+  setInterval(() => { if (weekKey() !== app.currentWeek && !/^#\/(q|preview|practice)\//.test(location.hash)) route(); }, 60_000);
   route();
 }
 

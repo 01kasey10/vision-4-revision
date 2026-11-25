@@ -1,6 +1,7 @@
 // Persistent app state in localStorage, plus JSON export/import.
 import { CONFIG } from './config.js';
 import { DEFAULT_COURSES } from './data/courses.js';
+import { DEFAULT_UPCOMING } from './data/upcoming.js';
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -9,11 +10,14 @@ export function defaultState() {
     app: 'vision-4-revision', version: CONFIG.stateVersion, createdAt: new Date().toISOString(),
     settings: { theme: 'auto' },
     courses: clone(DEFAULT_COURSES),
-    upcoming: [],
+    upcoming: clone(DEFAULT_UPCOMING),
+    upcomingInitialised: true,
+    graduated: [],
     weeks: {},
     history: [],
     flags: [],
-    preview: { history: [] },
+    preview: { history: [], sets: {} },
+    practice: null,
   };
 }
 
@@ -24,7 +28,11 @@ export function migrate(s) {
   out.settings = { ...d.settings, ...(s.settings || {}) };
   out.preview = { ...d.preview, ...(s.preview || {}) };
   for (const k of ['weeks']) if (typeof out[k] !== 'object' || !out[k]) out[k] = {};
-  for (const k of ['history', 'flags', 'courses', 'upcoming']) if (!Array.isArray(out[k])) out[k] = d[k];
+  for (const k of ['history', 'flags', 'courses', 'upcoming', 'graduated']) if (!Array.isArray(out[k])) out[k] = d[k];
+  if (!Array.isArray(out.preview.history)) out.preview.history = [];
+  if (typeof out.preview.sets !== 'object' || !out.preview.sets) out.preview.sets = {};
+  // States saved before upcoming courses existed get the defaults once.
+  if (!s.upcomingInitialised) { out.upcoming = d.upcoming; out.upcomingInitialised = true; }
   out.version = CONFIG.stateVersion;
   return out;
 }

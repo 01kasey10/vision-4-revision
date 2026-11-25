@@ -33,3 +33,12 @@ export function scoreClass(score) {
   if (score > 0) return 'mid';
   return 'bad';
 }
+
+/** Hover/focus tooltips for any element with data-tip inside root (one shared tooltip element). */
+export function bindTooltips(root) {
+  let tip = document.getElementById('v4r-tooltip');
+  if (!tip) { tip = document.createElement('div'); tip.id = 'v4r-tooltip'; tip.className = 'tooltip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.classList.add('show'); tip.style.left = `${Math.min(x + 14, innerWidth - tip.offsetWidth - 8)}px`; tip.style.top = `${y + 14}px`; };
+  root.addEventListener('mousemove', (e) => { const el = e.target.closest('[data-tip]'); if (el) show(el, e.clientX, e.clientY); else tip.classList.remove('show'); });
+  root.addEventListener('mouseleave', () => tip.classList.remove('show'));
+}

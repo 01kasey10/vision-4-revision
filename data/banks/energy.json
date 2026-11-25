@@ -1,0 +1,116 @@
+{
+ "courseId": "energy",
+ "questions": [
+  {
+   "id": "energy-res-001",
+   "topicId": "resources",
+   "type": "mcq",
+   "prompt": "In energy resource terminology, <b>reserves</b> differ from <b>resources</b> because reserves are:",
+   "choices": [
+    "all fossil fuel thought to exist",
+    "the portion that is identified and economically and technically recoverable today",
+    "only renewable sources",
+    "fuel already extracted and in storage"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Resources are a broad estimate; reserves are a subset.",
+    "Reserves depend on geology, technology and price.",
+    "Reserves = known + economically recoverable now."
+   ],
+   "solution": [
+    "Resources include undiscovered and currently uneconomic deposits; reserves are the identified portion that can be extracted economically with current technology. Reserves change with prices and technology."
+   ]
+  },
+  {
+   "id": "energy-res-002",
+   "topicId": "resources",
+   "type": "short",
+   "prompt": "A country has proven coal reserves of 1200 Mt and produces 80 Mt per year. What is its reserves-to-production (R/P) ratio?",
+   "answer": {
+    "kind": "numeric",
+    "value": 15,
+    "unit": "years",
+    "tol": 0.02
+   },
+   "hints": [
+    "R/P = reserves ÷ annual production.",
+    "1200 / 80.",
+    "15 years."
+   ],
+   "solution": [
+    "R/P = 1200/80 = 15 years at current production."
+   ],
+   "check": {
+    "python": "1200/80"
+   }
+  },
+  {
+   "id": "energy-res-003",
+   "topicId": "resources",
+   "type": "mcq",
+   "prompt": "Which of these energy sources is <b>not</b> renewable on human time-scales?",
+   "choices": [
+    "Wind",
+    "Solar",
+    "Uranium (nuclear fission)",
+    "Hydro"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Renewable sources are replenished by natural flows at least as fast as they are used.",
+    "Wind, solar and hydro are driven by the Sun's ongoing input.",
+    "Uranium is a finite mineral deposit."
+   ],
+   "solution": [
+    "Wind, solar and hydro are continually replenished by solar energy. Uranium ore is a finite stock — nuclear is low-carbon but not renewable."
+   ]
+  },
+  {
+   "id": "energy-res-004",
+   "topicId": "resources",
+   "type": "long",
+   "prompt": "Global primary energy use is about 600 EJ per year. Take 1 year = 3.156 × 10⁷ s.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What average power (in TW) does this correspond to?",
+     "answer": {
+      "kind": "numeric",
+      "value": 19.011406844106464,
+      "unit": "TW",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Explain two reasons why an R/P ratio can be a misleading estimate of how long a resource will last.",
+     "model": "R/P assumes constant production and fixed reserves. In practice production usually grows (shortening the time), while reserves grow as new deposits are found and as higher prices or better technology make more of the resource economic (lengthening it). Demand may also fall due to substitution or policy.",
+     "rubric": [
+      "Production is not constant (e.g. growth)",
+      "Reserves change with discovery, price, technology",
+      "Concludes R/P is a snapshot, not a forecast"
+     ]
+    }
+   ],
+   "hints": [
+    "Power = energy / time.",
+    "600 × 10¹⁸ J / 3.156 × 10⁷ s.",
+    "≈ 1.9 × 10¹³ W."
+   ],
+   "solution": [
+    "(a) 600e18/3.156e7 = 1.90 × 10¹³ W ≈ 19 TW.",
+    "(b) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "600e18/3.156e7/1e12"
+     }
+    }
+   }
+  }
+ ]
+}

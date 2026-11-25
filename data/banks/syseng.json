@@ -1,0 +1,915 @@
+{
+ "courseId": "syseng",
+ "questions": [
+  {
+   "id": "syseng-req-001",
+   "topicId": "stakeholders",
+   "type": "mcq",
+   "prompt": "Which of the following is the best-written (verifiable) requirement?",
+   "choices": [
+    "The pump shall be easy to maintain.",
+    "The pump shall deliver at least 20 L/min at an outlet pressure of 2 bar.",
+    "The pump should be as efficient as possible.",
+    "The pump shall use modern technology."
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "A good requirement is unambiguous, measurable and verifiable.",
+    "Look for a quantity, a unit and a condition that a test could check.",
+    "Only one option states a measurable threshold under defined conditions."
+   ],
+   "solution": [
+    "\"Easy to maintain\", \"as efficient as possible\" and \"modern technology\" are vague and cannot be verified objectively.",
+    "\"At least 20 L/min at 2 bar\" states a measurable performance threshold under a defined condition, using \"shall\"."
+   ]
+  },
+  {
+   "id": "syseng-req-002",
+   "topicId": "stakeholders",
+   "type": "mcq",
+   "prompt": "Which of these is a <i>non-functional</i> requirement for a weather-station data logger?",
+   "choices": [
+    "The logger shall record air temperature.",
+    "The logger shall transmit readings to the server.",
+    "The logger shall operate at ambient temperatures from −10 °C to 50 °C.",
+    "The logger shall compute the hourly mean wind speed."
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Functional requirements say what the system must do; non-functional ones constrain how well or under what conditions.",
+    "Recording, transmitting and computing are all functions.",
+    "Environmental operating range is a constraint/quality attribute."
+   ],
+   "solution": [
+    "Recording, transmitting and computing are functions (what the system does).",
+    "An operating temperature range is an environmental/performance constraint → non-functional."
+   ]
+  },
+  {
+   "id": "syseng-req-003",
+   "topicId": "stakeholders",
+   "type": "mcq",
+   "prompt": "In requirements analysis, a <i>stakeholder need</i> differs from a <i>system requirement</i> mainly because the need is:",
+   "choices": [
+    "expressed in the stakeholder's language about the problem, while the requirement is a precise, verifiable statement of what the system shall do",
+    "always quantitative, while requirements are qualitative",
+    "written by the engineering team, while requirements are written by the customer",
+    "only relevant during the operations phase"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Think about the transformation from \"what people want\" to \"what we will build and test\".",
+    "Needs describe problems/outcomes; requirements are engineered, measurable statements.",
+    "Needs are translated into verifiable \"shall\" statements."
+   ],
+   "solution": [
+    "Stakeholder needs capture expectations in the stakeholders' terms (often qualitative).",
+    "Requirements analysis transforms them into precise, verifiable system requirements, traceable back to the needs."
+   ]
+  },
+  {
+   "id": "syseng-req-004",
+   "topicId": "stakeholders",
+   "type": "long",
+   "prompt": "A community group wants a solar-powered water pump for a remote village well.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "written",
+     "prompt": "Identify four distinct stakeholders and one need for each.",
+     "model": "Villagers/users (reliable daily water supply); local maintenance technician (simple repairs with locally available parts); funding NGO (low life-cycle cost, measurable impact); local water authority/regulator (water quality and safe installation). Others: installer, manufacturer, neighbouring well users.",
+     "rubric": [
+      "Four distinct, relevant stakeholders",
+      "A plausible need for each",
+      "Includes at least one non-user stakeholder (e.g. maintainer, funder, regulator)"
+     ]
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Convert one of those needs into a well-formed, verifiable requirement and state how it would be verified.",
+     "model": "E.g. \"The system shall deliver at least 5 m³ of water per day from a 30 m head under an average daily insolation of 5 kWh/m².\" Verified by test: run for a week at the site (or a test rig at 30 m head) logging flow and insolation.",
+     "rubric": [
+      "Uses \"shall\" with a single, measurable criterion",
+      "Includes conditions (head, insolation, etc.)",
+      "Names an appropriate verification method (test/analysis/inspection/demonstration)"
+     ]
+    }
+   ],
+   "hints": [
+    "Stakeholders include anyone affected by or affecting the system across its life cycle.",
+    "Think users, maintainers, funders, regulators, installers.",
+    "A requirement needs a measurable threshold and conditions."
+   ],
+   "solution": [
+    "See the model answers for each part."
+   ]
+  },
+  {
+   "id": "syseng-life-001",
+   "topicId": "lifecycle",
+   "type": "mcq",
+   "prompt": "In the V-model, the right-hand activity that verifies the <i>system requirements</i> (left side) is:",
+   "choices": [
+    "unit testing",
+    "system verification (system-level testing)",
+    "integration testing of subsystems",
+    "operational acceptance/validation with users"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Each level on the left is paired with a test level at the same height on the right.",
+    "Detailed design ↔ unit test; architecture ↔ integration; system requirements ↔ system verification; stakeholder needs ↔ validation.",
+    "The system-requirements level pairs with system verification."
+   ],
+   "solution": [
+    "V-model pairs: stakeholder requirements ↔ acceptance/validation; system requirements ↔ system verification; architecture/subsystem design ↔ integration testing; detailed design ↔ unit testing."
+   ]
+  },
+  {
+   "id": "syseng-life-002",
+   "topicId": "lifecycle",
+   "type": "mcq",
+   "prompt": "Why do systems engineers put so much effort into requirements and design reviews early in the life cycle?",
+   "choices": [
+    "Reviews are required by law for all projects",
+    "The cost of correcting a defect grows rapidly the later it is found, while most life-cycle cost is committed early",
+    "Early phases have the largest budgets",
+    "Testing is impossible without reviews"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Think about committed cost versus spent cost over the life cycle.",
+    "Decisions made in concept/design lock in most of the life-cycle cost.",
+    "Fixing a requirement error in operation can cost orders of magnitude more than fixing it on paper."
+   ],
+   "solution": [
+    "Although little money is spent early, decisions made then commit most of the life-cycle cost.",
+    "A defect found in requirements review is cheap to fix; the same defect found in integration or operation needs redesign, rework and retesting."
+   ]
+  },
+  {
+   "id": "syseng-life-003",
+   "topicId": "lifecycle",
+   "type": "mcq",
+   "prompt": "Which life-cycle stage typically accounts for the largest share of total cost for a long-lived infrastructure system (e.g. a power station)?",
+   "choices": [
+    "Concept",
+    "Development",
+    "Production/construction",
+    "Operations and maintenance (utilisation and support)"
+   ],
+   "answerIndex": 3,
+   "hints": [
+    "Think about how long each stage lasts.",
+    "A power station operates for 30–50 years.",
+    "Fuel, staffing and maintenance over decades dominate."
+   ],
+   "solution": [
+    "For long-lived systems, utilisation and support (operations, maintenance, fuel, staff) over decades usually dominates life-cycle cost, which is why design decisions that affect O&M matter so much."
+   ]
+  },
+  {
+   "id": "syseng-life-004",
+   "topicId": "lifecycle",
+   "type": "long",
+   "prompt": "The V-model.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "written",
+     "prompt": "Sketch (describe) the V-model, naming at least four levels on each side and how they are paired.",
+     "model": "Left (decomposition and definition): stakeholder needs/concept of operations → system requirements → architecture/subsystem design → detailed component design; bottom: implementation. Right (integration and verification): unit/component test ↔ detailed design; integration test ↔ architecture; system verification ↔ system requirements; acceptance/validation ↔ stakeholder needs.",
+     "rubric": [
+      "Correct left-side levels in order",
+      "Correct right-side levels in order",
+      "Correct horizontal pairing"
+     ]
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Explain what traceability is and why it is needed in the V-model.",
+     "model": "Traceability links each requirement up to its source need and down to design elements and the verification activities that prove it. It allows impact analysis when requirements change, shows every requirement is verified (no gaps), and shows every design feature is justified (no gold-plating).",
+     "rubric": [
+      "Bidirectional links: needs ↔ requirements ↔ design ↔ tests",
+      "Ensures every requirement is verified",
+      "Supports change impact analysis / avoids unjustified features"
+     ]
+    }
+   ],
+   "hints": [
+    "The left leg decomposes; the right leg integrates and verifies.",
+    "Each left level defines what the matching right level tests.",
+    "Traceability is the set of links that makes the pairing auditable."
+   ],
+   "solution": [
+    "See the model answers."
+   ]
+  },
+  {
+   "id": "syseng-func-001",
+   "topicId": "functional",
+   "type": "mcq",
+   "prompt": "A functional decomposition should describe:",
+   "choices": [
+    "which components will be purchased",
+    "what the system must do, independent of how it is implemented",
+    "the project schedule",
+    "the physical layout of the hardware"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Functions are verb–noun statements of transformation.",
+    "Physical architecture comes later, when functions are allocated to components.",
+    "Keep \"what\" separate from \"how\"."
+   ],
+   "solution": [
+    "Functional decomposition breaks a top-level function into sub-functions (verb–noun), solution-neutral.",
+    "Functions are later allocated to physical components in the architecture."
+   ]
+  },
+  {
+   "id": "syseng-func-002",
+   "topicId": "functional",
+   "type": "mcq",
+   "prompt": "In a Functional Flow Block Diagram (FFBD), an AND junction means:",
+   "choices": [
+    "exactly one of the branches is executed",
+    "all of the branches are executed (possibly in parallel)",
+    "the branches are executed in random order, once only if a condition holds",
+    "the function is optional"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "FFBDs use AND and OR junctions to show parallel and alternative paths.",
+    "OR = one path chosen; AND = all paths required.",
+    "AND: all branches must complete before the flow continues."
+   ],
+   "solution": [
+    "AND: all branches are performed (they may be concurrent) before the join.",
+    "OR: only one of the alternative branches is taken."
+   ]
+  },
+  {
+   "id": "syseng-func-003",
+   "topicId": "functional",
+   "type": "long",
+   "prompt": "A drone delivers small medical parcels between hospitals.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "written",
+     "prompt": "Decompose the top-level function \"Deliver parcel\" into 5–8 sub-functions (verb–noun form) in a sensible sequence.",
+     "model": "Receive delivery request → Load and secure parcel → Plan route → Take off → Navigate to destination (incl. avoid obstacles, maintain communication) → Land at destination → Release parcel and confirm delivery → Return to base/recharge.",
+     "rubric": [
+      "Verb–noun form",
+      "Solution-neutral (no specific components)",
+      "Logical sequence covering the mission end to end",
+      "Reasonable granularity (5–8 functions)"
+     ]
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Choose one sub-function and allocate it to physical components, explaining the interface between them.",
+     "model": "E.g. \"Navigate to destination\" → GPS receiver and IMU (sense position/attitude), flight controller (compute commands), motors/ESCs (actuate). Interfaces: GPS → flight controller over UART with position at 10 Hz; flight controller → ESCs via PWM throttle commands.",
+     "rubric": [
+      "Allocates the function to plausible components",
+      "Identifies at least one interface (data, power or mechanical)",
+      "Describes what flows across the interface"
+     ]
+    }
+   ],
+   "hints": [
+    "Use verb–noun phrases and avoid naming hardware.",
+    "Follow the mission from request to return.",
+    "Allocation maps functions onto components; interfaces carry data/power/forces between them."
+   ],
+   "solution": [
+    "See the model answers."
+   ]
+  },
+  {
+   "id": "syseng-trade-001",
+   "topicId": "trade-studies",
+   "type": "short",
+   "prompt": "A trade study scores three design options (0–10, higher is better) against weighted criteria:<table><thead><tr><th>Criterion</th><th>Weight</th><th>Option A</th><th>Option B</th><th>Option C</th></tr></thead><tbody><tr><td>Performance</td><td>0.40</td><td>7</td><td>8</td><td>6</td></tr><tr><td>Cost (higher score = cheaper)</td><td>0.35</td><td>6</td><td>7</td><td>9</td></tr><tr><td>Reliability</td><td>0.25</td><td>8</td><td>5</td><td>7</td></tr></tbody></table>What is the weighted score of Option B?",
+   "answer": {
+    "kind": "numeric",
+    "value": 6.9,
+    "unit": "",
+    "tol": 0.02
+   },
+   "hints": [
+    "Weighted score = Σ (weight × score).",
+    "Option B: 0.40×8 + 0.35×7 + 0.25×5.",
+    "3.2 + 2.45 + 1.25."
+   ],
+   "solution": [
+    "Option B = 0.40(8) + 0.35(7) + 0.25(5) = 3.20 + 2.45 + 1.25 = 6.90."
+   ],
+   "check": {
+    "python": "0.4*8 + 0.35*7 + 0.25*5"
+   }
+  },
+  {
+   "id": "syseng-trade-002",
+   "topicId": "trade-studies",
+   "type": "mcq",
+   "prompt": "Using the same trade study:<table><thead><tr><th>Criterion</th><th>Weight</th><th>Option A</th><th>Option B</th><th>Option C</th></tr></thead><tbody><tr><td>Performance</td><td>0.40</td><td>7</td><td>8</td><td>6</td></tr><tr><td>Cost (higher score = cheaper)</td><td>0.35</td><td>6</td><td>7</td><td>9</td></tr><tr><td>Reliability</td><td>0.25</td><td>8</td><td>5</td><td>7</td></tr></tbody></table>Which option has the highest weighted score?",
+   "choices": [
+    "Option A",
+    "Option B",
+    "Option C",
+    "A and B tie"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Compute Σ weight × score for every option.",
+    "A = 2.8 + 2.1 + 2.0; B = 3.2 + 2.45 + 1.25; C = 2.4 + 3.15 + 1.75.",
+    "A = 6.90, B = 6.90, C = 7.30."
+   ],
+   "solution": [
+    "A = 0.4(7) + 0.35(6) + 0.25(8) = 6.90.",
+    "B = 6.90.",
+    "C = 0.4(6) + 0.35(9) + 0.25(7) = 7.30 → highest."
+   ],
+   "check": {
+    "python_index": "max(range(3), key=lambda i: [0.4*7+0.35*6+0.25*8, 0.4*8+0.35*7+0.25*5, 0.4*6+0.35*9+0.25*7][i])"
+   }
+  },
+  {
+   "id": "syseng-trade-003",
+   "topicId": "trade-studies",
+   "type": "long",
+   "prompt": "For the trade study:<table><thead><tr><th>Criterion</th><th>Weight</th><th>Option A</th><th>Option B</th><th>Option C</th></tr></thead><tbody><tr><td>Performance</td><td>0.40</td><td>7</td><td>8</td><td>6</td></tr><tr><td>Cost (higher score = cheaper)</td><td>0.35</td><td>6</td><td>7</td><td>9</td></tr><tr><td>Reliability</td><td>0.25</td><td>8</td><td>5</td><td>7</td></tr></tbody></table>",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "Weighted score of Option A?",
+     "answer": {
+      "kind": "numeric",
+      "value": 6.9,
+      "unit": "",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "Weighted score of Option C?",
+     "answer": {
+      "kind": "numeric",
+      "value": 7.300000000000001,
+      "unit": "",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "numeric",
+     "prompt": "If the reliability weight is increased to 0.45 and the cost weight reduced to 0.15 (performance unchanged at 0.40), what is Option C's new weighted score?",
+     "answer": {
+      "kind": "numeric",
+      "value": 6.9,
+      "unit": "",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(d)",
+     "kind": "written",
+     "prompt": "Explain what a sensitivity analysis on the weights tells the decision-maker here.",
+     "model": "With the new weights A = 0.4(7) + 0.15(6) + 0.45(8) = 7.30 beats C = 6.90, so the preferred option changes. The decision is sensitive to the relative importance of cost versus reliability; the decision-maker should confirm those weights with stakeholders (or choose an option that is robust across plausible weightings) before committing.",
+     "rubric": [
+      "Recomputes or recognises that the ranking changes (A now best)",
+      "Explains that the decision depends on uncertain weights",
+      "Recommends confirming weights or choosing a robust option"
+     ]
+    }
+   ],
+   "hints": [
+    "Weighted score = Σ weight × score.",
+    "Recompute with the new weights for part (c).",
+    "A = 6.90, C = 7.30; new C = 2.4 + 1.35 + 3.15."
+   ],
+   "solution": [
+    "(a) A = 6.90; (b) C = 7.30.",
+    "(c) C′ = 0.4(6) + 0.15(9) + 0.45(7) = 6.90 (while A′ = 7.30).",
+    "(d) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "0.4*7 + 0.35*6 + 0.25*8"
+     },
+     "(b)": {
+      "python": "0.4*6 + 0.35*9 + 0.25*7"
+     },
+     "(c)": {
+      "python": "0.4*6 + 0.15*9 + 0.45*7"
+     }
+    }
+   }
+  },
+  {
+   "id": "syseng-fmea-001",
+   "topicId": "risk-fmea",
+   "type": "short",
+   "prompt": "In an FMEA, a failure mode has severity 7, occurrence 4 and detection 6 (each on a 1–10 scale). What is its Risk Priority Number?",
+   "answer": {
+    "kind": "numeric",
+    "value": 168,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "RPN combines the three ratings.",
+    "RPN = S × O × D.",
+    "7 × 4 × 6."
+   ],
+   "solution": [
+    "RPN = S × O × D = 7 × 4 × 6 = 168."
+   ],
+   "check": {
+    "python": "7*4*6"
+   }
+  },
+  {
+   "id": "syseng-fmea-002",
+   "topicId": "risk-fmea",
+   "type": "mcq",
+   "prompt": "Adding an automated inspection step that catches a defect before the product ships mainly lowers which FMEA rating?",
+   "choices": [
+    "Severity",
+    "Occurrence",
+    "Detection",
+    "All three equally"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Each rating answers a different question: how bad, how often, how likely we catch it.",
+    "Inspection does not change how often the defect is created or how bad its effect is.",
+    "Better inspection makes detection more likely → lower D rating."
+   ],
+   "solution": [
+    "Severity depends on the effect, occurrence on the cause frequency; inspection improves the chance of detecting the defect, lowering the Detection rating (low D = likely to be detected)."
+   ]
+  },
+  {
+   "id": "syseng-fmea-003",
+   "topicId": "risk-fmea",
+   "type": "mcq",
+   "prompt": "A risk has likelihood \"unlikely\" (2 on a 1–5 scale) and consequence \"catastrophic\" (5 on a 1–5 scale). Which statement is most appropriate?",
+   "choices": [
+    "Ignore it — it is unlikely",
+    "Treat it as high priority despite the low likelihood, because the consequence is catastrophic",
+    "Only record it if it happens",
+    "Its risk is equal to a likely, minor risk, so treat them identically"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Risk matrices combine likelihood and consequence, but catastrophic consequences usually get special attention.",
+    "Safety-critical risks are often managed by consequence alone (e.g. as low as reasonably practicable).",
+    "Low-probability, high-consequence risks need mitigation and contingency plans."
+   ],
+   "solution": [
+    "Many organisations rate any catastrophic-consequence risk as high regardless of likelihood; mitigate to reduce likelihood or consequence and prepare contingency plans."
+   ]
+  },
+  {
+   "id": "syseng-fmea-004",
+   "topicId": "risk-fmea",
+   "type": "long",
+   "prompt": "An FMEA for a pump station lists: A — seal leak (S = 6, O = 5, D = 4); B — motor overheating (S = 8, O = 3, D = 3); C — control software freeze (S = 9, O = 2, D = 7).",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "RPN of A?",
+     "answer": {
+      "kind": "numeric",
+      "value": 120,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "RPN of B?",
+     "answer": {
+      "kind": "numeric",
+      "value": 72,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "numeric",
+     "prompt": "RPN of C?",
+     "answer": {
+      "kind": "numeric",
+      "value": 126,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(d)",
+     "kind": "written",
+     "prompt": "Which failure mode would you address first, and why might you not rely on RPN alone?",
+     "model": "C has the highest RPN (126) and the highest severity (9), so address it first, e.g. add a watchdog timer (improves detection) and fail-safe default states (reduces severity). RPN alone can mislead: very different S/O/D combinations give similar RPNs, and a high-severity mode should be treated seriously even with a modest RPN; many standards prioritise severity first (or use action priority tables).",
+     "rubric": [
+      "Identifies C (highest RPN and severity)",
+      "Proposes a sensible mitigation",
+      "Explains a limitation of RPN (masks severity / non-linear scales)"
+     ]
+    }
+   ],
+   "hints": [
+    "RPN = S × O × D for each.",
+    "A = 6×5×4, B = 8×3×3, C = 9×2×7.",
+    "120, 72, 126."
+   ],
+   "solution": [
+    "(a) 120; (b) 72; (c) 126.",
+    "(d) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "6*5*4"
+     },
+     "(b)": {
+      "python": "8*3*3"
+     },
+     "(c)": {
+      "python": "9*2*7"
+     }
+    }
+   }
+  },
+  {
+   "id": "syseng-vv-001",
+   "topicId": "vv",
+   "type": "mcq",
+   "prompt": "Which pair correctly distinguishes verification from validation?",
+   "choices": [
+    "Verification: did we build the right system? Validation: did we build the system right?",
+    "Verification: did we build the system right (meets its requirements)? Validation: did we build the right system (meets stakeholder needs in operation)?",
+    "Both mean testing the finished product",
+    "Verification is done by customers; validation by engineers"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "One checks against the specification, the other against the real need.",
+    "Verification → \"built right\"; validation → \"right thing\".",
+    "Validation is typically with users in the intended environment."
+   ],
+   "solution": [
+    "Verification confirms the system meets its specified requirements (\"built it right\").",
+    "Validation confirms it satisfies stakeholder needs in its intended use (\"built the right thing\")."
+   ]
+  },
+  {
+   "id": "syseng-vv-002",
+   "topicId": "vv",
+   "type": "mcq",
+   "prompt": "The requirement \"The enclosure shall be painted RAL 7035 light grey\" is most appropriately verified by:",
+   "choices": [
+    "Test",
+    "Analysis",
+    "Inspection",
+    "Demonstration"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "The four standard methods are inspection, analysis, demonstration and test.",
+    "Inspection uses the senses or simple measurement to check visible attributes.",
+    "A colour check against a standard swatch is an inspection."
+   ],
+   "solution": [
+    "Inspection (visual comparison with the RAL swatch / colour certificate) — no stimulus, instrumentation-heavy test or modelling is needed."
+   ]
+  },
+  {
+   "id": "syseng-vv-003",
+   "topicId": "vv",
+   "type": "mcq",
+   "prompt": "Which requirement can ONLY practically be verified by analysis (modelling/simulation) rather than test?",
+   "choices": [
+    "The bridge shall carry a 40 t truck.",
+    "The structure shall survive a 1-in-2500-year earthquake.",
+    "The door shall open with less than 50 N of force.",
+    "The display shall show the time in 24-hour format."
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Consider whether the condition can be reproduced safely and economically.",
+    "Some events are too rare, destructive or large to test at full scale.",
+    "A design-basis earthquake must be verified by analysis (possibly backed by component tests)."
+   ],
+   "solution": [
+    "Truck load, door force and display format can be tested/demonstrated directly.",
+    "A 1-in-2500-year earthquake cannot be reproduced on the real structure, so compliance is shown by validated analysis (with supporting component or scale tests)."
+   ]
+  },
+  {
+   "id": "syseng-vv-004",
+   "topicId": "vv",
+   "type": "long",
+   "prompt": "Requirement R-12: \"The battery pack shall supply 2 kW continuously for 4 hours at 25 °C ambient.\"",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What minimum usable energy (in kWh) does this imply?",
+     "answer": {
+      "kind": "numeric",
+      "value": 8,
+      "unit": "kWh",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Write a short verification procedure for R-12: method, set-up, pass/fail criterion.",
+     "model": "Method: test. Fully charge the pack per the manufacturer's procedure; soak at 25 ± 2 °C; connect a programmable DC load set to a constant 2.0 kW; log voltage, current, temperature at 1 Hz. Pass if 2.0 kW (±2%) is sustained for ≥ 4 h with all cells within limits and without BMS cut-off; record delivered energy (≥ 8 kWh).",
+     "rubric": [
+      "Identifies test as the method",
+      "Controlled conditions: full charge, 25 °C, constant 2 kW load, logging",
+      "Clear quantitative pass/fail criterion tied to the requirement"
+     ]
+    }
+   ],
+   "hints": [
+    "Energy = power × time.",
+    "2 kW for 4 h.",
+    "8 kWh."
+   ],
+   "solution": [
+    "(a) 2 kW × 4 h = 8 kWh.",
+    "(b) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "2*4"
+     }
+    }
+   }
+  },
+  {
+   "id": "syseng-pm-001",
+   "topicId": "pm",
+   "type": "short",
+   "prompt": "For the project network below, what is the minimum project duration?<table><thead><tr><th>Activity</th><th>Duration (days)</th><th>Predecessors</th></tr></thead><tbody><tr><td>A</td><td>3</td><td>—</td></tr><tr><td>B</td><td>5</td><td>A</td></tr><tr><td>C</td><td>2</td><td>A</td></tr><tr><td>D</td><td>4</td><td>C</td></tr><tr><td>E</td><td>3</td><td>B, D</td></tr></tbody></table>",
+   "answer": {
+    "kind": "numeric",
+    "value": 12,
+    "unit": "days",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "The minimum duration is the length of the longest (critical) path.",
+    "Paths: A–B–E and A–C–D–E.",
+    "A–B–E = 3 + 5 + 3 = 11 days; A–C–D–E = 3 + 2 + 4 + 3 = 12 days — the longer one governs."
+   ],
+   "solution": [
+    "Forward pass: A finishes day 3; B finishes 8; C finishes 5; D finishes 9; E starts at max(8, 9) = 9 and finishes 12.",
+    "Critical path A–C–D–E: 12 days."
+   ],
+   "check": {
+    "run": "d = {'A': 3, 'B': 5, 'C': 2, 'D': 4, 'E': 3}\npre = {'A': [], 'B': ['A'], 'C': ['A'], 'D': ['C'], 'E': ['B', 'D']}\nes, ef = {}, {}\nfor k in 'ABCDE':\n    es[k] = max([ef[p] for p in pre[k]] or [0]); ef[k] = es[k] + d[k]\nT = max(ef.values())\nlf, ls = {}, {}\nfor k in 'EDCBA':\n    succ = [s for s in d if k in pre[s]]\n    lf[k] = min([ls[s] for s in succ] or [T]); ls[k] = lf[k] - d[k]\nprint(T)",
+    "expect": "12"
+   }
+  },
+  {
+   "id": "syseng-pm-002",
+   "topicId": "pm",
+   "type": "short",
+   "prompt": "A project has budget at completion (BAC) of $\\mathrm{AUD}\\ 200\\,000$. At the status date: planned value PV = 80 000, earned value EV = 70 000, actual cost AC = 90 000 (all AUD). What is the cost performance index (CPI)?",
+   "answer": {
+    "kind": "numeric",
+    "value": 0.7777777777777778,
+    "unit": "",
+    "tol": 0.02
+   },
+   "hints": [
+    "CPI compares the value of work done with what it actually cost.",
+    "CPI = EV / AC.",
+    "70 000 / 90 000."
+   ],
+   "solution": [
+    "CPI = EV/AC = 70 000/90 000 = 0.778 (< 1: over budget)."
+   ],
+   "check": {
+    "python": "70000/90000"
+   }
+  },
+  {
+   "id": "syseng-pm-003",
+   "topicId": "pm",
+   "type": "mcq",
+   "prompt": "For the network:<table><thead><tr><th>Activity</th><th>Duration (days)</th><th>Predecessors</th></tr></thead><tbody><tr><td>A</td><td>3</td><td>—</td></tr><tr><td>B</td><td>5</td><td>A</td></tr><tr><td>C</td><td>2</td><td>A</td></tr><tr><td>D</td><td>4</td><td>C</td></tr><tr><td>E</td><td>3</td><td>B, D</td></tr></tbody></table>What is the total float of activity B?",
+   "choices": [
+    "0 days",
+    "1 day",
+    "2 days",
+    "3 days"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Total float = latest start − earliest start.",
+    "Do a forward pass (earliest times) and a backward pass (latest times) from the project end.",
+    "B: ES = 3, EF = 8; E must start by day 9, so B's LF = 9 → float 1."
+   ],
+   "solution": [
+    "Forward pass: A 0–3, B 3–8, C 3–5, D 5–9, E 9–12 (project = 12 days).",
+    "Backward pass: E LS = 9 → B LF = 9, LS = 4.",
+    "Float(B) = 4 − 3 = 1 day. (Critical path A–C–D–E has zero float.)"
+   ],
+   "check": {
+    "run": "d = {'A': 3, 'B': 5, 'C': 2, 'D': 4, 'E': 3}\npre = {'A': [], 'B': ['A'], 'C': ['A'], 'D': ['C'], 'E': ['B', 'D']}\nes, ef = {}, {}\nfor k in 'ABCDE':\n    es[k] = max([ef[p] for p in pre[k]] or [0]); ef[k] = es[k] + d[k]\nT = max(ef.values())\nlf, ls = {}, {}\nfor k in 'EDCBA':\n    succ = [s for s in d if k in pre[s]]\n    lf[k] = min([ls[s] for s in succ] or [T]); ls[k] = lf[k] - d[k]\nprint([ls[\"B\"] - es[\"B\"]])",
+    "expect": "[1]",
+    "matches": "index"
+   }
+  },
+  {
+   "id": "syseng-pm-004",
+   "topicId": "pm",
+   "type": "long",
+   "prompt": "A project has budget at completion (BAC) of $\\mathrm{AUD}\\ 200\\,000$. At the status date: planned value PV = 80 000, earned value EV = 70 000, actual cost AC = 90 000 (all AUD).",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "Cost variance CV = EV − AC (AUD)?",
+     "answer": {
+      "kind": "numeric",
+      "value": -20000,
+      "unit": "AUD",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "Schedule performance index SPI = EV/PV?",
+     "answer": {
+      "kind": "numeric",
+      "value": 0.875,
+      "unit": "",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "numeric",
+     "prompt": "Estimate at completion EAC = BAC/CPI (AUD), assuming current cost performance continues?",
+     "answer": {
+      "kind": "numeric",
+      "value": 257142.85714285713,
+      "unit": "AUD",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(d)",
+     "kind": "written",
+     "prompt": "Interpret these figures for the project sponsor.",
+     "model": "The project is both over budget (CPI = 0.78: each dollar spent earns 78 c of planned work; CV = −20 000) and behind schedule (SPI = 0.875: 87.5% of the planned work is done). If performance continues, it will cost about 257 000 AUD (≈ 57 000 over budget). Investigate the causes, consider re-baselining or scope/resource changes.",
+     "rubric": [
+      "Over budget (CPI < 1, negative CV)",
+      "Behind schedule (SPI < 1)",
+      "Forecast overrun from EAC and a recommended action"
+     ]
+    }
+   ],
+   "hints": [
+    "Use the standard earned-value formulas.",
+    "CV = EV − AC; SPI = EV/PV; CPI = EV/AC; EAC = BAC/CPI.",
+    "CPI = 0.778, so EAC = 200 000/0.778."
+   ],
+   "solution": [
+    "(a) CV = 70 000 − 90 000 = −20 000.",
+    "(b) SPI = 70/80 = 0.875.",
+    "(c) EAC = 200 000/0.7778 = 257 143 AUD.",
+    "(d) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "70000-90000"
+     },
+     "(b)": {
+      "python": "70000/80000"
+     },
+     "(c)": {
+      "python": "200000/(70000/90000)"
+     }
+    }
+   }
+  },
+  {
+   "id": "syseng-req-005",
+   "topicId": "stakeholders",
+   "type": "short",
+   "prompt": "Which modal verb is conventionally used in a requirement statement to indicate that it is mandatory (binding)?",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "shall"
+    ]
+   },
+   "hints": [
+    "Requirements standards distinguish mandatory statements from goals and descriptions.",
+    "\"Should\" expresses a goal; \"will\" states a fact or intent.",
+    "The binding verb is \"shall\"."
+   ],
+   "solution": [
+    "\"Shall\" denotes a binding, verifiable requirement; \"should\" denotes a goal and \"will\" a statement of fact (per common standards such as ISO/IEC/IEEE 29148 and the NASA SE Handbook)."
+   ]
+  },
+  {
+   "id": "syseng-life-005",
+   "topicId": "lifecycle",
+   "type": "short",
+   "prompt": "In the V-model, what is the name of the right-hand activity that confirms the system meets the stakeholders' needs in its intended operational environment?",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "validation",
+     "acceptance testing",
+     "acceptance test",
+     "validation testing",
+     "operational validation",
+     "acceptance"
+    ]
+   },
+   "hints": [
+    "The top of the right-hand side of the V pairs with stakeholder needs.",
+    "This activity answers \"did we build the right system?\"",
+    "It is validation (acceptance testing with users)."
+   ],
+   "solution": [
+    "Validation (often via acceptance testing) checks the delivered system against stakeholder needs in its intended use — the counterpart of the stakeholder-requirements level on the left."
+   ]
+  },
+  {
+   "id": "syseng-func-004",
+   "topicId": "functional",
+   "type": "short",
+   "prompt": "In functional decomposition, functions are normally written in what grammatical form (e.g. \"pump water\", \"store energy\")?",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "verb-noun",
+     "verb noun",
+     "verb–noun",
+     "verb + noun",
+     "verb and noun"
+    ]
+   },
+   "hints": [
+    "Functions describe transformations, not components.",
+    "Look at the examples: \"pump water\", \"store energy\".",
+    "An action word followed by the object acted upon."
+   ],
+   "solution": [
+    "Functions are written as verb–noun phrases, which keeps them solution-neutral (what, not how)."
+   ]
+  },
+  {
+   "id": "syseng-vv-005",
+   "topicId": "vv",
+   "type": "short",
+   "prompt": "Name the verification method in which the system is operated to show that a function works as required, with observation rather than detailed quantitative measurement.",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "demonstration"
+    ]
+   },
+   "hints": [
+    "The four standard methods are inspection, analysis, demonstration and test.",
+    "Test uses instrumentation and quantitative data; inspection uses the senses on a static item.",
+    "Operating the system and observing qualitative pass/fail is demonstration."
+   ],
+   "solution": [
+    "Demonstration: operate the system (e.g. \"the door shall open from inside without a key\") and observe the outcome; test adds controlled stimuli and quantitative measurement."
+   ]
+  }
+ ]
+}

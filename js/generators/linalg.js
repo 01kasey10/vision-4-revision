@@ -62,7 +62,7 @@ const systems = {
   scenario(rng) {
     const A = randInvertible3(rng), x = [rng.int(-4, 4), rng.int(-4, 4), rng.int(-4, 4)];
     const b = A.map((r) => r[0] * x[0] + r[1] * x[1] + r[2] * x[2]);
-    const term = (c, v, first) => (c === 0 ? '' : `${c < 0 ? '-' : first ? '' : '+'} ${Math.abs(c) === 1 ? '' : Math.abs(c)}${v} `);
+    const term = (c, v, first) => (c === 0 ? '' : `${c < 0 ? (first ? '-' : '- ') : first ? '' : '+ '}${Math.abs(c) === 1 ? '' : Math.abs(c)}${v} `);
     const eqs = A.map((r, i) => {
       const s = term(r[0], 'x', true) + term(r[1], 'y', !r[0]) + term(r[2], 'z', !r[0] && !r[1]);
       return `${s.trim() || '0'} &= ${b[i]}`;
@@ -160,7 +160,7 @@ const rank = {
         rank: Q('the rank of A', r, '', { absTol: 1e-9, method: 'Row-reduce and count the pivots.', working: steps.slice(0, 3).join(', '), steps: [...steps.slice(0, 10), `RREF: $${bmat(R)}$`, `${r} pivots ⇒ rank ${r}.`], distractors: [3 === r ? 2 : 3, 4, 1] }),
         nullity: Q('the nullity of A (dimension of its null space)', 4 - r, '', { absTol: 1e-9, method: 'Rank–nullity theorem with 4 columns.', working: 'nullity = 4 − rank', steps: [`rank $= ${r}$ (count pivots after row reduction)`, `nullity $= 4 - ${r} = ${4 - r}$`], distractors: [3 - r, r, 4] }),
         colspace: Q('the dimension of the column space of A', r, '', { absTol: 1e-9, method: 'dim Col A = rank A.', working: 'Count pivot columns.', steps: [`dim Col A = rank A = ${r}`], distractors: [4, 3 - r + 1, 4 - r] }),
-        onto: { kind: 'choice', label: 'which statement is true', options: r === 3 ? ['A maps ℝ⁴ onto ℝ³ but is not one-to-one', 'A is one-to-one but not onto', 'A is both one-to-one and onto', 'A is neither one-to-one nor onto'] : ['A maps ℝ⁴ onto ℝ³ but is not one-to-one', 'A is one-to-one but not onto', 'A is both one-to-one and onto', 'A is neither one-to-one nor onto'], correct: r === 3 ? 0 : 3,
+        onto: { kind: 'choice', label: 'which statement is true', options: r === 3 ? ['A maps ℝ⁴ onto ℝ³ but is not one-to-one', 'A is one-to-one but not onto', 'A is both one-to-one and onto', 'A is neither one-to-one nor onto'] : ['A maps ℝ⁴ onto ℝ³ but is not one-to-one', 'A is one-to-one but not onto', 'A is both one-to-one and onto', 'A is neither one-to-one nor onto'], correct: r === 3 ? 0 : 3, question: 'Which statement about A is true?',
           method: 'Onto ℝ³ ⇔ rank 3 (pivot in every row); one-to-one ⇔ nullity 0 (pivot in every column).', working: `rank $= ${r}$, nullity $= ${4 - r}$.`,
           steps: [`rank $= ${r}$ ${r === 3 ? '= 3 ⇒ onto' : '< 3 ⇒ not onto'}; nullity $= ${4 - r} > 0$ ⇒ not one-to-one.`] },
       },

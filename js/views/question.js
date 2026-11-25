@@ -46,7 +46,8 @@ export function renderQuestion(app, root, ctx, opts = {}) {
     const c = courseOf(s, q.courseId);
     const done = slot.status === 'done';
     const flagged = s.flags.some((f) => f.qid === q.id);
-    let h = `<div class="crumbs"><a href="${opts.backHref || '#/'}">← ${opts.backLabel || 'This week'}</a> · ${esc(c.code)} ${esc(c.name)} · ${esc(topicName(s, q.courseId, q.topicId))}</div>`;
+    const cl = opts.courseLabel || { code: c.code, name: c.name, topic: topicName(s, q.courseId, q.topicId) };
+    let h = `<div class="crumbs"><a href="${opts.backHref || '#/'}">← ${esc(opts.backLabel || 'This week')}</a> · ${esc(cl.code)} ${esc(cl.name)} · ${esc(cl.topic || q.topicId)}${mode === 'preview' ? ' · <span class="badge">preview — not counted in revision stats</span>' : ''}</div>`;
     h += `<div class="card"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">${TYPE_LABEL[q.type]}</h2><span class="spacer"></span>`;
     if (q.type !== 'long' && !done) h += `<span class="pill">${attemptsLeft(slot)} attempt${attemptsLeft(slot) === 1 ? '' : 's'} left</span>`;
     if (q.type === 'long' && !done) h += `<span class="pill">${CONFIG.scoring.maxAttempts} attempts per numeric part</span>`;

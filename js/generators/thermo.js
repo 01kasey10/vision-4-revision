@@ -108,7 +108,7 @@ const secondLaw = {
       intro: L`An inventor claims a cyclic heat engine that receives $${QH}\,\mathrm{kJ}$ from a reservoir at $${TH}\,\mathrm{K}$, produces $${fmt(W, 5)}\,\mathrm{kJ}$ of work and rejects the rest to a reservoir at $${TL}\,\mathrm{K}$.`,
       concept: 'Clausius inequality: ∮δQ/T ≤ 0 for any cycle (= 0 if reversible). Equivalently the efficiency cannot exceed the Carnot value 1 − T_L/T_H. The entropy generated in the reservoirs per cycle is S_gen = −∮δQ/T.',
       quantities: {
-        verdict: { kind: 'choice', label: 'the correct assessment of the claim', options: opts, correct,
+        verdict: { kind: 'choice', label: 'the correct assessment of the claim', question: 'Which is the correct assessment of the claim?', options: opts, correct,
           method: 'Compare the claimed efficiency with the Carnot limit, or evaluate ∮δQ/T.', working: L`$\eta_{claim} = ${fmt(W, 5)}/${QH}$, $\eta_{Carnot} = 1 - ${TL}/${TH}$`,
           steps: [L`$\eta_{claim} = ${fmt(W / QH, 4)}$, $\eta_{Carnot} = ${fmt(etaC, 4)}$`, L`$\oint\delta Q/T = \dfrac{${QH}}{${TH}} - \dfrac{${fmt(QL, 5)}}{${TL}} = ${fmt(cyc, 4)}\,\mathrm{kJ/K}$ → ${opts[correct].toLowerCase()}.`] },
         QL: Q('the heat rejected per cycle', QL, 'kJ', { method: 'First law for a cycle: Q_L = Q_H − W.', working: L`$${QH} - ${fmt(W, 5)}$`, steps: [L`$Q_L = Q_H - W = ${u(QL, 'kJ', 5)}$`], distractors: [W, QH * (TL / TH), QH + W] }),

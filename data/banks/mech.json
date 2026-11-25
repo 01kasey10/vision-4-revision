@@ -1,0 +1,142 @@
+{
+ "courseId": "mech",
+ "questions": [
+  {
+   "id": "mech-fbd-001",
+   "topicId": "fbd",
+   "type": "mcq",
+   "prompt": "In a 2D free-body diagram, a <b>fixed (built-in) support</b> at the end of a cantilever is replaced by:",
+   "choices": [
+    "one force normal to the surface",
+    "two force components",
+    "two force components and a couple (moment)",
+    "a single couple only"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Ask which motions the support prevents: x-translation, y-translation, rotation.",
+    "Each prevented motion corresponds to one reaction component.",
+    "A fixed support prevents all three in 2D."
+   ],
+   "solution": [
+    "A fixed support prevents horizontal and vertical translation and rotation, so it exerts R_x, R_y and a moment M (3 unknowns)."
+   ]
+  },
+  {
+   "id": "mech-fbd-002",
+   "topicId": "fbd",
+   "type": "mcq",
+   "prompt": "A uniform ladder rests against a <b>smooth</b> vertical wall with its foot on a <b>rough</b> floor. Which set of forces belongs on its free-body diagram?",
+   "choices": [
+    "Weight; normal force from wall (horizontal); normal force and friction from floor",
+    "Weight; normal force and friction from wall; normal force from floor",
+    "Weight; normal forces from wall and floor only",
+    "Weight; friction at both ends only"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Smooth contact gives only a normal force; rough contact gives normal force plus friction.",
+    "The wall is smooth, the floor is rough.",
+    "Wall: horizontal normal force only. Floor: vertical normal force and horizontal friction."
+   ],
+   "solution": [
+    "Smooth wall → horizontal normal force only.",
+    "Rough floor → vertical normal force and friction (towards the wall, preventing the foot from sliding out).",
+    "Plus the weight at the ladder's centre: 3 unknowns, solvable by 2D equilibrium."
+   ]
+  },
+  {
+   "id": "mech-fbd-003",
+   "topicId": "fbd",
+   "type": "mcq",
+   "prompt": "Which statement about free-body diagrams is correct?",
+   "choices": [
+    "Internal forces between parts of the isolated body must be shown",
+    "Only external forces acting ON the isolated body are shown, including support reactions replacing removed supports",
+    "Forces the body exerts on its supports are shown",
+    "Velocities and accelerations are drawn as forces"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "An FBD isolates one body from its surroundings.",
+    "Everything removed is replaced by the forces it exerts on the body.",
+    "Internal forces cancel in pairs and are not drawn."
+   ],
+   "solution": [
+    "Draw only external forces acting on the isolated body: applied loads, weight, and reactions from removed supports/contacts. Internal forces and forces exerted BY the body are not shown."
+   ]
+  },
+  {
+   "id": "mech-fbd-004",
+   "topicId": "fbd",
+   "type": "long",
+   "prompt": "A 10 kg crate sits on a 30° incline. A rope pulls it with 50 N at 20° <i>above the incline surface</i> (pointing up the slope). Take g = 9.81 m/s².",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "written",
+     "prompt": "Describe the free-body diagram of the crate, with every force and its direction.",
+     "model": "Weight mg = 98.1 N vertically down; normal force N perpendicular to the incline, away from it; rope tension 50 N at 20° above the incline, up the slope; friction along the incline (direction opposing the actual/impending sliding — unknown until equilibrium is checked).",
+     "rubric": [
+      "Weight vertical",
+      "Normal force perpendicular to the surface",
+      "Tension at 20° to the incline",
+      "Friction parallel to the surface, direction justified"
+     ]
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "Find the normal force on the crate.",
+     "answer": {
+      "kind": "numeric",
+      "value": 67.85608494497001,
+      "unit": "N",
+      "tol": 0.02
+     }
+    }
+   ],
+   "hints": [
+    "Resolve forces perpendicular to the incline; there is no acceleration in that direction.",
+    "Perpendicular: N + T sin 20° − mg cos 30° = 0.",
+    "N = 98.1 cos 30° − 50 sin 20°."
+   ],
+   "solution": [
+    "Perpendicular to the incline: N + 50 sin 20° = 98.1 cos 30°.",
+    "N = 84.96 − 17.10 = 67.86 N."
+   ],
+   "check": {
+    "parts": {
+     "(b)": {
+      "python": "10*9.81*math.cos(math.radians(30)) - 50*math.sin(math.radians(20))"
+     }
+    }
+   }
+  },
+  {
+   "id": "mech-fbd-005",
+   "topicId": "fbd",
+   "type": "short",
+   "prompt": "Name the type of support that, in a 2D free-body diagram, provides two perpendicular force components but no moment.",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "pin",
+     "pin support",
+     "pinned support",
+     "pin joint",
+     "hinge",
+     "hinged support"
+    ]
+   },
+   "hints": [
+    "Compare the reactions of a roller, a pin and a fixed support.",
+    "A roller gives one force; a fixed support gives two forces and a moment.",
+    "The support in between allows rotation but prevents translation."
+   ],
+   "solution": [
+    "A pin (hinge) prevents translation in both directions (R_x, R_y) but allows rotation, so it exerts no moment."
+   ]
+  }
+ ]
+}

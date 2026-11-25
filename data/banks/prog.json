@@ -1,0 +1,1236 @@
+{
+ "courseId": "prog",
+ "questions": [
+  {
+   "id": "prog-types-001",
+   "topicId": "types",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>print(type(7 / 2).__name__, 7 // 2, -7 // 2)</code></pre>",
+   "choices": [
+    "<code>float 3 -3</code>",
+    "<code>int 3 -4</code>",
+    "<code>float 3 -4</code>",
+    "<code>float 3.5 -3.5</code>"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "/ is true division; // is floor division.",
+    "Floor division rounds towards −∞, not towards zero.",
+    "7/2 = 3.5 (a float); 7//2 = 3; −7//2 = floor(−3.5) = −4."
+   ],
+   "solution": [
+    "<code>7 / 2</code> always gives a float (3.5), so the type name is <code>float</code>.",
+    "<code>7 // 2</code> = floor(3.5) = 3.",
+    "<code>-7 // 2</code> = floor(−3.5) = −4 (floor rounds down, towards −∞).",
+    "<b>Output:</b> <code>float 3 -4</code>"
+   ],
+   "check": {
+    "run": "print(type(7 / 2).__name__, 7 // 2, -7 // 2)",
+    "expect": "float 3 -4"
+   }
+  },
+  {
+   "id": "prog-types-002",
+   "topicId": "types",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>x = &quot;3&quot; * 2 + &quot;1&quot;\nprint(x)</code></pre>",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "331"
+    ]
+   },
+   "hints": [
+    "Strings support * (repetition) and + (concatenation).",
+    "\"3\" * 2 is \"33\", not 6.",
+    "\"33\" + \"1\" = \"331\"."
+   ],
+   "solution": [
+    "<code>\"3\" * 2</code> repeats the string: <code>\"33\"</code>.",
+    "Concatenating <code>\"1\"</code> gives <code>\"331\"</code> (a string — no arithmetic happens)."
+   ],
+   "check": {
+    "run": "x = \"3\" * 2 + \"1\"\nprint(x)",
+    "expect": "331"
+   }
+  },
+  {
+   "id": "prog-types-003",
+   "topicId": "types",
+   "type": "mcq",
+   "prompt": "Which of these expressions evaluates to <code>True</code>?",
+   "choices": [
+    "<code>0.1 + 0.2 == 0.3</code>",
+    "<code>int(2.9) == 3</code>",
+    "<code>bool(&quot;False&quot;) == False</code>",
+    "<code>len(&quot;abc&quot;) == 3</code>"
+   ],
+   "answerIndex": 3,
+   "hints": [
+    "Think about floating-point representation, how int() converts, and the truthiness of strings.",
+    "int() truncates towards zero; any non-empty string is truthy.",
+    "0.1+0.2 is 0.30000000000000004; int(2.9) is 2; bool(\"False\") is True."
+   ],
+   "solution": [
+    "<code>0.1 + 0.2</code> is 0.30000000000000004 in binary floating point, so not equal to 0.3.",
+    "<code>int(2.9)</code> truncates to 2.",
+    "<code>bool(\"False\")</code> is True because the string is non-empty.",
+    "<code>len(\"abc\") == 3</code> is True."
+   ],
+   "check": {
+    "run": "r = [0.1 + 0.2 == 0.3, int(2.9) == 3, bool(\"False\") == False, len(\"abc\") == 3]\nprint([i for i, v in enumerate(r) if v])",
+    "expect": "[3]",
+    "matches": "index"
+   }
+  },
+  {
+   "id": "prog-types-004",
+   "topicId": "types",
+   "type": "long",
+   "prompt": "Answer the following about Python types.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What does <code>print(len(str(2 ** 10)))</code> print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 4,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "What does <code>print(int(&quot;101&quot;, 2) + int(&quot;ff&quot;, 16))</code> print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 260,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Explain the difference between mutable and immutable types, with one example of each, and why it matters when passing values to functions.",
+     "model": "Immutable objects (int, float, str, tuple) cannot be changed in place; operations create new objects. Mutable objects (list, dict, set) can be modified in place. Because Python passes references, a function that mutates a list argument changes the caller's list, whereas \"modifying\" an int or string inside a function only rebinds a local name.",
+     "rubric": [
+      "Correct definition of mutable vs immutable",
+      "Correct example of each",
+      "Explains the effect when passed to a function (shared reference / in-place change)"
+     ]
+    }
+   ],
+   "hints": [
+    "str() converts to text; int(s, base) parses in the given base.",
+    "2**10 = 1024 has four digits; \"101\" in base 2 is 5 and \"ff\" in base 16 is 255.",
+    "(a) 4; (b) 5 + 255 = 260."
+   ],
+   "solution": [
+    "(a) <code>2 ** 10</code> = 1024 → <code>\"1024\"</code> has length 4.",
+    "(b) <code>int(\"101\", 2)</code> = 5, <code>int(\"ff\", 16)</code> = 255; sum 260.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "print(len(str(2 ** 10)))",
+      "expect": "4"
+     },
+     "(b)": {
+      "run": "print(int(\"101\", 2) + int(\"ff\", 16))",
+      "expect": "260"
+     }
+    }
+   }
+  },
+  {
+   "id": "prog-control-001",
+   "topicId": "control-flow",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>total = 0\nfor i in range(10):\n    if i % 3 == 0:\n        continue\n    if i &gt; 7:\n        break\n    total += i\nprint(total)</code></pre>",
+   "choices": [
+    "<code>19</code>",
+    "<code>27</code>",
+    "<code>37</code>",
+    "<code>12</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "continue skips the rest of this iteration; break leaves the loop entirely.",
+    "Skip i = 0, 3, 6 (multiples of 3); stop when i = 8.",
+    "Added values: 1, 2, 4, 5, 7."
+   ],
+   "solution": [
+    "i = 0, 3, 6 are skipped by <code>continue</code>.",
+    "At i = 8 the <code>break</code> fires before adding.",
+    "Total = 1 + 2 + 4 + 5 + 7 = 19.",
+    "<b>Output:</b> <code>19</code>"
+   ],
+   "check": {
+    "run": "total = 0\nfor i in range(10):\n    if i % 3 == 0:\n        continue\n    if i > 7:\n        break\n    total += i\nprint(total)",
+    "expect": "19"
+   }
+  },
+  {
+   "id": "prog-control-002",
+   "topicId": "control-flow",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>n = 27\nsteps = 0\nwhile n != 1:\n    n = n // 2 if n % 2 == 0 else 3 * n + 1\n    steps += 1\nprint(steps)</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 111,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "This is the Collatz iteration; count iterations until n reaches 1.",
+    "It is impractical by hand — but recognise the pattern: halve evens, 3n+1 for odds. Run it mentally only for a few steps to check logic.",
+    "Known result: 27 takes 111 steps to reach 1."
+   ],
+   "solution": [
+    "The loop applies the Collatz rule until n = 1, counting iterations.",
+    "Starting from 27 this takes 111 steps (it climbs as high as 9232 on the way)."
+   ],
+   "check": {
+    "run": "n = 27\nsteps = 0\nwhile n != 1:\n    n = n // 2 if n % 2 == 0 else 3 * n + 1\n    steps += 1\nprint(steps)",
+    "expect": "111"
+   }
+  },
+  {
+   "id": "prog-control-003",
+   "topicId": "control-flow",
+   "type": "long",
+   "prompt": "Consider the program:<pre><code>count = 0\nfor i in range(4):\n    for j in range(i, 4):\n        if (i + j) % 2 == 0:\n            count += 1\nprint(count)</code></pre>",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "How many times does the inner loop body execute in total (whether or not count is incremented)?",
+     "answer": {
+      "kind": "numeric",
+      "value": 10,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "What does the program print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 6,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Explain the difference between <code>break</code> and <code>continue</code>, and give a situation where each is appropriate.",
+     "model": "<code>break</code> exits the innermost loop immediately (e.g. stop searching once a target is found); <code>continue</code> skips the rest of the current iteration and moves to the next (e.g. skip blank lines when reading a file). Neither affects outer loops.",
+     "rubric": [
+      "break terminates the (innermost) loop",
+      "continue skips to the next iteration",
+      "Sensible example for each"
+     ]
+    }
+   ],
+   "hints": [
+    "The inner loop runs from j = i to 3.",
+    "Inner iterations: 4 + 3 + 2 + 1. Count pairs (i, j) with i ≤ j and i + j even.",
+    "Pairs with even sum: (0,0),(0,2),(1,1),(1,3),(2,2),(3,3)."
+   ],
+   "solution": [
+    "(a) For i = 0,1,2,3 the inner loop runs 4,3,2,1 times: 10 in total.",
+    "(b) Even i + j: (0,0), (0,2), (1,1), (1,3), (2,2), (3,3) → 6.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "print(sum(1 for i in range(4) for j in range(i, 4)))",
+      "expect": "10"
+     },
+     "(b)": {
+      "run": "count = 0\nfor i in range(4):\n    for j in range(i, 4):\n        if (i + j) % 2 == 0:\n            count += 1\nprint(count)",
+      "expect": "6"
+     }
+    }
+   }
+  },
+  {
+   "id": "prog-control-004",
+   "topicId": "control-flow",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>x = 15\nif x &gt; 10:\n    print(&quot;A&quot;, end=&quot;&quot;)\nelif x &gt; 5:\n    print(&quot;B&quot;, end=&quot;&quot;)\nif x % 5 == 0:\n    print(&quot;C&quot;, end=&quot;&quot;)\nelse:\n    print(&quot;D&quot;, end=&quot;&quot;)\nprint()</code></pre>",
+   "choices": [
+    "<code>AC</code>",
+    "<code>ABC</code>",
+    "<code>A</code>",
+    "<code>AD</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "An if/elif chain runs at most one branch; a separate if starts a new decision.",
+    "x > 10 is True so \"B\" is skipped. Then evaluate the second if independently.",
+    "15 % 5 == 0, so \"C\"."
+   ],
+   "solution": [
+    "First chain: <code>x > 10</code> → prints A (the elif is not checked).",
+    "Second, independent if: 15 % 5 == 0 → prints C.",
+    "<b>Output:</b> <code>AC</code>"
+   ],
+   "check": {
+    "run": "x = 15\nif x > 10:\n    print(\"A\", end=\"\")\nelif x > 5:\n    print(\"B\", end=\"\")\nif x % 5 == 0:\n    print(\"C\", end=\"\")\nelse:\n    print(\"D\", end=\"\")\nprint()",
+    "expect": "AC"
+   }
+  },
+  {
+   "id": "prog-functions-001",
+   "topicId": "functions",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>def add(x, lst=[]):\n    lst.append(x)\n    return lst\n\nadd(1)\nprint(add(2))</code></pre>",
+   "choices": [
+    "<code>[2]</code>",
+    "<code>[1, 2]</code>",
+    "<code>[1]</code>",
+    "<code>TypeError</code>"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Default argument values are evaluated once, when the function is defined.",
+    "The same list object is reused by every call that omits lst.",
+    "The first call leaves [1] in the shared default; the second appends 2."
+   ],
+   "solution": [
+    "The default <code>[]</code> is created once at definition time.",
+    "Both calls append to that same list, so the second call returns <code>[1, 2]</code>.",
+    "Fix: use <code>lst=None</code> and create a new list inside the function.",
+    "<b>Output:</b> <code>[1, 2]</code>"
+   ],
+   "check": {
+    "run": "def add(x, lst=[]):\n    lst.append(x)\n    return lst\n\nadd(1)\nprint(add(2))",
+    "expect": "[1, 2]"
+   }
+  },
+  {
+   "id": "prog-functions-002",
+   "topicId": "functions",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>def f(n):\n    return 1 if n &lt;= 1 else n * f(n - 2)\n\nprint(f(7))</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 105,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "Trace the recursion until the base case n ≤ 1.",
+    "f(7) = 7·f(5), f(5) = 5·f(3), f(3) = 3·f(1).",
+    "f(1) = 1, so f(7) = 7·5·3·1."
+   ],
+   "solution": [
+    "f(7) = 7 × f(5) = 7 × 5 × f(3) = 7 × 5 × 3 × f(1) = 105 (a \"double factorial\")."
+   ],
+   "check": {
+    "run": "def f(n):\n    return 1 if n <= 1 else n * f(n - 2)\n\nprint(f(7))",
+    "expect": "105"
+   }
+  },
+  {
+   "id": "prog-functions-003",
+   "topicId": "functions",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>x = 5\n\ndef g():\n    x = 10\n    return x\n\ng()\nprint(x)</code></pre>",
+   "choices": [
+    "<code>5</code>",
+    "<code>10</code>",
+    "<code>None</code>",
+    "<code>UnboundLocalError</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Assignment inside a function creates a local variable by default.",
+    "The x inside g is a different variable from the global x.",
+    "The global x is never changed."
+   ],
+   "solution": [
+    "<code>x = 10</code> inside <code>g</code> binds a new local name.",
+    "The global <code>x</code> is still 5 (use <code>global x</code> to change it — usually a bad idea).",
+    "<b>Output:</b> <code>5</code>"
+   ],
+   "check": {
+    "run": "x = 5\n\ndef g():\n    x = 10\n    return x\n\ng()\nprint(x)",
+    "expect": "5"
+   }
+  },
+  {
+   "id": "prog-functions-004",
+   "topicId": "functions",
+   "type": "long",
+   "prompt": "Functions are first-class objects in Python.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What does this print?<pre><code>def apply(fn, xs):\n    return [fn(x) for x in xs]\n\nprint(sum(apply(lambda v: v * v - 1, [1, 2, 3])))</code></pre>",
+     "answer": {
+      "kind": "numeric",
+      "value": 11,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "What does <code>print(sorted([3, 1, 2], key=lambda v: -v)[0])</code> print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 3,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Write a function <code>mean_std(xs)</code> that returns a tuple <code>(mean, std)</code> using the population standard deviation, without using NumPy. Describe how you would test it.",
+     "model": "<pre><code>def mean_std(xs):\n    n = len(xs)\n    m = sum(xs) / n\n    var = sum((x - m) ** 2 for x in xs) / n\n    return m, var ** 0.5</code></pre>Test with simple known cases, e.g. <code>mean_std([2, 4, 4, 4, 5, 5, 7, 9]) == (5.0, 2.0)</code>, a single-element list (std 0), and compare with <code>statistics.pstdev</code>. Decide how to handle an empty list (raise ValueError).",
+     "rubric": [
+      "Correct mean",
+      "Correct population variance/std (divide by n, square root)",
+      "Returns a tuple",
+      "Sensible tests including an edge case"
+     ]
+    }
+   ],
+   "hints": [
+    "apply maps a function over a list.",
+    "v*v − 1 gives 0, 3, 8; key=lambda v: -v sorts descending.",
+    "(a) 0 + 3 + 8 = 11; (b) sorted descending → [3, 2, 1], first is 3."
+   ],
+   "solution": [
+    "(a) [0, 3, 8] sums to 11.",
+    "(b) Sorting by −v gives descending order; element 0 is 3.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "def apply(fn, xs):\n    return [fn(x) for x in xs]\n\nprint(sum(apply(lambda v: v * v - 1, [1, 2, 3])))",
+      "expect": "11"
+     },
+     "(b)": {
+      "run": "print(sorted([3, 1, 2], key=lambda v: -v)[0])",
+      "expect": "3"
+     }
+    }
+   }
+  },
+  {
+   "id": "prog-collections-001",
+   "topicId": "collections",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>s = &quot;engineering&quot;\nprint(s[2:7:2])</code></pre>",
+   "choices": [
+    "<code>gne</code>",
+    "<code>gin</code>",
+    "<code>ginee</code>",
+    "<code>nie</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "s[start:stop:step] takes characters from start up to (not including) stop.",
+    "Indices 2, 4, 6.",
+    "s[2] = \"g\", s[4] = \"n\", s[6] = \"e\"."
+   ],
+   "solution": [
+    "\"engineering\": index 0 e, 1 n, 2 g, 3 i, 4 n, 5 e, 6 e, …",
+    "Indices 2, 4, 6 → \"g\", \"n\", \"e\" → \"gne\".",
+    "<b>Output:</b> <code>gne</code>"
+   ],
+   "check": {
+    "run": "s = \"engineering\"\nprint(s[2:7:2])",
+    "expect": "gne"
+   }
+  },
+  {
+   "id": "prog-collections-002",
+   "topicId": "collections",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>d = {}\nfor w in &quot;the cat and the hat&quot;.split():\n    d[w] = d.get(w, 0) + 1\nprint(d[&quot;the&quot;] + len(d))</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 6,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "The loop counts word frequencies.",
+    "d.get(w, 0) returns 0 for unseen words. len(d) counts distinct keys.",
+    "\"the\" appears twice; distinct words: the, cat, and, hat."
+   ],
+   "solution": [
+    "Counts: the: 2, cat: 1, and: 1, hat: 1.",
+    "<code>d[\"the\"] + len(d)</code> = 2 + 4 = 6."
+   ],
+   "check": {
+    "run": "d = {}\nfor w in \"the cat and the hat\".split():\n    d[w] = d.get(w, 0) + 1\nprint(d[\"the\"] + len(d))",
+    "expect": "6"
+   }
+  },
+  {
+   "id": "prog-collections-003",
+   "topicId": "collections",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>a = [1, 2, 3]\nb = a\nb.append(4)\nc = a[:]\nc.append(5)\nprint(len(a), len(b), len(c))</code></pre>",
+   "choices": [
+    "<code>4 4 5</code>",
+    "<code>3 4 5</code>",
+    "<code>4 4 4</code>",
+    "<code>3 3 5</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Assignment copies a reference, not the list.",
+    "b is another name for the same list as a; a[:] makes a shallow copy.",
+    "Appending to b also changes a; appending to c does not."
+   ],
+   "solution": [
+    "<code>b = a</code>: same object, so after <code>b.append(4)</code> both have length 4.",
+    "<code>c = a[:]</code> copies [1, 2, 3, 4]; appending 5 gives length 5 without affecting a.",
+    "<b>Output:</b> <code>4 4 5</code>"
+   ],
+   "check": {
+    "run": "a = [1, 2, 3]\nb = a\nb.append(4)\nc = a[:]\nc.append(5)\nprint(len(a), len(b), len(c))",
+    "expect": "4 4 5"
+   }
+  },
+  {
+   "id": "prog-collections-004",
+   "topicId": "collections",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>print(&quot;&quot;.join(sorted(set(&quot;banana&quot;))))</code></pre>",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "abn"
+    ]
+   },
+   "hints": [
+    "set() removes duplicates; sorted() of a set of characters returns a sorted list.",
+    "The distinct characters of \"banana\" are a, b, n.",
+    "Sorted and joined: \"abn\"."
+   ],
+   "solution": [
+    "<code>set(\"banana\")</code> = {\"a\", \"b\", \"n\"} (unordered).",
+    "<code>sorted(...)</code> → [\"a\", \"b\", \"n\"]; <code>\"\".join</code> → \"abn\"."
+   ],
+   "check": {
+    "run": "print(\"\".join(sorted(set(\"banana\"))))",
+    "expect": "abn"
+   }
+  },
+  {
+   "id": "prog-collections-005",
+   "topicId": "collections",
+   "type": "long",
+   "prompt": "Lists, tuples and dictionaries.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What does <code>print(sum([x ** 2 for x in range(6) if x % 2]))</code> print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 35,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "What does <code>print(len({(1, 2): 3, (2, 1): 4, (1, 2): 5}))</code> print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 2,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "When would you choose a tuple, a list, and a dictionary? Give an engineering example of each.",
+     "model": "Tuple: a fixed, immutable record whose positions have meaning (e.g. an (x, y, z) coordinate, usable as a dict key). List: an ordered, growable sequence of similar items (e.g. time-series sensor readings). Dictionary: lookup by key (e.g. material name → Young's modulus).",
+     "rubric": [
+      "Tuple: immutable/fixed record, hashable",
+      "List: ordered mutable sequence",
+      "Dict: key → value lookup",
+      "Relevant example for each"
+     ]
+    }
+   ],
+   "hints": [
+    "The comprehension keeps odd x; dict keys must be unique.",
+    "Odd x in range(6): 1, 3, 5. A repeated key overwrites the earlier value.",
+    "(a) 1 + 9 + 25 = 35; (b) keys (1,2) and (2,1) → 2."
+   ],
+   "solution": [
+    "(a) Squares of 1, 3, 5: 1 + 9 + 25 = 35.",
+    "(b) The key (1, 2) appears twice (the second value 5 replaces 3); (2, 1) is distinct → 2 keys.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "print(sum([x ** 2 for x in range(6) if x % 2]))",
+      "expect": "35"
+     },
+     "(b)": {
+      "run": "print(len({(1, 2): 3, (2, 1): 4, (1, 2): 5}))",
+      "expect": "2"
+     }
+    }
+   }
+  },
+  {
+   "id": "prog-files-001",
+   "topicId": "files",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>with open(&quot;nums.txt&quot;, &quot;w&quot;) as f:\n    f.write(&quot;3\\n4\\n\\n5\\n&quot;)\n\ntotal = 0\nwith open(&quot;nums.txt&quot;) as f:\n    for line in f:\n        line = line.strip()\n        if line:\n            total += int(line)\nprint(total)</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 12,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "Iterating over a file yields one line at a time, including the newline.",
+    "strip() removes the newline; the empty line becomes \"\" and is skipped.",
+    "Lines: \"3\", \"4\", \"\", \"5\"."
+   ],
+   "solution": [
+    "The file contains the lines 3, 4, (blank), 5.",
+    "Blank lines are skipped by <code>if line:</code>; total = 3 + 4 + 5 = 12."
+   ],
+   "check": {
+    "run": "with open(\"nums.txt\", \"w\") as f:\n    f.write(\"3\\n4\\n\\n5\\n\")\n\ntotal = 0\nwith open(\"nums.txt\") as f:\n    for line in f:\n        line = line.strip()\n        if line:\n            total += int(line)\nprint(total)",
+    "expect": "12"
+   }
+  },
+  {
+   "id": "prog-files-002",
+   "topicId": "files",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>with open(&quot;t.txt&quot;, &quot;w&quot;) as f:\n    f.write(&quot;a\\nb\\nc&quot;)\n\nwith open(&quot;t.txt&quot;) as f:\n    lines = f.readlines()\nprint(len(lines), repr(lines[0]))</code></pre>",
+   "choices": [
+    "<code>3 &#x27;a\\n&#x27;</code>",
+    "<code>3 &#x27;a&#x27;</code>",
+    "<code>4 &#x27;a\\n&#x27;</code>",
+    "<code>2 &#x27;a\\n&#x27;</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "readlines() returns a list of lines, each keeping its trailing newline.",
+    "The last line has no newline but still counts as a line.",
+    "Three lines; the first is \"a\\n\"."
+   ],
+   "solution": [
+    "The file text is \"a\\nb\\nc\": three lines.",
+    "<code>readlines()</code> keeps the newline, so <code>repr(lines[0])</code> is <code>'a\\n'</code>.",
+    "<b>Output:</b> <code>3 &#x27;a\\n&#x27;</code>"
+   ],
+   "check": {
+    "run": "with open(\"t.txt\", \"w\") as f:\n    f.write(\"a\\nb\\nc\")\n\nwith open(\"t.txt\") as f:\n    lines = f.readlines()\nprint(len(lines), repr(lines[0]))",
+    "expect": "3 'a\\n'"
+   }
+  },
+  {
+   "id": "prog-files-003",
+   "topicId": "files",
+   "type": "mcq",
+   "prompt": "A file <code>log.txt</code> already contains 100 lines. What happens when you run <code>open(&quot;log.txt&quot;, &quot;w&quot;)</code> and then close the file without writing?",
+   "choices": [
+    "The file is unchanged",
+    "The file is emptied (truncated to length 0)",
+    "New writes would be added at the end",
+    "A FileExistsError is raised"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Think about what each mode letter means: r, w, a, x.",
+    "\"w\" opens for writing and truncates; \"a\" appends; \"x\" fails if the file exists.",
+    "Opening with \"w\" truncates immediately, even if nothing is written."
+   ],
+   "solution": [
+    "Mode <code>\"w\"</code> truncates an existing file to zero length on opening.",
+    "Use <code>\"a\"</code> to append or <code>\"x\"</code> to refuse to overwrite."
+   ]
+  },
+  {
+   "id": "prog-files-004",
+   "topicId": "files",
+   "type": "long",
+   "prompt": "The program below writes and then reads a small CSV file.<pre><code>import csv\nwith open(&quot;data.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:\n    f.write(&quot;t,v\\n0,1.5\\n1,2.5\\n2,4.0\\n&quot;)\n\nwith open(&quot;data.csv&quot;, newline=&quot;&quot;) as f:\n    rows = list(csv.DictReader(f))\nprint(sum(float(r[&quot;v&quot;]) for r in rows) / len(rows))</code></pre>",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What does it print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 2.6666666666666665,
+      "unit": "",
+      "tol": 0.001
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "What would <code>len(rows)</code> be?",
+     "answer": {
+      "kind": "numeric",
+      "value": 3,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Explain why the <code>with</code> statement is preferred for file handling, and what <code>csv.DictReader</code> provides over splitting lines on commas yourself.",
+     "model": "<code>with</code> guarantees the file is closed (and buffers flushed) even if an exception occurs. <code>csv.DictReader</code> uses the header row as keys (access by column name) and correctly handles quoting, embedded commas and newlines that a naive <code>line.split(\",\")</code> would break on.",
+     "rubric": [
+      "with closes the file automatically even on errors",
+      "DictReader maps header names to values",
+      "Handles quoting/embedded commas correctly"
+     ]
+    }
+   ],
+   "hints": [
+    "DictReader skips the header row and yields one dict per data row.",
+    "There are three data rows with v = 1.5, 2.5, 4.0.",
+    "Mean = 8.0 / 3."
+   ],
+   "solution": [
+    "Rows: v = 1.5, 2.5, 4.0 (header excluded) → len(rows) = 3.",
+    "Mean = (1.5 + 2.5 + 4.0)/3 = 2.6667 (printed as 2.6666666666666665)."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "import csv\nwith open(\"data.csv\", \"w\", newline=\"\") as f:\n    f.write(\"t,v\\n0,1.5\\n1,2.5\\n2,4.0\\n\")\n\nwith open(\"data.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\nprint(sum(float(r[\"v\"]) for r in rows) / len(rows))",
+      "expect": "2.6666666666666665"
+     },
+     "(b)": {
+      "python": "3"
+     }
+    }
+   }
+  },
+  {
+   "id": "prog-numpy-001",
+   "topicId": "numpy",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>import numpy as np\na = np.arange(6).reshape(2, 3)\nprint(a.sum(axis=0))</code></pre>",
+   "choices": [
+    "<code>[3 5 7]</code>",
+    "<code>[ 3 12]</code>",
+    "<code>15</code>",
+    "<code>[0 1 2]</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "reshape(2, 3) makes 2 rows and 3 columns; axis=0 collapses the rows.",
+    "a = [[0, 1, 2], [3, 4, 5]]. Summing over axis 0 adds the rows element-wise.",
+    "[0+3, 1+4, 2+5]."
+   ],
+   "solution": [
+    "<code>a = [[0, 1, 2], [3, 4, 5]]</code>.",
+    "<code>axis=0</code> sums down each column: [3, 5, 7] (printed without commas).",
+    "<b>Output:</b> <code>[3 5 7]</code>"
+   ],
+   "check": {
+    "run": "import numpy as np\na = np.arange(6).reshape(2, 3)\nprint(a.sum(axis=0))",
+    "expect": "[3 5 7]"
+   }
+  },
+  {
+   "id": "prog-numpy-002",
+   "topicId": "numpy",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>import numpy as np\na = np.array([1, 2, 3])\nb = np.array([[1], [2]])\nprint((a * b).sum())</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 18,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "Broadcasting: shapes (3,) and (2, 1) combine to (2, 3).",
+    "Row 1 multiplies a by 1, row 2 multiplies a by 2.",
+    "Sum = (1+2+3) × (1+2)."
+   ],
+   "solution": [
+    "<code>a * b</code> = [[1, 2, 3], [2, 4, 6]] by broadcasting.",
+    "Sum = 6 + 12 = 18."
+   ],
+   "check": {
+    "run": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([[1], [2]])\nprint((a * b).sum())",
+    "expect": "18"
+   }
+  },
+  {
+   "id": "prog-numpy-003",
+   "topicId": "numpy",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>import numpy as np\nx = np.array([3, -1, 4, -1, 5])\nprint(x[x &gt; 0].mean())</code></pre>",
+   "choices": [
+    "<code>4.0</code>",
+    "<code>2.0</code>",
+    "<code>1.5</code>",
+    "<code>12.0</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "x > 0 is a Boolean mask selecting elements.",
+    "Selected values: 3, 4, 5.",
+    "Mean of 3, 4, 5 is 4.0."
+   ],
+   "solution": [
+    "<code>x[x > 0]</code> → [3, 4, 5]; the mean is 4.0.",
+    "<b>Output:</b> <code>4.0</code>"
+   ],
+   "check": {
+    "run": "import numpy as np\nx = np.array([3, -1, 4, -1, 5])\nprint(x[x > 0].mean())",
+    "expect": "4.0"
+   }
+  },
+  {
+   "id": "prog-numpy-004",
+   "topicId": "numpy",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>import numpy as np\nprint(np.linspace(0, 1, 5)[1])</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 0.25,
+    "unit": "",
+    "tol": 0.001
+   },
+   "hints": [
+    "linspace(a, b, n) gives n evenly spaced points including both ends.",
+    "Five points from 0 to 1 have spacing 1/4.",
+    "Index 1 is 0.25."
+   ],
+   "solution": [
+    "<code>np.linspace(0, 1, 5)</code> = [0, 0.25, 0.5, 0.75, 1]; element 1 is 0.25."
+   ],
+   "check": {
+    "run": "import numpy as np\nprint(np.linspace(0, 1, 5)[1])",
+    "expect": "0.25"
+   }
+  },
+  {
+   "id": "prog-numpy-005",
+   "topicId": "numpy",
+   "type": "long",
+   "prompt": "NumPy vectorisation.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What does <code>print(np.dot([1, 2, 3], [4, 5, 6]))</code> print (with <code>import numpy as np</code>)?",
+     "answer": {
+      "kind": "numeric",
+      "value": 32,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "What does <code>print(np.ones((3, 4)).T.shape[0])</code> print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 4,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Explain why a vectorised NumPy expression such as <code>y = 3 * x ** 2 + 1</code> is usually much faster than a Python <code>for</code> loop over the elements.",
+     "model": "The loop over elements runs inside NumPy's compiled C code on a contiguous typed array, avoiding the per-element overhead of the Python interpreter (dynamic type checks, object creation, bytecode dispatch). It can also use SIMD instructions and cache-friendly memory access.",
+     "rubric": [
+      "Work happens in compiled code, not the Python interpreter",
+      "Avoids per-element Python overhead (boxing/type checks)",
+      "Homogeneous contiguous arrays (SIMD/cache benefits)"
+     ]
+    }
+   ],
+   "hints": [
+    "dot multiplies element-wise and sums; .T transposes.",
+    "1·4 + 2·5 + 3·6; transposing a 3×4 array gives 4×3.",
+    "(a) 32; (b) shape (4, 3) → 4."
+   ],
+   "solution": [
+    "(a) 4 + 10 + 18 = 32.",
+    "(b) Transpose of a (3, 4) array has shape (4, 3); shape[0] = 4.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "import numpy as np\nprint(np.dot([1, 2, 3], [4, 5, 6]))",
+      "expect": "32"
+     },
+     "(b)": {
+      "run": "import numpy as np\nprint(np.ones((3, 4)).T.shape[0])",
+      "expect": "4"
+     }
+    }
+   }
+  },
+  {
+   "id": "prog-debugging-001",
+   "topicId": "debugging",
+   "type": "mcq",
+   "prompt": "Which exception does <code>int(&quot;3.5&quot;)</code> raise?",
+   "choices": [
+    "TypeError",
+    "SyntaxError",
+    "ValueError",
+    "NameError"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "The argument has the right type (a string) but an inappropriate value.",
+    "int() can parse \"3\" but not a string containing a decimal point.",
+    "Wrong value of the right type → ValueError."
+   ],
+   "solution": [
+    "<code>int(\"3.5\")</code> raises <code>ValueError: invalid literal for int() with base 10</code>.",
+    "Use <code>int(float(\"3.5\"))</code> or <code>round(float(...))</code> if that is what you intend."
+   ],
+   "check": {
+    "run": "try:\n    int(\"3.5\")\nexcept Exception as e:\n    print(type(e).__name__)",
+    "expect": "ValueError",
+    "matches": "choice"
+   }
+  },
+  {
+   "id": "prog-debugging-002",
+   "topicId": "debugging",
+   "type": "mcq",
+   "prompt": "This function is meant to return 1 + 2 + … + n.<pre><code>def sum_to(n):\n    total = 0\n    for k in range(1, n):\n        total += k\n    return total\n\nprint(sum_to(5))</code></pre>What does it print, and what is the bug?",
+   "choices": [
+    "15 — there is no bug",
+    "10 — the range should be <code>range(1, n + 1)</code>",
+    "10 — <code>total</code> should start at 1",
+    "14 — the range should start at 0"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "range(a, b) stops before b.",
+    "range(1, 5) is 1, 2, 3, 4.",
+    "It sums 1..4 = 10 instead of 15: an off-by-one error."
+   ],
+   "solution": [
+    "<code>range(1, n)</code> excludes n, so <code>sum_to(5)</code> = 1 + 2 + 3 + 4 = 10.",
+    "Fix: <code>range(1, n + 1)</code>."
+   ],
+   "check": {
+    "run": "def sum_to(n):\n    total = 0\n    for k in range(1, n):\n        total += k\n    return total\n\nprint(sum_to(5))",
+    "expect": "10",
+    "matches": "none"
+   }
+  },
+  {
+   "id": "prog-debugging-003",
+   "topicId": "debugging",
+   "type": "short",
+   "prompt": "What is the name of the exception raised by <code>[1, 2, 3][3]</code>?",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "IndexError"
+    ]
+   },
+   "hints": [
+    "Lists are indexed from 0.",
+    "A three-element list has valid indices 0, 1, 2.",
+    "Accessing index 3 is out of range."
+   ],
+   "solution": [
+    "Valid indices are 0–2 (or −3 to −1); index 3 raises <code>IndexError: list index out of range</code>."
+   ],
+   "check": {
+    "run": "try:\n    [1, 2, 3][3]\nexcept Exception as e:\n    print(type(e).__name__)",
+    "expect": "IndexError"
+   }
+  },
+  {
+   "id": "prog-debugging-004",
+   "topicId": "debugging",
+   "type": "long",
+   "prompt": "A student's function is supposed to return the average of a list.<pre><code>def average(xs):\n    total = 0\n    for x in xs:\n        total += x\n        return total / len(xs)\n\nprint(average([2, 4, 6]))</code></pre>",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What does the program actually print?",
+     "answer": {
+      "kind": "numeric",
+      "value": 0.6666666666666666,
+      "unit": "",
+      "tol": 0.001
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Identify the bug, fix it, and describe how you could have found it quickly.",
+     "model": "The <code>return</code> is indented inside the loop, so the function returns after the first element (2/3). Dedent <code>return total / len(xs)</code> to the function body level. Find it by tracing with print statements or a debugger (step through and watch <code>total</code>), or by testing with a simple case like <code>[2, 4, 6]</code> where the expected answer 4 is obvious.",
+     "rubric": [
+      "Identifies the return inside the loop",
+      "Correct fix (dedent the return)",
+      "Sensible debugging strategy (trace/print/debugger/test case)"
+     ]
+    }
+   ],
+   "hints": [
+    "Look at the indentation of the return statement.",
+    "The function returns during the first loop iteration.",
+    "After adding the first element: 2 / 3."
+   ],
+   "solution": [
+    "The loop adds 2, then immediately returns 2 / 3 ≈ 0.667.",
+    "Fix by moving the return out of the loop; then the result is 4.0."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "def average(xs):\n    total = 0\n    for x in xs:\n        total += x\n        return total / len(xs)\n\nprint(average([2, 4, 6]))",
+      "expect": "0.6666666666666666"
+     }
+    }
+   }
+  },
+  {
+   "id": "prog-print-001",
+   "topicId": "what-prints",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>print(&quot;Hello, World&quot;.lower().count(&quot;o&quot;))</code></pre>",
+   "choices": [
+    "<code>1</code>",
+    "<code>2</code>",
+    "<code>3</code>",
+    "<code>0</code>"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Methods are applied left to right.",
+    "lower() gives \"hello, world\".",
+    "Count the letter o: hell-o, w-o-rld."
+   ],
+   "solution": [
+    "\"hello, world\" contains two \"o\" characters.",
+    "<b>Output:</b> <code>2</code>"
+   ],
+   "check": {
+    "run": "print(\"Hello, World\".lower().count(\"o\"))",
+    "expect": "2"
+   }
+  },
+  {
+   "id": "prog-print-002",
+   "topicId": "what-prints",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>print(f&quot;{3.14159:.2f}&quot;)</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 3.14,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.0005
+   },
+   "hints": [
+    "The format spec .2f means fixed-point with 2 decimals.",
+    "Round 3.14159 to two decimal places.",
+    "Rounded to two decimals: 3.14."
+   ],
+   "solution": [
+    "<code>:.2f</code> rounds to 2 decimal places: 3.14."
+   ],
+   "check": {
+    "run": "print(f\"{3.14159:.2f}\")",
+    "expect": "3.14"
+   }
+  },
+  {
+   "id": "prog-print-003",
+   "topicId": "what-prints",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>print(2 ** 3 ** 2)</code></pre>",
+   "choices": [
+    "<code>512</code>",
+    "<code>64</code>",
+    "<code>36</code>",
+    "<code>18</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Exponentiation is right-associative in Python.",
+    "2 ** 3 ** 2 means 2 ** (3 ** 2).",
+    "3 ** 2 = 9, 2 ** 9 = 512."
+   ],
+   "solution": [
+    "<code>**</code> groups right to left: 2 ** (3 ** 2) = 2 ** 9 = 512 (not (2 ** 3) ** 2 = 64).",
+    "<b>Output:</b> <code>512</code>"
+   ],
+   "check": {
+    "run": "print(2 ** 3 ** 2)",
+    "expect": "512"
+   }
+  },
+  {
+   "id": "prog-print-004",
+   "topicId": "what-prints",
+   "type": "short",
+   "prompt": "What does this Python 3 program print?<pre><code>print(sum(range(1, 101, 2)))</code></pre>",
+   "answer": {
+    "kind": "numeric",
+    "value": 2500,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "range(1, 101, 2) gives the odd numbers 1, 3, …, 99.",
+    "There are 50 odd numbers; the sum of the first n odd numbers is n².",
+    "50² = 2500."
+   ],
+   "solution": [
+    "Odd numbers 1 to 99: 50 terms with mean 50 → 2500."
+   ],
+   "check": {
+    "run": "print(sum(range(1, 101, 2)))",
+    "expect": "2500"
+   }
+  },
+  {
+   "id": "prog-print-005",
+   "topicId": "what-prints",
+   "type": "mcq",
+   "prompt": "What does this Python 3 program print?<pre><code>print(bool([]), bool([0]), bool(0.0))</code></pre>",
+   "choices": [
+    "<code>False True False</code>",
+    "<code>False False False</code>",
+    "<code>True True False</code>",
+    "<code>False True True</code>"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Empty containers and zero values are falsy.",
+    "A list containing one element is non-empty, even if that element is 0.",
+    "[] → False, [0] → True, 0.0 → False."
+   ],
+   "solution": [
+    "<code>[]</code> is empty → False; <code>[0]</code> has one element → True; <code>0.0</code> → False.",
+    "<b>Output:</b> <code>False True False</code>"
+   ],
+   "check": {
+    "run": "print(bool([]), bool([0]), bool(0.0))",
+    "expect": "False True False"
+   }
+  },
+  {
+   "id": "prog-print-006",
+   "topicId": "what-prints",
+   "type": "long",
+   "prompt": "Consider:<pre><code>words = [&quot;beam&quot;, &quot;truss&quot;, &quot;arch&quot;, &quot;cable&quot;]\nlengths = {w: len(w) for w in words}\nlongest = max(lengths, key=lengths.get)\nprint(longest, lengths[&quot;arch&quot;] * 2)</code></pre>",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What is the first word printed?",
+     "answer": {
+      "kind": "text",
+      "accepted": [
+       "truss"
+      ]
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "What is the number printed?",
+     "answer": {
+      "kind": "numeric",
+      "value": 8,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "If two words tie for the maximum length, which does <code>max</code> return? Explain.",
+     "model": "<code>max</code> returns the first maximal element encountered in iteration order. Dictionaries preserve insertion order (Python 3.7+), so \"truss\" (5) beats \"cable\" (5) because it was inserted first.",
+     "rubric": [
+      "max returns the first maximal item",
+      "Dicts preserve insertion order",
+      "Applies it: truss comes before cable"
+     ]
+    }
+   ],
+   "hints": [
+    "A dict comprehension maps each word to its length; max with key compares by value.",
+    "Lengths: beam 4, truss 5, arch 4, cable 5. Ties are broken by first occurrence.",
+    "\"truss\" and 8."
+   ],
+   "solution": [
+    "Lengths: {\"beam\": 4, \"truss\": 5, \"arch\": 4, \"cable\": 5}.",
+    "<code>max(..., key=lengths.get)</code> returns the first key with the largest value: \"truss\".",
+    "<code>lengths[\"arch\"] * 2</code> = 8."
+   ],
+   "check": {
+    "run": "words = [\"beam\", \"truss\", \"arch\", \"cable\"]\nlengths = {w: len(w) for w in words}\nlongest = max(lengths, key=lengths.get)\nprint(longest, lengths[\"arch\"] * 2)",
+    "expect": "truss 8",
+    "matches": "none",
+    "parts": {
+     "(b)": {
+      "run": "print({w: len(w) for w in [\"beam\", \"truss\", \"arch\", \"cable\"]}[\"arch\"] * 2)",
+      "expect": "8"
+     }
+    }
+   }
+  }
+ ]
+}

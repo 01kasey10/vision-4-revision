@@ -43,7 +43,7 @@ In JSON, every LaTeX backslash must be doubled: `"$\\frac{1}{2}$"`.
   "solution": ["Validation checks the system meets the stakeholders' actual needs in its operational context.", "<b>Answer:</b> Validation"]
 }
 ```
-4 choices, exactly one defensibly correct; no “all of the above”, no trick wording. The app shuffles nothing in bank MCQs, so vary the position of the correct option.
+4 choices, exactly one defensibly correct; no “all of the above”, no trick wording. Bank MCQ options are shown in the order written, so vary the position of the correct option.
 
 ## `short`
 
@@ -79,20 +79,46 @@ Rubric points must be concrete and independently checkable (2–5 points). Score
 
 ## Verification (required)
 
-`tests/py/test_banks.py` (Stage 2) validates every file against this schema and runs each `check`:
+`tests/py/test_banks.py` validates every file against this schema and runs every `check`. A question fails the
+test suite if a required check is missing or disagrees with the stored answer.
 
-- Numeric answers — a Python expression evaluated with `math`, `numpy`, `sympy` available:
+| Question | Required check |
+|---|---|
+| `short` with a numeric answer | `check.python` **or** `check.run` |
+| `long` numeric part | `check.parts["(a)"]` etc. (same forms as above) |
+| any question whose prompt contains a code block (`<pre><code>`) | `check.run` |
+| conceptual MCQ / text answer / written parts | none (but add one if the answer can be computed) |
+
+Check forms:
+
+- **Expression** — evaluated with `math`, `np` (NumPy), `sp` (SymPy) and `PropsSI` (CoolProp) available; the
+  result must equal `answer.value` to 1e-6 relative:
   ```json
-  "check": { "python": "4*6*7" }
+  "check": { "python": "0.4*8 + 0.35*7 + 0.25*5" }
   ```
-  For long answers give one per numeric part: `"check": { "parts": { "(a)": "4*6*7" } }`.
-  The result must match `answer.value` to 1e-6 relative.
-- `prog/what-prints` and any question whose answer is program output:
+- **Program** — run with Python 3 in an empty temporary directory (so it may create files); stdout is stripped.
+  If `expect` is given, stdout must equal it. For numeric answers stdout must then parse to `answer.value`;
+  for text answers it must equal `accepted[0]`:
   ```json
   "check": { "run": "x = [1, 2, 3]\nprint(x[::-1])", "expect": "[3, 2, 1]" }
   ```
-  The code is executed with Python 3 and its stdout must equal `expect` (which must also be the correct MCQ choice / accepted answer).
-- Thermodynamic property data must be checked against CoolProp: `"check": { "python": "PropsSI('H','T',373.15,'Q',1,'Water')/1000" }`.
+- **MCQ with a program** — by default (`"matches": "choice"`) stdout must equal the text of the correct choice
+  (HTML tags stripped, entities unescaped) and must not equal any distractor. Use `"matches": "index"` when the
+  program prints `[answerIndex]` (e.g. it evaluates every option), or `"matches": "none"` when the output only
+  supports the answer indirectly (e.g. a "what is the bug" question).
+- **MCQ with an expression** — `"python_index": "<expr>"` must evaluate to `answerIndex`.
+- **Long questions** — per-part checks go in `check.parts`, keyed by label:
+  `"check": { "parts": { "(a)": { "python": "6*5*4" }, "(b)": { "run": "...", "expect": "8" } } }`.
+  A long question may also carry a whole-program `run`/`expect`.
+- **Auto-checked text parts** — a long part with `"kind": "numeric"` may have a text answer
+  (`"answer": {"kind": "text", "accepted": [...]}`); it is auto-marked by text matching.
+- **Property data** — thermodynamic property values must be checked against CoolProp, e.g.
+  `"check": { "python": "PropsSI('H','T',373.15,'Q',1,'Water')/1000" }`.
+
+Integer answers (counts, program output) should use `"tol": 0, "absTol": 0.5` so only the exact integer is accepted.
+
+Run `./run_tests.sh` (or just `cd tests/py && python3 -m pytest test_banks.py`) after adding questions. The JS test
+`tests/js/banks.test.mjs` additionally renders every question with KaTeX and checks that answering correctly scores 1.
 
 ## Style
 

@@ -1,1 +1,13 @@
-{ "files": [] }
+{
+ "files": [
+  "arch.json",
+  "astro.json",
+  "energy.json",
+  "ggm.json",
+  "linalg.json",
+  "mech.json",
+  "prog.json",
+  "syseng.json",
+  "thermo.json"
+ ]
+}

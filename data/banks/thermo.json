@@ -1,0 +1,116 @@
+{
+ "courseId": "thermo",
+ "questions": [
+  {
+   "id": "thermo-prop-001",
+   "topicId": "properties",
+   "type": "mcq",
+   "prompt": "Which of the following is an <b>intensive</b> property?",
+   "choices": [
+    "Mass",
+    "Total volume",
+    "Temperature",
+    "Total internal energy"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Intensive properties do not depend on the size of the system.",
+    "If you split a system in half, which property keeps the same value in each half?",
+    "Temperature is the same in both halves."
+   ],
+   "solution": [
+    "Mass, volume and total energy halve when the system is halved (extensive). Temperature does not (intensive). Specific properties (per unit mass) are also intensive."
+   ]
+  },
+  {
+   "id": "thermo-prop-002",
+   "topicId": "properties",
+   "type": "mcq",
+   "prompt": "According to the state postulate, the state of a simple compressible system in equilibrium is fixed by:",
+   "choices": [
+    "one intensive property",
+    "two independent intensive properties",
+    "three independent properties",
+    "its mass and volume only"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "A simple compressible system has one relevant work mode (boundary work).",
+    "Number of independent properties = number of work modes + 1.",
+    "Two independent intensive properties."
+   ],
+   "solution": [
+    "State postulate: (relevant work modes) + 1 = 2 independent intensive properties fix the state. Note that in the two-phase region T and P are not independent."
+   ]
+  },
+  {
+   "id": "thermo-prop-003",
+   "topicId": "properties",
+   "type": "short",
+   "prompt": "A pressure gauge on a tank reads 250 kPa when the atmospheric pressure is 101.3 kPa. What is the absolute pressure in the tank?",
+   "answer": {
+    "kind": "numeric",
+    "value": 351.3,
+    "unit": "kPa",
+    "tol": 0.02
+   },
+   "hints": [
+    "Gauges measure pressure relative to the atmosphere.",
+    "P_abs = P_gauge + P_atm.",
+    "250 + 101.3."
+   ],
+   "solution": [
+    "P_abs = 250 + 101.3 = 351.3 kPa."
+   ],
+   "check": {
+    "python": "250 + 101.3"
+   }
+  },
+  {
+   "id": "thermo-prop-004",
+   "topicId": "properties",
+   "type": "long",
+   "prompt": "A 0.5 m³ rigid tank contains 2 kg of a pure substance.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What is its specific volume?",
+     "answer": {
+      "kind": "numeric",
+      "value": 0.25,
+      "unit": "m³/kg",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Explain why temperature and pressure are <i>not</i> independent properties for a saturated liquid–vapour mixture, and what extra property is used to fix the state.",
+     "model": "During phase change at a given pressure the temperature is fixed at T_sat(P) (and vice versa), so specifying both T and P does not add information. A second independent property such as specific volume, enthalpy or the quality x is needed.",
+     "rubric": [
+      "T_sat is a function of P during phase change",
+      "So T and P give only one independent piece of information",
+      "Quality (or v, h, s) fixes the state"
+     ]
+    }
+   ],
+   "hints": [
+    "Specific volume = V/m.",
+    "0.5 / 2.",
+    "v = 0.25 m³/kg."
+   ],
+   "solution": [
+    "(a) v = 0.5/2 = 0.25 m³/kg.",
+    "(b) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "0.5/2"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -151,3 +151,38 @@ th { color: var(--muted); font-weight: 600; }
 
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 9px 18px; border-radius: 8px; font-size: 0.92rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: 0.95; }
+
+/* ---- Code in questions ---- */
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--surface-2); border-radius: 4px; padding: 1px 5px; }
+pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; line-height: 1.45; margin: 10px 0; }
+pre code { background: none; padding: 0; font-size: 0.88rem; }
+.prompt table, .model table { width: auto; margin: 10px 0; }
+.choice code { background: none; padding: 0; }
+
+/* ---- Charts (palette validated with the dataviz validator: light #257de0/#f47230 on #fff, dark #338ced/#e76624 on #1c2024) ---- */
+:root { --series-1: #257de0; --series-2: #f47230; --grid: #e6e4dd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --series-1: #338ced; --series-2: #e76624; --grid: #2c3238; } }
+:root[data-theme="dark"] { --series-1: #338ced; --series-2: #e76624; --grid: #2c3238; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--muted); font: 12px system-ui, sans-serif; }
+.chart .lbl { fill: var(--text); }
+.chart .val { fill: var(--text); font-size: 11.5px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .hit { fill: transparent; cursor: default; }
+.chart .hit:hover + .bar, .chart .bar:hover { opacity: 0.85; }
+.legend { display: flex; gap: 16px; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.tooltip { position: fixed; z-index: 50; pointer-events: none; background: var(--text); color: var(--bg); font-size: 0.82rem; padding: 6px 9px; border-radius: 6px; max-width: 280px; opacity: 0; transition: opacity .1s; }
+.tooltip.show { opacity: 0.95; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+details.course-block { border-top: 1px solid var(--border); padding: 8px 0; }
+details.course-block summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; list-style: none; }
+details.course-block summary::-webkit-details-marker { display: none; }
+details.course-block summary::before { content: '▸'; color: var(--muted); width: 1em; }
+details.course-block[open] summary::before { content: '▾'; }
+.meter { display: inline-block; width: 70px; height: 6px; background: var(--surface-2); border-radius: 3px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.meter > span { display: block; height: 100%; background: var(--series-1); border-radius: 3px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { font-size: 0.75rem; border-radius: 99px; padding: 1px 8px; background: var(--surface-2); color: var(--muted); }
+.badge.good { background: var(--ok-soft); color: var(--ok); } .badge.mid { background: var(--warn-soft); color: var(--warn); } .badge.bad { background: var(--bad-soft); color: var(--bad); }

@@ -15,7 +15,7 @@ const projectile = {
     const sT = L`${h} + ${fmt(vy, 4)}t - 4.905t^2 = 0 \Rightarrow t = \dfrac{${fmt(vy, 4)} + \sqrt{${fmt(vy, 4)}^2 + 2(9.81)(${h})}}{9.81} = ${u(t, 's', 4)}`;
     return {
       params: { v, th, h },
-      intro: L`A ball is launched at $${v}\,\mathrm{m/s}$ at $${th}^\circ$ above the horizontal from a point $${h}\,\mathrm{m}$ above level ground. ${G}`,
+      intro: L`A ball is launched at $${v}\,\mathrm{m/s}$ at $${th}^\circ$ above the horizontal from ${h ? `a point $${h}\\,\\mathrm{m}$ above level ground` : 'level ground'}. ${G}`,
       concept: 'Projectile motion: horizontal velocity is constant; vertical motion has constant acceleration −g. Treat the two directions independently, linked by time.',
       quantities: {
         t: Q('the time of flight until the ball hits the ground', t, 's', {

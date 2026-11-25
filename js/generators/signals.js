@@ -4,6 +4,7 @@ import { L, fmt, u, deg } from './util.js';
 const Q = (label, value, unit, rest) => ({ label, value, unit, kind: 'numeric', ...rest });
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 const seq = (a) => `\\{${a.join(',\\ ')}\\}`;
+const p = (x) => (x < 0 ? `(${x})` : `${x}`); // parenthesise negatives in formulas
 
 // ---------------------------------------------------------------- Signal properties
 const properties = {
@@ -61,7 +62,7 @@ const lti = {
     const a = rng.pick([0.5, -0.5, 0.25, 0.8, -0.8, 0.9]), b = rng.nz(-3, 3), c = rng.int(-2, 2), n = rng.int(2, 4);
     const h = (k) => (k === 0 ? b : b * a ** k + c * a ** (k - 1));
     const dc = (b + c) / (1 - a);
-    const eq = L`y[n] = ${a}\,y[n-1] + ${b}\,x[n]${c ? ` ${c < 0 ? '-' : '+'} ${Math.abs(c)}\\,x[n-1]` : ''}`;
+    const eq = L`y[n] = ${a}\,y[n-1] ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}\,x[n]${c ? ` ${c < 0 ? '-' : '+'} ${Math.abs(c) === 1 ? '' : Math.abs(c)}\\,x[n-1]` : ''}`;
     return {
       params: { a, b, c, n },
       intro: L`A causal LTI system is described by $${eq}$, initially at rest.`,
@@ -69,8 +70,8 @@ const lti = {
       quantities: {
         h1: Q('$h[1]$', h(1), '', { absTol: 1e-9, method: 'Set x[n] = δ[n] and iterate from n = 0 with y[−1] = 0.', working: L`$h[0] = ${b}$, $h[1] = ${a}h[0] + ${c}$`, steps: [L`$h[0] = ${b}$`, L`$h[1] = ${a}(${b}) + ${c} = ${fmt(h(1), 4)}$`], distractors: [a * b, b + c, a + c] }),
         hn: Q(`$h[${n}]$`, h(n), '', { absTol: 1e-9, method: 'Iterate, or use h[n] = b aⁿ + c aⁿ⁻¹ for n ≥ 1.', working: L`$h[n] = ${b}(${a})^n + ${c}(${a})^{n-1}$`, steps: [...[...Array(n + 1).keys()].map((k) => L`$h[${k}] = ${fmt(h(k), 5)}$`)], distractors: [b * a ** n, h(n - 1), h(n) * a, -h(n)] }),
-        dc: Q('the DC gain H(1) (steady-state output for a unit step input)', dc, '', { absTol: 1e-9, method: L`$H(z) = \dfrac{${b} + ${c}z^{-1}}{1 - ${a}z^{-1}}$; evaluate at $z = 1$.`, working: L`$(${b} + ${c})/(1 - ${a})$`, steps: [L`$H(1) = \dfrac{${b} + (${c})}{1 - (${a})} = ${fmt(dc, 4)}$`], distractors: [b / (1 - a), (b + c) / (1 + a), b + c] }),
-        stable: { kind: 'choice', label: 'whether the system is BIBO stable', options: ['Stable: the pole is inside the unit circle', 'Unstable: the pole is outside the unit circle', 'Marginally stable: the pole is on the unit circle', 'Cannot be determined without the input'], correct: 0, method: 'Find the pole of H(z).', working: L`Pole at $z = ${a}$`, steps: [L`Pole at $z = ${a}$, $|${a}| < 1$ ⇒ stable (h[n] decays geometrically).`] },
+        dc: Q('the DC gain H(1) (steady-state output for a unit step input)', dc, '', { absTol: 1e-9, method: L`$H(z) = \dfrac{${b} + ${p(c)}z^{-1}}{1 - ${p(a)}z^{-1}}$; evaluate at $z = 1$.`, working: L`$(${b} + ${p(c)})/(1 - ${p(a)})$`, steps: [L`$H(1) = \dfrac{${b} + (${c})}{1 - (${a})} = ${fmt(dc, 4)}$`], distractors: [b / (1 - a), (b + c) / (1 + a), b + c] }),
+        stable: { kind: 'choice', label: 'whether the system is BIBO stable', question: 'Is the system BIBO stable?', options: ['Stable: the pole is inside the unit circle', 'Unstable: the pole is outside the unit circle', 'Marginally stable: the pole is on the unit circle', 'Cannot be determined without the input'], correct: 0, method: 'Find the pole of H(z).', working: L`Pole at $z = ${a}$`, steps: [L`Pole at $z = ${a}$, $|${a}| < 1$ ⇒ stable (h[n] decays geometrically).`] },
       },
       mcq: 'h1', short: 'dc', long: ['h1', 'hn', 'dc'],
       written: { prompt: 'Explain why this system is BIBO stable, relating the pole location to the impulse response.', model: L`The only pole is at $z = ${a}$ with $|${a}| < 1$, so h[n] decays like $(${a})^n$ and $\sum_n|h[n]|$ converges (geometric series). An absolutely summable impulse response is the necessary and sufficient condition for BIBO stability.`, rubric: ['Pole at z = a, inside the unit circle', 'h[n] decays geometrically', 'Σ|h[n]| < ∞ ⇔ BIBO stable'] },
@@ -179,8 +180,8 @@ const zTransform = {
     const unstable = rng.chance(0.25);
     if (unstable) a = rng.pick([1.25, -1.5, 2]);
     const h = (n) => (a ** (n + 1) - b ** (n + 1)) / (a - b), n = rng.int(2, 4);
-    const H = L`H(z) = \dfrac{1}{(1 - ${a}z^{-1})(1 - ${b}z^{-1})}`;
-    const pf = L`H(z) = \dfrac{A}{1 - ${a}z^{-1}} + \dfrac{B}{1 - ${b}z^{-1}},\ A = \dfrac{${a}}{${a} - (${b})} = ${fmt(a / (a - b), 5)},\ B = \dfrac{${b}}{${b} - (${a})} = ${fmt(b / (b - a), 5)}`;
+    const H = L`H(z) = \dfrac{1}{(1 - ${p(a)}z^{-1})(1 - ${p(b)}z^{-1})}`;
+    const pf = L`H(z) = \dfrac{A}{1 - ${p(a)}z^{-1}} + \dfrac{B}{1 - ${p(b)}z^{-1}},\ A = \dfrac{${a}}{${a} - (${b})} = ${fmt(a / (a - b), 5)},\ B = \dfrac{${b}}{${b} - (${a})} = ${fmt(b / (b - a), 5)}`;
     return {
       params: { a, b, n },
       intro: `A causal LTI system has transfer function $${H}$.`,
@@ -188,8 +189,8 @@ const zTransform = {
       quantities: {
         h1: Q('$h[1]$', h(1), '', { absTol: 1e-9, method: 'Expand, or use the difference equation y[n] = (a+b)y[n−1] − ab y[n−2] + x[n].', working: L`$y[n] = ${fmt(a + b, 4)}y[n-1] - (${fmt(a * b, 4)})y[n-2] + x[n]$`, steps: [L`$h[0] = 1$, $h[1] = ${fmt(a + b, 4)}$`], distractors: [a * b, a, 1] }),
         hn: Q(`$h[${n}]$`, h(n), '', { absTol: 1e-9, method: 'Partial fractions: h[n] = A aⁿ + B bⁿ.', working: `$${pf}$`, steps: [`$${pf}$`, L`$h[${n}] = ${fmt(a / (a - b), 5)}(${a})^{${n}} + ${fmt(b / (b - a), 5)}(${b})^{${n}} = ${fmt(h(n), 5)}$`], distractors: [a ** n + b ** n, h(n - 1), a ** n * b ** n, -h(n)] }),
-        dc: Q('the DC gain $H(1)$', 1 / ((1 - a) * (1 - b)), '', { absTol: 1e-9, method: 'Substitute z = 1.', working: L`$1/((1 - ${a})(1 - ${b}))$`, steps: [L`$H(1) = \dfrac{1}{(1 - ${a})(1 - ${b})} = ${fmt(1 / ((1 - a) * (1 - b)), 5)}$`], distractors: [1 / ((1 + a) * (1 + b)), (1 - a) * (1 - b), 1 / (1 - a * b)] }),
-        stable: { kind: 'choice', label: 'whether the system is stable', options: ['Stable', 'Unstable', 'Marginally stable', 'Stability depends on the input'], correct: unstable ? 1 : 0, method: 'Check whether both poles lie inside the unit circle.', working: L`Poles at $z = ${a}$ and $z = ${b}$`, steps: [L`Poles: $${a}$, $${b}$. ${unstable ? `$|${a}| > 1$ ⇒ unstable.` : 'Both have magnitude < 1 ⇒ stable.'}`] },
+        dc: Q('the DC gain $H(1)$', 1 / ((1 - a) * (1 - b)), '', { absTol: 1e-9, method: 'Substitute z = 1.', working: L`$1/((1 - ${p(a)})(1 - ${p(b)}))$`, steps: [L`$H(1) = \dfrac{1}{(1 - ${p(a)})(1 - ${p(b)})} = ${fmt(1 / ((1 - a) * (1 - b)), 5)}$`], distractors: [1 / ((1 + a) * (1 + b)), (1 - a) * (1 - b), 1 / (1 - a * b)] }),
+        stable: { kind: 'choice', label: 'whether the system is stable', question: 'Is the system stable?', options: ['Stable', 'Unstable', 'Marginally stable', 'Stability depends on the input'], correct: unstable ? 1 : 0, method: 'Check whether both poles lie inside the unit circle.', working: L`Poles at $z = ${a}$ and $z = ${b}$`, steps: [L`Poles: $${a}$, $${b}$. ${unstable ? `$|${a}| > 1$ ⇒ unstable.` : 'Both have magnitude < 1 ⇒ stable.'}`] },
       },
       mcq: 'stable', short: 'hn', long: ['h1', 'hn', 'dc'],
     };

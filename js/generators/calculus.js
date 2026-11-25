@@ -153,7 +153,7 @@ const differentiation = {
       intro: { mcq: '', short: '', long: 'Differentiate each function and evaluate the derivative at the given point (angles in radians).' },
       ask: {
         mcq: L`Let $f(x) = ${ts[0].tex}$. What is $f'(${ts[0].x0})$?`,
-        short: L`Let $f(x) = ${ts[1].tex}$. Find $f'(${ts[1].x0})$ (angles in radians).`,
+        short: L`Let $f(x) = ${ts[1].tex}$. Find $f'(${ts[1].x0})$${/sin|cos/.test(ts[1].tex) ? ' (angles in radians)' : ''}.`,
       },
       concept: "Product rule (uv)' = u'v + uv'; quotient rule (u/v)' = (u'v − uv')/v²; chain rule (f(g(x)))' = f'(g(x))·g'(x).",
       quantities: qs, mcq: 'd1', short: 'd2', long: ['d1', 'd2', 'd3'],
@@ -465,7 +465,7 @@ const odes = {
       const sol = L`y(t) = ${fmt(yinf, 4)} ${sgn(y0 - yinf)} ${fmt(Math.abs(y0 - yinf), 4)}e^{-${a}t}`;
       return {
         params: { variant: 'first', a, b, y0, t1 },
-        intro: L`Consider $\dfrac{dy}{dt} + ${a}y = ${b}$ with $y(0) = ${y0}$.`,
+        intro: L`Consider $\dfrac{dy}{dt} + ${a === 1 ? '' : a}y = ${b}$ with $y(0) = ${y0}$.`,
         concept: 'A first-order linear ODE y′ + ay = b (constant a, b) can be solved with an integrating factor e^{at} or by separation; the solution is y = b/a + (y₀ − b/a)e^{−at}.',
         quantities: {
           yinf: Q(L`the limiting value $\lim_{t\to\infty} y(t)$`, yinf, '', {
@@ -521,7 +521,7 @@ const odes = {
       intro: L`Consider $y'' ${ptxt} + ${q}y = 0$ with $y(0) = ${y0}$, $y'(0) = ${v0}$.`,
       concept: "For ay'' + by' + cy = 0, try y = e^{rt}: the characteristic equation ar² + br + c = 0 gives real distinct roots (overdamped), a repeated root (critically damped) or complex roots α ± jβ (underdamped: e^{αt}(A cos βt + B sin βt)).",
       quantities: {
-        kind: { kind: 'choice', label: 'the type of response', options: opts, correct,
+        kind: { kind: 'choice', label: 'the type of response', question: 'How is the response classified?', options: opts, correct,
           method: 'Form the characteristic equation and look at its discriminant b² − 4ac.', working: `$${cTex}$`,
           steps: [`$${cTex}$`, L`Discriminant $= ${p * p - 4 * q}$ → ${opts[correct].toLowerCase()}.`] },
         yT: Q(L`$y(${t1})$`, yT, '', {

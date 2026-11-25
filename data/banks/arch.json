@@ -1,0 +1,424 @@
+{
+ "courseId": "arch",
+ "questions": [
+  {
+   "id": "arch-seq-001",
+   "topicId": "sequential",
+   "type": "mcq",
+   "prompt": "What is the key difference between a D <b>latch</b> and a D <b>flip-flop</b>?",
+   "choices": [
+    "A latch stores 2 bits",
+    "A latch is level-sensitive (transparent while enabled); a flip-flop samples D only on a clock edge",
+    "A flip-flop has no clock input",
+    "There is no difference"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Consider when the output can change.",
+    "A latch passes D through while its enable is active.",
+    "A flip-flop captures D only at the clock edge."
+   ],
+   "solution": [
+    "D latch: output follows D whenever the enable/clock is high (transparent).",
+    "D flip-flop: edge-triggered — samples D at the rising (or falling) edge and holds it for the rest of the cycle, which makes synchronous design predictable."
+   ]
+  },
+  {
+   "id": "arch-seq-002",
+   "topicId": "sequential",
+   "type": "short",
+   "prompt": "In a synchronous circuit, the register clock-to-Q delay is 50 ps, the worst-case combinational logic delay between registers is 400 ps and the setup time is 30 ps. Ignoring clock skew, what is the maximum clock frequency?",
+   "answer": {
+    "kind": "numeric",
+    "value": 2.083333333333333,
+    "unit": "GHz",
+    "tol": 0.02
+   },
+   "hints": [
+    "The clock period must cover clock-to-Q + logic + setup.",
+    "T_min = 50 + 400 + 30 ps.",
+    "f_max = 1 / 480 ps."
+   ],
+   "solution": [
+    "T_min = t_pcq + t_pd + t_setup = 480 ps.",
+    "f_max = 1/480 ps = 2.08 GHz."
+   ],
+   "check": {
+    "python": "1/(50e-12+400e-12+30e-12)/1e9"
+   }
+  },
+  {
+   "id": "arch-seq-003",
+   "topicId": "sequential",
+   "type": "long",
+   "prompt": "A 4-bit synchronous binary counter is built from D flip-flops.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "How many distinct states does it cycle through?",
+     "answer": {
+      "kind": "numeric",
+      "value": 16,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "If it starts at 0000, what decimal value does it hold after 21 clock edges?",
+     "answer": {
+      "kind": "numeric",
+      "value": 5,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Explain what a setup-time violation is and what can happen if one occurs.",
+     "model": "Setup time is the minimum time D must be stable before the clock edge. If D changes inside this window, the flip-flop may capture the wrong value or go metastable (output hovering between 0 and 1 for an unpredictable time), causing errors downstream. Fix by lowering the clock frequency, shortening the logic path, or retiming/pipelining.",
+     "rubric": [
+      "Defines setup time",
+      "Consequence: wrong value or metastability",
+      "A valid remedy"
+     ]
+    }
+   ],
+   "hints": [
+    "n flip-flops can represent 2ⁿ states.",
+    "The counter wraps modulo 16.",
+    "(a) 16; (b) 21 mod 16 = 5."
+   ],
+   "solution": [
+    "(a) 2⁴ = 16.",
+    "(b) 21 mod 16 = 5.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "2**4"
+     },
+     "(b)": {
+      "python": "21 % 16"
+     }
+    }
+   }
+  },
+  {
+   "id": "arch-fsm-001",
+   "topicId": "fsm",
+   "type": "mcq",
+   "prompt": "In a <b>Moore</b> machine, the outputs depend on:",
+   "choices": [
+    "the current state only",
+    "the current state and the current inputs",
+    "the inputs only",
+    "the next state only"
+   ],
+   "answerIndex": 0,
+   "hints": [
+    "Moore and Mealy differ in what drives the output logic.",
+    "Mealy outputs can change immediately when inputs change.",
+    "Moore outputs are a function of the state alone."
+   ],
+   "solution": [
+    "Moore: outputs = f(state), so they change only on clock edges. Mealy: outputs = f(state, inputs), often needing fewer states but with outputs that can glitch with inputs."
+   ]
+  },
+  {
+   "id": "arch-fsm-002",
+   "topicId": "fsm",
+   "type": "short",
+   "prompt": "An FSM has 6 states. What is the minimum number of flip-flops needed with a binary state encoding?",
+   "answer": {
+    "kind": "numeric",
+    "value": 3,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "n flip-flops encode up to 2ⁿ states.",
+    "Find the smallest n with 2ⁿ ≥ 6.",
+    "2² = 4 < 6 ≤ 8 = 2³."
+   ],
+   "solution": [
+    "⌈log₂ 6⌉ = 3 flip-flops (a one-hot encoding would use 6)."
+   ],
+   "check": {
+    "python": "math.ceil(math.log2(6))"
+   }
+  },
+  {
+   "id": "arch-fsm-003",
+   "topicId": "fsm",
+   "type": "long",
+   "prompt": "Design a Moore FSM that outputs 1 when the last three input bits were 1, 0, 1 (overlapping sequences allowed, e.g. input 10101 produces two detections).",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "How many states does a minimal Moore design need?",
+     "answer": {
+      "kind": "numeric",
+      "value": 4,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "How many flip-flops would a one-hot encoding of that design use?",
+     "answer": {
+      "kind": "numeric",
+      "value": 4,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Give the state transition table (states, next state for inputs 0 and 1, output).",
+     "model": "S0 (no progress, out 0): 0→S0, 1→S1. S1 (seen \"1\", out 0): 0→S2, 1→S1. S2 (seen \"10\", out 0): 0→S0, 1→S3. S3 (seen \"101\", out 1): 0→S2 (overlap: the trailing \"10\"), 1→S1.",
+     "rubric": [
+      "Four states with the correct meanings",
+      "Correct transitions including overlap (S3 on 0 → S2)",
+      "Output 1 only in S3 (Moore)"
+     ]
+    }
+   ],
+   "hints": [
+    "Track how much of the pattern 1-0-1 has been matched.",
+    "States: none, \"1\", \"10\", \"101\" (output state).",
+    "On a detection followed by 0 you have already seen \"10\" again."
+   ],
+   "solution": [
+    "(a) Four states: S0, S1, S2, S3.",
+    "(b) One-hot uses one flip-flop per state: 4.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "import itertools\n# brute-force Myhill-Nerode: distinguish prefixes by their behaviour on all suffixes up to length 5\ndef det(w):\n    return w.endswith('101')\nprefixes=[''.join(p) for n in range(0,6) for p in itertools.product('01',repeat=n)]\nsuffixes=[''.join(p) for n in range(0,6) for p in itertools.product('01',repeat=n)]\nsig={tuple(det(p+s) for s in suffixes) for p in prefixes}\nprint(len(sig))",
+      "expect": "4"
+     },
+     "(b)": {
+      "run": "import itertools\ndef det(w):\n    return w.endswith('101')\nP=[''.join(p) for n in range(0,6) for p in itertools.product('01',repeat=n)]\nprint(len({tuple(det(p+s) for s in P) for p in P}))",
+      "expect": "4"
+     }
+    }
+   }
+  },
+  {
+   "id": "arch-dp-001",
+   "topicId": "datapaths",
+   "type": "mcq",
+   "prompt": "In a single-cycle processor, which instruction type uses the path from the <b>data memory read port</b> to the register file write port?",
+   "choices": [
+    "Branch instructions",
+    "Store instructions",
+    "Load instructions",
+    "Arithmetic (R-type) instructions"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "Which instructions read memory and write a register?",
+    "Stores write memory; branches write neither; R-type writes the ALU result.",
+    "Loads read data memory into a register."
+   ],
+   "solution": [
+    "Load: ALU computes the address, data memory is read, and the result mux selects memory data to write back to the register file. Only loads use that path."
+   ]
+  },
+  {
+   "id": "arch-dp-002",
+   "topicId": "datapaths",
+   "type": "short",
+   "prompt": "In a single-cycle processor, a load instruction's critical path is: register clock-to-Q 30 ps, instruction memory 250 ps, register file read 150 ps, mux 25 ps, ALU 200 ps, data memory 250 ps, mux 25 ps, register file setup 20 ps. What is the minimum clock period?",
+   "answer": {
+    "kind": "numeric",
+    "value": 950,
+    "unit": "ps",
+    "tol": 0.02
+   },
+   "hints": [
+    "The clock period must cover every element on the slowest (load) path in series.",
+    "Add all the delays.",
+    "30 + 250 + 150 + 25 + 200 + 250 + 25 + 20."
+   ],
+   "solution": [
+    "Sum = 950 ps, so the clock period is at least 950 ps (≈ 1.05 GHz)."
+   ],
+   "check": {
+    "python": "30+250+150+25+200+250+25+20"
+   }
+  },
+  {
+   "id": "arch-dp-003",
+   "topicId": "datapaths",
+   "type": "long",
+   "prompt": "A single-cycle processor has a 950 ps clock period. A program executes 10⁹ instructions.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What is the execution time?",
+     "answer": {
+      "kind": "numeric",
+      "value": 0.95,
+      "unit": "s",
+      "tol": 0.02
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Explain why the single-cycle design wastes time on most instructions, and how a pipelined design addresses this.",
+     "model": "Every instruction must fit the clock period set by the slowest instruction (load), so faster instructions (R-type, branches) leave hardware idle for much of the cycle. Pipelining splits the datapath into stages with registers between them; the clock is set by the slowest stage, and different instructions occupy different stages simultaneously, so throughput approaches one instruction per (much shorter) cycle.",
+     "rubric": [
+      "All instructions take the worst-case period",
+      "Pipelining splits into stages with registers",
+      "Overlap of instructions increases throughput"
+     ]
+    }
+   ],
+   "hints": [
+    "Time = instructions × CPI × clock period (CPI = 1 here).",
+    "10⁹ × 950 ps.",
+    "0.95 s."
+   ],
+   "solution": [
+    "(a) 10⁹ × 950 × 10⁻¹² = 0.95 s.",
+    "(b) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "python": "1e9*950e-12"
+     }
+    }
+   }
+  },
+  {
+   "id": "arch-isa-001",
+   "topicId": "isa",
+   "type": "mcq",
+   "prompt": "What characterises a <b>load–store</b> instruction set architecture?",
+   "choices": [
+    "Arithmetic instructions can operate directly on memory operands",
+    "Only load and store instructions access memory; arithmetic operates on registers",
+    "There are no registers",
+    "Every instruction both loads and stores"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Most RISC ISAs (RISC-V, ARM, MIPS) are load–store.",
+    "Where do ALU operands come from?",
+    "Memory is accessed only by explicit loads and stores."
+   ],
+   "solution": [
+    "In a load–store ISA, ALU instructions use registers (and immediates) only; data moves between memory and registers via loads and stores. This simplifies decoding and pipelining."
+   ]
+  },
+  {
+   "id": "arch-isa-002",
+   "topicId": "isa",
+   "type": "short",
+   "prompt": "An instruction format uses a 12-bit two's-complement immediate field. What is the largest positive immediate it can encode?",
+   "answer": {
+    "kind": "numeric",
+    "value": 2047,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "n-bit two's complement ranges from −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.",
+    "n = 12.",
+    "2¹¹ − 1."
+   ],
+   "solution": [
+    "Range: −2048 to +2047, so the largest is 2047."
+   ],
+   "check": {
+    "python": "2**11 - 1"
+   }
+  },
+  {
+   "id": "arch-isa-003",
+   "topicId": "isa",
+   "type": "long",
+   "prompt": "The following RISC-V-style code runs (register x0 always holds 0; <code>addi rd, rs, imm</code> computes rd = rs + imm; <code>add rd, rs1, rs2</code> computes rd = rs1 + rs2; <code>bne rs1, rs2, label</code> branches if rs1 ≠ rs2):<pre><code>addi x1, x0, 5      # x1 = 0 + 5\naddi x2, x0, 0      # x2 = 0 + 0\nloop:\nadd  x2, x2, x1     # x2 = x2 + x1\naddi x1, x1, -1     # x1 = x1 - 1\nbne  x1, x0, loop   # if x1 != 0, branch to loop</code></pre>",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What value is in x2 when the code finishes?",
+     "answer": {
+      "kind": "numeric",
+      "value": 15,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "How many instructions are executed in total?",
+     "answer": {
+      "kind": "numeric",
+      "value": 17,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "written",
+     "prompt": "Write equivalent C (or Python) code and explain the role of the bne instruction.",
+     "model": "<code>x1 = 5; x2 = 0; do { x2 += x1; x1 -= 1; } while (x1 != 0);</code> — the bne closes the loop: it jumps back to the label while the counter x1 is non-zero, and falls through when it reaches 0 (a do-while loop, since the test is at the bottom).",
+     "rubric": [
+      "Equivalent loop accumulating 5+4+3+2+1",
+      "bne branches back while x1 ≠ 0",
+      "Notes the test is at the end (do-while / body runs at least once)"
+     ]
+    }
+   ],
+   "hints": [
+    "Trace the registers through each loop iteration.",
+    "The loop body runs for x1 = 5, 4, 3, 2, 1.",
+    "x2 = 15; instructions = 2 + 5 × 3."
+   ],
+   "solution": [
+    "(a) x2 = 5 + 4 + 3 + 2 + 1 = 15.",
+    "(b) 2 set-up instructions + 5 iterations × 3 = 17.",
+    "(c) See the model answer."
+   ],
+   "check": {
+    "run": "x1 = 5; x2 = 0; count = 2\nwhile True:\n    x2 += x1; x1 -= 1; count += 3\n    if x1 == 0:\n        break\nprint(x2, count)",
+    "expect": "15 17",
+    "parts": {
+     "(a)": {
+      "python": "sum(range(1, 6))"
+     },
+     "(b)": {
+      "python": "2 + 3*5"
+     }
+    }
+   }
+  }
+ ]
+}

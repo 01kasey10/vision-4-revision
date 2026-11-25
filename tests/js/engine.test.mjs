@@ -82,7 +82,7 @@ test('Weekly: core set has distinct courses and one question of each type per to
   const set = st.weeks[key].sets[0];
   const courses = set.items.map((i) => i.courseId);
   assert.equal(new Set(courses).size, courses.length);
-  assert.ok(courses.length >= 2, 'stage 1 has two courses with content');
+  assert.equal(courses.length, 3, 'every course has content, so a set has 3 topics');
   for (const it of set.items) assert.deepEqual(it.slots.map((s) => s.q.type), ['mcq', 'short', 'long']);
   // Re-running ensureWeek in the same week does not create another set
   ensureWeek(st, new Date('2026-11-27T00:00:00Z'), rng.next);

@@ -1,0 +1,236 @@
+{
+ "courseId": "ggm",
+ "questions": [
+  {
+   "id": "ggm-reg-001",
+   "topicId": "regular",
+   "type": "mcq",
+   "prompt": "Which of these languages over {0, 1} is <b>not</b> regular?",
+   "choices": [
+    "All strings ending in 1",
+    "All strings with an even number of 0s",
+    "$\\{0^n1^n : n \\ge 0\\}$",
+    "All strings containing 11"
+   ],
+   "answerIndex": 2,
+   "hints": [
+    "A DFA has finitely many states, so it can only remember a bounded amount.",
+    "Which language needs unbounded counting?",
+    "0ⁿ1ⁿ must remember n exactly (pumping lemma)."
+   ],
+   "solution": [
+    "The other three have small DFAs (track last symbol, parity, or progress through \"11\").",
+    "{0ⁿ1ⁿ} requires matching counts — not regular by the pumping lemma."
+   ]
+  },
+  {
+   "id": "ggm-reg-002",
+   "topicId": "regular",
+   "type": "mcq",
+   "prompt": "Which strings does the regular expression <code>(0|1)*1</code> describe?",
+   "choices": [
+    "All strings starting with 1",
+    "All strings ending with 1",
+    "All strings containing exactly one 1",
+    "All strings of odd length"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "(0|1)* matches any binary string (including empty).",
+    "It is followed by a single 1.",
+    "So the last symbol must be 1."
+   ],
+   "solution": [
+    "<code>(0|1)*</code> is any string; appending <code>1</code> forces the final symbol to be 1: all binary strings ending in 1."
+   ]
+  },
+  {
+   "id": "ggm-reg-003",
+   "topicId": "regular",
+   "type": "short",
+   "prompt": "How many binary strings of length 4 match the regular expression <code>(0|1)*11(0|1)*</code> (i.e. contain 11 as a substring)?",
+   "answer": {
+    "kind": "numeric",
+    "value": 8,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "Count the complement: strings of length 4 with no two consecutive 1s.",
+    "Strings with no \"11\" of length n follow the Fibonacci numbers: 2, 3, 5, 8, …",
+    "n = 4 gives 8 such strings; 16 − 8 = 8."
+   ],
+   "solution": [
+    "Strings of length 4 avoiding \"11\": 8 (Fibonacci).",
+    "Strings containing \"11\": 16 − 8 = 8."
+   ],
+   "check": {
+    "run": "import itertools, re\nprint(sum(1 for p in itertools.product('01', repeat=4) if re.fullmatch('(0|1)*11(0|1)*', ''.join(p))))",
+    "expect": "8"
+   }
+  },
+  {
+   "id": "ggm-reg-004",
+   "topicId": "regular",
+   "type": "long",
+   "prompt": "Regular languages and the pumping lemma.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "written",
+     "prompt": "Use the pumping lemma to prove that L = {0ⁿ1ⁿ : n ≥ 0} is not regular.",
+     "model": "Suppose L is regular with pumping length p. Take s = 0ᵖ1ᵖ ∈ L, |s| ≥ p. Any split s = xyz with |xy| ≤ p and |y| ≥ 1 has y = 0ᵏ (k ≥ 1). Then xy²z = 0ᵖ⁺ᵏ1ᵖ ∉ L, contradicting the lemma. Hence L is not regular.",
+     "rubric": [
+      "Assumes regular and introduces pumping length p",
+      "Chooses a suitable string (0ᵖ1ᵖ) and notes y must be all 0s",
+      "Pumps to get a string outside L ⇒ contradiction"
+     ]
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Describe a DFA (states and transitions) accepting binary strings whose number of 1s is divisible by 3.",
+     "model": "Three states r0 (start, accepting), r1, r2 tracking (#1s mod 3). On 0 stay in the same state; on 1 move r0→r1→r2→r0.",
+     "rubric": [
+      "Three states representing the count mod 3",
+      "Correct transitions on 0 and 1",
+      "r0 is both start and the only accepting state"
+     ]
+    }
+   ],
+   "hints": [
+    "A DFA has finite memory; the pumping lemma formalises this.",
+    "For 0ⁿ1ⁿ, pumping inside the leading 0s breaks the balance.",
+    "For divisibility by 3, remember only the remainder."
+   ],
+   "solution": [
+    "See the model answers."
+   ]
+  },
+  {
+   "id": "ggm-tm-001",
+   "topicId": "turing",
+   "type": "short",
+   "prompt": "A Turing machine increments a binary number. The head starts on the rightmost bit in state <i>carry</i>. Rules: in state <i>carry</i>, reading 1 → write 0, move left, stay in <i>carry</i>; reading 0 → write 1 and halt; reading blank → write 1 and halt. What is on the tape when it halts if the input is 1011?",
+   "answer": {
+    "kind": "text",
+    "accepted": [
+     "1100"
+    ]
+   },
+   "hints": [
+    "Trailing 1s become 0s while the carry propagates left.",
+    "Rightmost two bits are 1 → both become 0.",
+    "Then the 0 becomes 1 and the machine halts: 1100."
+   ],
+   "solution": [
+    "1011: rightmost 1 → 0 (carry), next 1 → 0 (carry), next 0 → 1, halt.",
+    "Result 1100 (11 + 1 = 12)."
+   ],
+   "check": {
+    "run": "tape = list('1011'); head = len(tape) - 1; steps = 0\nwhile True:\n    steps += 1\n    if head < 0:\n        tape.insert(0, '1'); break\n    if tape[head] == '1':\n        tape[head] = '0'; head -= 1\n    else:\n        tape[head] = '1'; break\nprint(''.join(tape))",
+    "expect": "1100"
+   }
+  },
+  {
+   "id": "ggm-tm-002",
+   "topicId": "turing",
+   "type": "mcq",
+   "prompt": "Which statement about the halting problem is correct?",
+   "choices": [
+    "It is decidable for programs shorter than 1000 lines",
+    "There is no Turing machine that, for every program–input pair, correctly decides whether the program halts",
+    "It is decidable but takes exponential time",
+    "It only applies to non-deterministic machines"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "Turing proved a fundamental limit on computation.",
+    "The proof uses diagonalisation: feed a hypothetical decider a program that contradicts it.",
+    "No general algorithm can decide halting."
+   ],
+   "solution": [
+    "The halting problem is undecidable: assuming a decider H exists, build D that runs H on (D, D) and does the opposite — a contradiction. Specific programs can of course be analysed; no algorithm works for all."
+   ]
+  },
+  {
+   "id": "ggm-tm-003",
+   "topicId": "turing",
+   "type": "long",
+   "prompt": "A Turing machine increments a binary number. The head starts on the rightmost bit in state <i>carry</i>. Rules: in state <i>carry</i>, reading 1 → write 0, move left, stay in <i>carry</i>; reading 0 → write 1 and halt; reading blank → write 1 and halt. Count one step for each rule applied (including the final halting rule).",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "numeric",
+     "prompt": "What is on the tape at halt for input 0111?",
+     "answer": {
+      "kind": "text",
+      "accepted": [
+       "1000"
+      ]
+     }
+    },
+    {
+     "label": "(b)",
+     "kind": "numeric",
+     "prompt": "How many steps does it take on input 0111?",
+     "answer": {
+      "kind": "numeric",
+      "value": 4,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(c)",
+     "kind": "numeric",
+     "prompt": "How many steps on input 111 (the machine must use the blank to the left)?",
+     "answer": {
+      "kind": "numeric",
+      "value": 4,
+      "unit": "",
+      "tol": 0,
+      "absTol": 0.5
+     }
+    },
+    {
+     "label": "(d)",
+     "kind": "written",
+     "prompt": "State the Church–Turing thesis and explain why it is a thesis rather than a theorem.",
+     "model": "Church–Turing thesis: every function that is effectively computable by an algorithm (a mechanical procedure) can be computed by a Turing machine. It cannot be proved because \"effectively computable\" is an informal, intuitive notion, not a mathematical definition; it is supported by the equivalence of all proposed models (λ-calculus, recursive functions, RAM machines).",
+     "rubric": [
+      "Correct statement",
+      "Informal notion of \"algorithm\" cannot be proved equivalent formally",
+      "Evidence: equivalence of independent models"
+     ]
+    }
+   ],
+   "hints": [
+    "Trace the carry from the right.",
+    "0111: three 1s become 0, then the 0 becomes 1 (4 steps).",
+    "111: three 1s become 0, then the blank becomes 1 (4 steps), giving 1000."
+   ],
+   "solution": [
+    "(a) 0111 → 1000.",
+    "(b) 3 carry steps + 1 halting step = 4.",
+    "(c) 111 → 1000 also in 4 steps.",
+    "(d) See the model answer."
+   ],
+   "check": {
+    "parts": {
+     "(a)": {
+      "run": "tape = list('0111'); head = len(tape) - 1; steps = 0\nwhile True:\n    steps += 1\n    if head < 0:\n        tape.insert(0, '1'); break\n    if tape[head] == '1':\n        tape[head] = '0'; head -= 1\n    else:\n        tape[head] = '1'; break\nprint(''.join(tape))"
+     },
+     "(b)": {
+      "run": "tape = list('0111'); head = len(tape) - 1; steps = 0\nwhile True:\n    steps += 1\n    if head < 0:\n        tape.insert(0, '1'); break\n    if tape[head] == '1':\n        tape[head] = '0'; head -= 1\n    else:\n        tape[head] = '1'; break\nprint(steps)"
+     },
+     "(c)": {
+      "run": "tape = list('111'); head = len(tape) - 1; steps = 0\nwhile True:\n    steps += 1\n    if head < 0:\n        tape.insert(0, '1'); break\n    if tape[head] == '1':\n        tape[head] = '0'; head -= 1\n    else:\n        tape[head] = '1'; break\nprint(steps)"
+     }
+    }
+   }
+  }
+ ]
+}

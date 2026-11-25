@@ -99,7 +99,7 @@ export function build(gen, scen, type, seed, rng) {
     }
     return {
       ...base,
-      prompt: `${intro} ${ask.mcq || `Which of the following is ${q.label}?`}`,
+      prompt: `${intro} ${ask.mcq || q.question || `Which of the following is ${q.label}?`}`,
       choices, answerIndex,
       hints: hintsFor(scen, [scen.mcq]),
       solution: [...solutionFor(scen, [scen.mcq]), `<b>Answer:</b> ${answerText(q)}`],

@@ -1,0 +1,117 @@
+{
+ "courseId": "linalg",
+ "questions": [
+  {
+   "id": "linalg-vs-001",
+   "topicId": "vector-spaces",
+   "type": "mcq",
+   "prompt": "Which of the following subsets of ℝ³ is a subspace?",
+   "choices": [
+    "$\\{(x,y,z) : x + y + z = 1\\}$",
+    "$\\{(x,y,z) : x + 2y - z = 0\\}$",
+    "$\\{(x,y,z) : x \\ge 0\\}$",
+    "$\\{(x,y,z) : xy = 0\\}$"
+   ],
+   "answerIndex": 1,
+   "hints": [
+    "A subspace must contain 0 and be closed under addition and scalar multiplication.",
+    "Check the zero vector first, then closure.",
+    "Only a homogeneous linear condition passes all three tests."
+   ],
+   "solution": [
+    "x + y + z = 1 does not contain 0.",
+    "x ≥ 0 is not closed under multiplication by −1.",
+    "xy = 0 is not closed under addition: (1,0,0) + (0,1,0) = (1,1,0).",
+    "x + 2y − z = 0 is a plane through the origin (the null space of [1 2 −1]) → subspace."
+   ]
+  },
+  {
+   "id": "linalg-vs-002",
+   "topicId": "vector-spaces",
+   "type": "short",
+   "prompt": "What is the dimension of the subspace $W = \\{(x, y, z, w) \\in \\mathbb{R}^4 : x + y = 0,\\ z = 2w\\}$?",
+   "answer": {
+    "kind": "numeric",
+    "value": 2,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "W is the null space of a matrix built from the two equations.",
+    "Rank–nullity: dim = 4 − (number of independent constraints).",
+    "Two independent equations in four unknowns → 2 free variables."
+   ],
+   "solution": [
+    "W = null space of [[1, 1, 0, 0], [0, 0, 1, −2]], which has rank 2.",
+    "dim W = 4 − 2 = 2; a basis is (−1, 1, 0, 0), (0, 0, 2, 1)."
+   ],
+   "check": {
+    "python": "len(sp.Matrix([[1,1,0,0],[0,0,1,-2]]).nullspace())"
+   }
+  },
+  {
+   "id": "linalg-vs-003",
+   "topicId": "vector-spaces",
+   "type": "short",
+   "prompt": "What is the dimension of the vector space of all 3 × 3 real <b>symmetric</b> matrices?",
+   "answer": {
+    "kind": "numeric",
+    "value": 6,
+    "unit": "",
+    "tol": 0,
+    "absTol": 0.5
+   },
+   "hints": [
+    "A symmetric matrix is determined by its entries on and above the diagonal.",
+    "Count the diagonal entries plus the entries above the diagonal.",
+    "3 + 3 = 6."
+   ],
+   "solution": [
+    "Free entries: 3 on the diagonal and 3 above it (those below are copies).",
+    "Dimension 6, with a basis of matrices E_ii and E_ij + E_ji."
+   ],
+   "check": {
+    "python": "len(sp.Matrix([[ (1 if (i,j)==(a,b) or (i,j)==(b,a) else 0) for (i,j) in [(r,c) for r in range(3) for c in range(3)]] for a in range(3) for b in range(a,3)]).T.columnspace())"
+   }
+  },
+  {
+   "id": "linalg-vs-004",
+   "topicId": "vector-spaces",
+   "type": "long",
+   "prompt": "Subspace tests.",
+   "parts": [
+    {
+     "label": "(a)",
+     "kind": "written",
+     "prompt": "Show that $S = \\{(x, y) \\in \\mathbb{R}^2 : x \\ge 0\\}$ is not a subspace of ℝ².",
+     "model": "S contains 0 and is closed under addition, but not under scalar multiplication: (1, 0) ∈ S, yet (−1)(1, 0) = (−1, 0) ∉ S. Failing one axiom is enough.",
+     "rubric": [
+      "Checks the subspace conditions",
+      "Gives a specific counterexample",
+      "Identifies the failed closure (scalar multiplication)"
+     ]
+    },
+    {
+     "label": "(b)",
+     "kind": "written",
+     "prompt": "Show that the set of solutions of a homogeneous system Ax = 0 is always a subspace.",
+     "model": "A0 = 0, so 0 is a solution. If Au = 0 and Av = 0 then A(u + v) = Au + Av = 0 and A(cu) = cAu = 0. Hence the solution set contains 0 and is closed under addition and scalar multiplication.",
+     "rubric": [
+      "Zero vector included",
+      "Closure under addition via linearity",
+      "Closure under scalar multiplication via linearity"
+     ]
+    }
+   ],
+   "hints": [
+    "Use the three subspace conditions.",
+    "A single counterexample disproves; a general argument proves.",
+    "Linearity of A gives closure in (b)."
+   ],
+   "solution": [
+    "See the model answers."
+   ]
+  }
+ ]
+}

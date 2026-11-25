@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GENERATORS, generate, scenarioDump } from '../../js/generators/index.js';
 import { DEFAULT_COURSES } from '../../js/data/courses.js';
+import { DEFAULT_UPCOMING } from '../../js/data/upcoming.js';
 import { checkShort, parseNumber } from '../../js/checker.js';
 import { CONFIG } from '../../js/config.js';
 import { renderAll, questionStrings } from './helpers.mjs';
@@ -15,7 +16,7 @@ const studentRound = (v) => Number(v.toPrecision(3)).toString();
 test('generator ids are unique and map to real course topics', () => {
   assert.equal(new Set(GENERATORS.map((g) => g.id)).size, GENERATORS.length);
   for (const g of GENERATORS) {
-    const c = DEFAULT_COURSES.find((x) => x.id === g.course);
+    const c = [...DEFAULT_COURSES, ...DEFAULT_UPCOMING].find((x) => x.id === g.course);
     assert.ok(c, `${g.id}: unknown course ${g.course}`);
     assert.ok(c.topics.some((t) => t.id === g.topic), `${g.id}: unknown topic ${g.topic}`);
   }
